@@ -8,12 +8,13 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
+body { margin: 0; min-width: 320px; background: #f4f4f4; }
 a { color: #0f62fe; }
 button, input, select { font: inherit; }
 .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
-.app-header { z-index: 1000; }
-.app-header .cds--header__name { font-weight: 600; }
+.app-header { z-index: 1000; color: #f4f4f4; background: #161616; }
+.app-header .cds--header__name { color: #f4f4f4; font-weight: 600; }
+.app-header .cds--header__global { color: #f4f4f4; }
 .app-nav { display: flex; align-items: center; gap: 1.5rem; margin-left: 3rem; height: 100%; }
 .app-nav a { color: #f4f4f4; text-decoration: none; font-size: .875rem; }
 .app-nav a:hover { text-decoration: underline; }

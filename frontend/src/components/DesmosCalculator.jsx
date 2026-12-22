@@ -91,6 +91,7 @@ export default function DesmosCalculator({ config, lessonCode }) {
         ref={containerRef}
         className="desmos-calculator"
         data-testid="desmos-calculator"
+        role="region"
         aria-label={config.title}
       />
     </Tile>
