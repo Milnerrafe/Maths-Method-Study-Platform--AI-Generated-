@@ -1,0 +1,63 @@
+# Release versioning
+
+## Scheme
+
+- **Commit releases:** every commit receives an annotated `v0.0.N` tag in chronological order. Existing commits are tagged `v0.0.1` through `v0.0.35`.
+- **User deployments:** every push to Fedora that changes the user-facing application, including a media-only catalog deployment, receives an annotated `v0.M.0` tag. The minor version increments for each deployment.
+- **Baseline:** `v0.1.0` is assigned to commit `4565d05`, the latest known user-facing deployment when this scheme was adopted. Earlier deployments are not reconstructed or tagged because their exact deployment history is not available.
+- **GitHub:** tags are local only. No Git remote or `gh` CLI is configured, and no GitHub release or push has been performed.
+
+## Commit releases
+
+| Tag | Commit | Subject |
+| --- | --- | --- |
+| `v0.0.1` | `9cb8cd3` | Initial commit |
+| `v0.0.2` | `6264700` | Build Study Maths learning platform |
+| `v0.0.3` | `de3c944` | Add local video encoding and simplify Carbon UI |
+| `v0.0.4` | `c7f5545` | Curate relevant Eddie Woo videos for every dot point |
+| `v0.0.5` | `f3cc5e2` | Limit video encoding to curated uploads |
+| `v0.0.6` | `e20026b` | Make curriculum catalog updates atomic |
+| `v0.0.7` | `44300eb` | Recover stale video encoder locks |
+| `v0.0.8` | `3592cf3` | Verify local video playback at 3x speed |
+| `v0.0.9` | `1efbc7c` | Add persistent 0.1 to 3x playback speed control |
+| `v0.0.10` | `34be0de` | Link newly encoded lessons to local video streams |
+| `v0.0.11` | `5d88b5e` | Link additional encoded lessons to local playback |
+| `v0.0.12` | `fb61b9b` | Reduce Downey polling overhead during video encoding |
+| `v0.0.13` | `a9ec128` | Document curated media pipeline and persistent playback |
+| `v0.0.14` | `c7ecb3e` | Add Desmos calculators to graphing and calculus lessons |
+| `v0.0.15` | `7972de1` | Link latest encoded videos to local playback |
+| `v0.0.16` | `574bc0c` | Document Desmos calculator configuration |
+| `v0.0.17` | `a06a129` | Fix accessibility issues and add axe regression audit |
+| `v0.0.18` | `96880b3` | Add offline PWA widgets and synchronization |
+| `v0.0.19` | `f361627` | Register encoded local lesson videos |
+| `v0.0.20` | `67facd0` | Register newly encoded frequency videos |
+| `v0.0.21` | `abf042e` | Wait for confirmed offline progress synchronization |
+| `v0.0.22` | `979b08b` | Register encoded cumulative frequency video |
+| `v0.0.23` | `97e3505` | Register logarithm laws video |
+| `v0.0.24` | `ffe7b9a` | Improve maths rendering and mobile navigation |
+| `v0.0.25` | `69dbf71` | Expand Desmos learning examples |
+| `v0.0.26` | `fc223a0` | Register trigonometry and probability encodes |
+| `v0.0.27` | `5a8c336` | Improve maths accessibility and search controls |
+| `v0.0.28` | `5a5771f` | Add local semantic lesson search |
+| `v0.0.29` | `8336f9e` | Speed up local video encoding |
+| `v0.0.30` | `e65ea95` | Register second local video encoding batch |
+| `v0.0.31` | `09acdb1` | Register third local video encoding batch |
+| `v0.0.32` | `80bfe2a` | Cover maths, version, and mobile navigation in smoke tests |
+| `v0.0.33` | `a4fd8c4` | Wait for maths content in browser smoke tests |
+| `v0.0.34` | `f37a030` | Register unit-circle trigonometry encode |
+| `v0.0.35` | `4565d05` | Register logarithmic derivative encode |
+
+## Deployment releases
+
+| Tag | Deployed commit | Note |
+| --- | --- | --- |
+| `v0.1.0` | `4565d05` | Baseline current user deployment at scheme adoption |
+
+The next navigation deployment will be `v0.2.0`. Its commit will be tagged `v0.0.37`; the versioning documentation commit is `v0.0.36`.
+
+## Release process
+
+1. After each commit, create the next chronological `v0.0.N` annotated tag on that commit.
+2. Before a user-facing deployment, increment the deployment minor version in `frontend/package.json` and `frontend/package-lock.json`.
+3. Deploy and verify the application, then create the corresponding `v0.M.0` annotated tag on the deployed commit and record it in this file.
+4. Media-only catalog updates count as deployments and follow the same minor-version rule.
