@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Button, InlineNotification, Loading, Select, SelectItem, Tag, Tile } from '@carbon/react';
+import { Button, InlineNotification, Loading, Search, Select, SelectItem, Tag, Tile } from '@carbon/react';
 import { ArrowRight } from '@carbon/icons-react';
 import { api } from '../api';
 import ViewToggle from '../components/ViewToggle';
+import MathText from '../components/MathText';
 
 function cardImage(lesson) {
   if (lesson.unit === 1) return '/images/card-functions.svg';
@@ -73,6 +74,14 @@ export default function CurriculumPage() {
         <div className="page-heading-actions"><Tag type="blue">{lessons.length} lessons</Tag><ViewToggle view={view} onChange={setView} label="Lesson view" /></div>
       </div>
       <Tile className="filter-panel">
+        <Search
+          id="lesson-search"
+          labelText="Search lessons"
+          placeholder="Search by topic or idea"
+          closeButtonLabelText="Clear search"
+          value={query}
+          onChange={(event) => updateFilter('q', event.target.value)}
+        />
         <Select id="year-filter" labelText="Year" value={year} onChange={(event) => updateFilter('year', event.target.value)}>
           <SelectItem value="" text="All years" />
           <SelectItem value="11" text="Year 11" />
@@ -93,8 +102,8 @@ export default function CurriculumPage() {
                 <div className="lesson-card-image"><img src={cardImage(lesson)} alt="" loading="lazy" /><span className="lesson-code">{lesson.code}</span></div>
                 <div className="lesson-card-body">
                   <div className="lesson-card-tags"><Tag size="sm" type="gray">Year {lesson.year}</Tag><Tag size="sm" type="blue">Unit {lesson.unit}</Tag>{lesson.progress?.status === 'completed' && <Tag size="sm" type="green">Done</Tag>}</div>
-                  <h2>{lesson.topicTitle}</h2>
-                  <p>{lesson.title}</p>
+                  <h2><MathText text={lesson.topicTitle} /></h2>
+                  <p><MathText text={lesson.title} /></p>
                   <span className="card-action">Open <ArrowRight size={16} /></span>
                 </div>
               </Link>

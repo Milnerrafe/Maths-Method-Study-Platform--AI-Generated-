@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from '@carbon/icons-react';
 import { api, jsonOptions } from '../api';
 import { useAuth } from '../AuthContext';
 import VideoPlayer from '../components/VideoPlayer';
+import MathText from '../components/MathText';
 import { InteractiveExample, NextUp, PracticeQuestions, WorkedExample } from '../components/LearningBlocks';
 
 export default function LessonPage() {
@@ -106,9 +107,9 @@ export default function LessonPage() {
         <div className="lesson-main">
           <header className="lesson-header">
             <div className="lesson-card-tags"><Tag type="blue">Year {lesson.year}</Tag><Tag type="gray">Unit {lesson.unit}</Tag><Tag type="purple">{lesson.topic}</Tag>{lesson.progress?.status === 'completed' && <Tag type="green">Completed</Tag>}</div>
-            <h1>{lesson.topicTitle}</h1>
+            <h1><MathText text={lesson.topicTitle} /></h1>
             <p className="dot-point-label">Syllabus dot point {lesson.code}</p>
-            <p className="dot-point-text">{lesson.description}</p>
+            <p className="dot-point-text"><MathText text={lesson.description} /></p>
           </header>
           {saveMessage && <InlineNotification kind="info" title="Progress" subtitle={saveMessage} lowContrast onClose={() => setSaveMessage('')} />}
           <VideoPlayer

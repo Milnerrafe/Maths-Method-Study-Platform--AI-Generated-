@@ -5,6 +5,7 @@ import { ArrowRight, Play } from '@carbon/icons-react';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
 import ViewToggle from '../components/ViewToggle';
+import MathText from '../components/MathText';
 
 const UNIT_DETAILS = [
   { id: 1, year: 11, title: 'Foundations', description: 'Counting, functions and trigonometry.', color: 'blue' },
@@ -58,7 +59,7 @@ export default function HomePage() {
 
       {continueLesson && (
         <Tile className="continue-card">
-          <div><p className="eyebrow">Continue</p><h2>{continueLesson.code} · {continueLesson.topicTitle}</h2></div>
+          <div><p className="eyebrow">Continue</p><h2>{continueLesson.code} · <MathText text={continueLesson.topicTitle} /></h2></div>
           <Button kind="primary" size="md" onClick={() => navigate(`/lesson/${continueLesson.code}`)} renderIcon={ArrowRight}>Open</Button>
         </Tile>
       )}

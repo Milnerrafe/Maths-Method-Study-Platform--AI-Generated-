@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Button, InlineNotification, RadioButton, RadioButtonGroup, Tag, Tile } from '@carbon/react';
 import { ArrowRight, Checkmark } from '@carbon/icons-react';
 import DesmosCalculator from './DesmosCalculator';
+import MathText from './MathText';
 
 export function InteractiveExample({ example, lessonCode }) {
   const [selected, setSelected] = useState('');
@@ -14,20 +15,20 @@ export function InteractiveExample({ example, lessonCode }) {
     <section className="learning-block" aria-labelledby={`interactive-${lessonCode}`}>
       <h2 id={`interactive-${lessonCode}`}>Interactive example</h2>
       <Tile className="example-tile">
-        <p className="question-prompt">{example.prompt}</p>
+        <p className="question-prompt"><MathText text={example.prompt} /></p>
         {example.desmos && <DesmosCalculator config={example.desmos} lessonCode={lessonCode} />}
         <RadioButtonGroup name={`interactive-${lessonCode}`} legendText="Choose an answer" valueSelected={selected} onChange={setSelected} orientation="vertical">
           {example.options.map((option, index) => (
             <RadioButton
               key={option}
               id={`interactive-${lessonCode}-${index}`}
-              labelText={option}
+              labelText={<MathText text={option} />}
               value={String(index)}
             />
           ))}
         </RadioButtonGroup>
         <Button kind="primary" size="md" onClick={() => setSubmitted(true)} disabled={selected === '' || submitted}>Check answer</Button>
-        {submitted && <InlineNotification kind={correct ? 'success' : 'error'} title={correct ? 'Correct' : 'Not quite'} subtitle={example.explanation} lowContrast />}
+        {submitted && <InlineNotification kind={correct ? 'success' : 'error'} title={correct ? 'Correct' : 'Not quite'} subtitle={<MathText text={example.explanation} />} lowContrast />}
       </Tile>
     </section>
   );
@@ -38,10 +39,10 @@ export function WorkedExample({ example, lessonCode }) {
     <section className="learning-block" aria-labelledby="worked-example-heading">
       <h2 id="worked-example-heading">Worked example</h2>
       <Tile className="example-tile worked-example">
-        <h3>{example.title}</h3><p>{example.statement}</p>
+        <h3><MathText text={example.title} /></h3><p><MathText text={example.statement} /></p>
         {example.desmos && <DesmosCalculator config={example.desmos} lessonCode={lessonCode} />}
-        <ol className="steps-list">{example.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
-        <div className="answer-callout"><Tag type="green">Answer</Tag><strong>{example.answer}</strong></div>
+        <ol className="steps-list">{example.steps.map((step, index) => <li key={index}><MathText text={step} /></li>)}</ol>
+        <div className="answer-callout"><Tag type="green">Answer</Tag><strong><MathText text={example.answer} /></strong></div>
       </Tile>
     </section>
   );
@@ -73,20 +74,20 @@ export function PracticeQuestions({ questions, lessonCode, onComplete }) {
           return (
             <Tile className="question-card" key={question.prompt}>
               <fieldset>
-                <legend><span className="question-number">Q{questionIndex + 1}</span>{question.prompt}</legend>
+                <legend><span className="question-number">Q{questionIndex + 1}</span><MathText text={question.prompt} /></legend>
                 <RadioButtonGroup name={`question-${lessonCode}-${questionIndex}`} legendText="Answer" valueSelected={answers[questionIndex] || ''} onChange={(value) => setAnswers((current) => ({ ...current, [questionIndex]: value }))} orientation="vertical">
                   {question.options.map((option, optionIndex) => (
                     <RadioButton
                       key={option}
                       id={`question-${lessonCode}-${questionIndex}-${optionIndex}`}
-                      labelText={option}
+                      labelText={<MathText text={option} />}
                       value={String(optionIndex)}
                     />
                   ))}
                 </RadioButtonGroup>
               </fieldset>
               {question.desmos && <DesmosCalculator config={question.desmos} lessonCode={`${lessonCode}-q${questionIndex}`} />}
-              {submitted && <div className={`answer-feedback ${isCorrect ? 'correct' : 'incorrect'}`}><strong>{isCorrect ? <><Checkmark size={16} /> Correct</> : `Correct answer: ${question.options[question.answer]}`}</strong><p>{question.explanation}</p></div>}
+              {submitted && <div className={`answer-feedback ${isCorrect ? 'correct' : 'incorrect'}`}><strong>{isCorrect ? <><Checkmark size={16} /> Correct</> : <>Correct answer: <MathText text={question.options[question.answer]} /></>}</strong><p><MathText text={question.explanation} /></p></div>}
             </Tile>
           );
         })}
@@ -105,7 +106,7 @@ export function NextUp({ currentLesson, lessons }) {
         {nextLessons.map((lesson) => (
           <Link to={`/lesson/${lesson.code}`} className="next-up-card" key={lesson.code}>
             <img src={lesson.video.thumbnailUrl} alt="" loading="lazy" />
-            <span><span className="lesson-code">{lesson.code}</span><strong>{lesson.topicTitle}</strong></span>
+            <span><span className="lesson-code">{lesson.code}</span><strong><MathText text={lesson.topicTitle} /></strong></span>
             <ArrowRight size={16} />
           </Link>
         ))}

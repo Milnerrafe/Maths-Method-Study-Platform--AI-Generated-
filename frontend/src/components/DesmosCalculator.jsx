@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { InlineNotification, Tile } from '@carbon/react';
+import MathText from './MathText';
 
 let configPromise;
 let desmosPromise;
@@ -84,7 +85,7 @@ export default function DesmosCalculator({ config, lessonCode }) {
   return (
     <Tile className="desmos-tile">
       <div className="desmos-heading">
-        <h3>{config.title}</h3>
+        <h3><MathText text={config.title} /></h3>
         <span>Desmos</span>
       </div>
       <div
