@@ -11136,7 +11136,7 @@
         "embedUrl": "https://www.youtube.com/embed/1-XmMhOIgaA",
         "watchUrl": "https://www.youtube.com/watch?v=1-XmMhOIgaA",
         "thumbnailUrl": "https://i.ytimg.com/vi/1-XmMhOIgaA/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/1-XmMhOIgaA.mp4"
       },
       "interactive": {
         "prompt": "For 3 independent tosses of a fair coin, what is P(exactly 2 heads)?",
@@ -13447,7 +13447,7 @@
         "embedUrl": "https://www.youtube.com/embed/1-XmMhOIgaA",
         "watchUrl": "https://www.youtube.com/watch?v=1-XmMhOIgaA",
         "thumbnailUrl": "https://i.ytimg.com/vi/1-XmMhOIgaA/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/1-XmMhOIgaA.mp4"
       },
       "interactive": {
         "prompt": "For f(x) = 2x on 0 ≤ x ≤ 1, what is P(0 ≤ X ≤ 1/2)?",
