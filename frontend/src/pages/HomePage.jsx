@@ -6,6 +6,7 @@ import { api } from '../api';
 import { useAuth } from '../AuthContext';
 import ViewToggle from '../components/ViewToggle';
 import MathText from '../components/MathText';
+import { SyllabusCode, UnitIcon } from '../components/UnitIcon';
 
 const UNIT_DETAILS = [
   { id: 1, year: 11, title: 'Foundations', description: 'Counting, functions and trigonometry.', color: 'blue' },
@@ -59,7 +60,7 @@ export default function HomePage() {
 
       {continueLesson && (
         <Tile className="continue-card">
-          <div><p className="eyebrow">Continue</p><h2>{continueLesson.code} · <MathText text={continueLesson.topicTitle} /></h2></div>
+          <div><p className="eyebrow">Continue</p><h2><SyllabusCode code={continueLesson.code} unit={continueLesson.unit} /> · <MathText text={continueLesson.topicTitle} /></h2></div>
           <Button kind="primary" size="md" onClick={() => navigate(`/lesson/${continueLesson.code}`)} renderIcon={ArrowRight}>Open</Button>
         </Tile>
       )}
@@ -79,7 +80,7 @@ export default function HomePage() {
         <div className={`unit-grid ${unitView === 'list' ? 'list-view' : ''}`}>
           {UNIT_DETAILS.map((unit) => (
             <Link to={`/curriculum?unit=${unit.id}`} className="unit-card" key={unit.id}>
-              <Tag type={unit.color}>Year {unit.year} · Unit {unit.id}</Tag>
+              <div className="unit-card-label"><UnitIcon unit={unit.id} className="unit-card-icon" /><Tag type={unit.color}>Year {unit.year} · Unit {unit.id}</Tag></div>
               <h3>{unit.title}</h3>
               <p>{unit.description}</p>
               <span>{unitLessons(unit.id) || '—'} dot points <ArrowRight size={15} /></span>

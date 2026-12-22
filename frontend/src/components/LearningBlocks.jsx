@@ -4,6 +4,7 @@ import { Button, InlineNotification, RadioButton, RadioButtonGroup, Tag, TextInp
 import { ArrowRight, Checkmark } from '@carbon/icons-react';
 import DesmosCalculator from './DesmosCalculator';
 import MathText from './MathText';
+import { SyllabusCode } from './UnitIcon';
 
 export function InteractiveExample({ example, lessonCode }) {
   const [selected, setSelected] = useState('');
@@ -297,7 +298,7 @@ export function NextUp({ currentLesson, lessons }) {
         {nextLessons.map((lesson) => (
           <Link to={`/lesson/${lesson.code}`} className="next-up-card" key={lesson.code}>
             <img src={lesson.video.thumbnailUrl} alt="" loading="lazy" />
-            <span><span className="lesson-code">{lesson.code}</span><strong><MathText text={lesson.topicTitle} /></strong></span>
+            <span><SyllabusCode code={lesson.code} unit={lesson.unit} className="lesson-code" /><strong><MathText text={lesson.topicTitle} /></strong></span>
             <ArrowRight size={16} />
           </Link>
         ))}

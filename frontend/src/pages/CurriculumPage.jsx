@@ -5,12 +5,7 @@ import { ArrowRight } from '@carbon/icons-react';
 import { api } from '../api';
 import ViewToggle from '../components/ViewToggle';
 import MathText from '../components/MathText';
-
-function cardImage(lesson) {
-  if (lesson.unit === 1) return '/images/card-functions.svg';
-  if (lesson.unit === 2 || lesson.unit === 3) return '/images/card-calculus.svg';
-  return '/images/card-statistics.svg';
-}
+import { SyllabusCode } from '../components/UnitIcon';
 
 export default function CurriculumPage({ searchOnly = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -119,8 +114,9 @@ export default function CurriculumPage({ searchOnly = false }) {
           {lessons.map((lesson) => (
             <Tile className="lesson-card" key={lesson.code}>
               <Link to={`/lesson/${lesson.code}`} className="lesson-card-link">
-                <div className="lesson-card-image"><img src={cardImage(lesson)} alt="" loading="lazy" /><span className="lesson-code">{lesson.code}</span></div>
+                <div className="lesson-card-image"><img src={lesson.video.thumbnailUrl} alt="" loading="lazy" /></div>
                 <div className="lesson-card-body">
+                  <SyllabusCode code={lesson.code} unit={lesson.unit} className="lesson-code" />
                   <div className="lesson-card-tags"><Tag size="sm" type="gray">Year {lesson.year}</Tag><Tag size="sm" type="blue">Unit {lesson.unit}</Tag>{lesson.progress?.status === 'completed' && <Tag size="sm" type="green">Done</Tag>}</div>
                   <h2><MathText text={lesson.topicTitle} /></h2>
                   <p><MathText text={lesson.title} /></p>

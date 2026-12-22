@@ -8,7 +8,10 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: [
-        'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'images/hero-study.svg',
+        'icons/icon.svg', 'icons/icon-16.png', 'icons/icon-32.png', 'icons/icon-48.png',
+        'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-1024.png',
+        'images/hero-study.svg', 'images/units/unit-1.svg', 'images/units/unit-2.svg',
+        'images/units/unit-3.svg', 'images/units/unit-4.svg',
         'widgets/progress-template.json', 'widgets/quick-actions-template.json', 'offline-queue.js',
       ],
       manifest: {

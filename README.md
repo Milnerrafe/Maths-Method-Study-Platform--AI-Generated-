@@ -10,7 +10,7 @@ A guided SCSA Mathematics Methods ATAR study platform covering **178 numbered do
 - Authorized local MP4s are streamed by Flask with HTTP range support when available; YouTube embedding is the fallback. The Carbon native-player slider offers 0.1×–3× speed, defaults to 1×, and preserves the choice across lessons, browser sessions, and logged-in accounts.
 - Responsive mobile layout with a Carbon bottom tab bar, dedicated Search and Continue pages, an adaptive lesson-resume widget, 16px mobile form controls to prevent Safari zoom, iOS-safe colors and safe-area spacing, a version footer, installable PWA manifest, service worker, offline indicator, install prompt, app shortcuts, and Windows Adaptive Card widgets.
 - Offline lesson/catalog caching, explicit **Save for offline** video copies (up to 300 MB each), and account-specific progress queuing with synchronization after reconnecting.
-- Every dot point has an explicit curated Eddie Woo video match (149 unique uploads across the 178 lessons). Reuse is intentional where one lesson covers related dot points. The example/question bank is currently topic-level seed content and can be expanded into unique dot-point assessments.
+- Every dot point has an explicit curated Eddie Woo video match (150 unique uploads across the 178 lessons). Reuse is intentional where one lesson covers related dot points. Lesson cards use local copies of the official YouTube thumbnails, and the supplied unit artwork appears beside each syllabus code. The example/question bank is currently topic-level seed content and can be expanded into unique dot-point assessments.
 - Desmos graphing calculators enhance 48 interactive examples and 9 question cards, including tangents, derivatives, areas, logarithms, distributions, unit circles, and first-principles derivatives.
 
 ## Local development
@@ -39,6 +39,7 @@ python3 -m unittest server.test_app -v
 cd frontend && npm run build
 # With the Flask server running and Chrome installed:
 cd frontend && npm run test:smoke
+cd frontend && npm run test:assets
 cd frontend && npm run test:pwa
 cd frontend && npm run test:accessibility
 ```
@@ -73,6 +74,13 @@ python3 scripts/expand_videos.py --apply
 ```
 
 The selected upload titles live in `server/video-catalog.json`. An optional full YouTube uploads export can be supplied with `--metadata /path/to/uploads.json` for validation. `scripts/match_videos.py` remains as a compatibility entry point for the same curated matcher.
+
+Official YouTube thumbnails are stored locally in `frontend/public/images/thumbnails/`. To download or reuse all 150 unique thumbnails and update the catalog URLs, run:
+
+```bash
+python3 scripts/download_thumbnails.py
+python3 scripts/download_thumbnails.py --apply
+```
 
 The PDFs and `Plan of action..pdf` are intentionally ignored by git because they are source documents and the plan contains credentials.
 
@@ -116,4 +124,4 @@ See `deploy/README.md` for the systemd service, reverse-proxy example, and Cloud
 
 ## Artwork
 
-The current SVGs are filler artwork. See `docs/ASSET_BRIEF.md` for the exact card and hero image brief to hand to a designer.
+The homepage uses the supplied hero artwork, the four supplied unit SVGs appear beside syllabus codes and on unit cards, and the supplied app-icon sheet is available as SVG plus 16, 32, 48, 180, 192, 512, and 1024 px PNGs. Lesson thumbnails are local copies of the official YouTube images; see `scripts/download_thumbnails.py` to refresh them.

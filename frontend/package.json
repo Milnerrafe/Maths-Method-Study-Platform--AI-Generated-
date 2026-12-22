@@ -1,13 +1,14 @@
 {
   "name": "study-maths-frontend",
   "private": true,
-  "version": "1.7.48",
+  "version": "1.8.50",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test:smoke": "node tests/smoke.mjs",
+    "test:assets": "node tests/assets.mjs",
     "test:pwa": "node tests/pwa.mjs",
     "test:accessibility": "node tests/accessibility.mjs"
   },

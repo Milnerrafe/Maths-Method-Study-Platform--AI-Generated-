@@ -244,7 +244,7 @@ def video_payload(video: dict, local_path: str | None) -> dict:
         'channelId': CHANNEL,
         'embedUrl': f'https://www.youtube.com/embed/{identifier}',
         'watchUrl': f'https://www.youtube.com/watch?v={identifier}',
-        'thumbnailUrl': f'https://i.ytimg.com/vi/{identifier}/hqdefault.jpg',
+        'thumbnailUrl': f'/images/thumbnails/{identifier}.jpg',
         'localPath': local_path,
     }
 

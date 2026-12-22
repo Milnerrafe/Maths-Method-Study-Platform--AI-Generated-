@@ -347,7 +347,7 @@ def main() -> None:
                 "channel": "Eddie Woo", "channelId": "UCq0EGvLTyy-LLT1oUSO_0FQ",
                 "embedUrl": f"https://www.youtube.com/embed/{topic['videoId']}",
                 "watchUrl": f"https://www.youtube.com/watch?v={topic['videoId']}",
-                "thumbnailUrl": f"https://i.ytimg.com/vi/{topic['videoId']}/hqdefault.jpg",
+                "thumbnailUrl": f"/images/thumbnails/{topic['videoId']}.jpg",
                 "localPath": None,
             },
             "interactive": copy.deepcopy(topic["interactive"]),

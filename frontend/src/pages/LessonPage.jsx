@@ -8,6 +8,7 @@ import VideoPlayer from '../components/VideoPlayer';
 import MathText from '../components/MathText';
 import SvgMathAnimation from '../components/SvgMathAnimation';
 import { InteractiveExample, NextUp, PracticeQuestions, WorkedExample } from '../components/LearningBlocks';
+import { SyllabusCode } from '../components/UnitIcon';
 
 function ExplanationSections({ explanation, lessonCode }) {
   if (!explanation) return null;
@@ -155,7 +156,7 @@ export default function LessonPage() {
           <header className="lesson-header">
             <div className="lesson-card-tags"><Tag type="blue">Year {lesson.year}</Tag><Tag type="gray">Unit {lesson.unit}</Tag><Tag type="purple">{lesson.topic}</Tag>{lesson.progress?.status === 'completed' && <Tag type="green">Completed</Tag>}</div>
             <h1><MathText text={lesson.topicTitle} /></h1>
-            <p className="dot-point-label">Syllabus dot point {lesson.code}</p>
+            <p className="dot-point-label">Syllabus dot point <SyllabusCode code={lesson.code} unit={lesson.unit} /></p>
             <p className="dot-point-text"><MathText text={lesson.description} /></p>
           </header>
           {lesson.contentStatus && lesson.contentStatus !== 'transcript_based' && (

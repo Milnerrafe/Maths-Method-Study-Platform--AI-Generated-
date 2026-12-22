@@ -1,0 +1,34 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1_340)">
+<rect width="1000" height="1000" fill="#D0E2FF"/>
+<foreignObject x="0" y="0" width="1000" height="1000" overflow="visible" data-figma-3d="true">
+<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:1000px;height:1000px">
+<div style="position:absolute;left:0;top:0;margin:0;width:830px;height:830px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 85, 85);transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="830" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+</svg>
+<div style="position:absolute;left:0;top:0;margin:0;width:336.9059px;height:383.1833px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 246.2333, 224.1) translate(50%, 50%) rotateX(-25.8892deg) rotateY(-37.5906deg) rotateZ(-0.0673deg) translate(-50%, -50%)">
+<svg xmlns="http://www.w3.org/2000/svg" width="336.906" height="383.183" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+<path d="M0.0632163 0C0.0632163 166.692 -8.23674 383.183 165.372 383.183C338.98 383.183 336.905 134.183 336.905 0" stroke-width="100" stroke="white"/>
+</svg>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="830" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+<rect x="401.167" y="69.1667" width="27.6667" height="691.667" fill="#0F62FE"/>
+<path d="M415 0L474.9 103.75H355.1L415 0Z" fill="#0F62FE"/>
+<path d="M415 830L474.9 726.25H355.1L415 830Z" fill="#0F62FE"/>
+<rect x="69.1667" y="401.167" width="691.667" height="27.6667" fill="#0F62FE"/>
+<path d="M0 415L103.75 355.1L103.75 474.9L0 415Z" fill="#0F62FE"/>
+<path d="M830 415L726.25 355.1V474.9L830 415Z" fill="#0F62FE"/>
+<rect x="140.232" y="624.736" width="27.6667" height="691.667" transform="rotate(-125 140.232 624.736)" fill="#0F62FE"/>
+<path d="M75.6391 653.077L126.269 544.501L194.983 642.635L75.6391 653.077Z" fill="#0F62FE"/>
+<path d="M755.535 177.008L636.191 187.449L704.905 285.584L755.535 177.008Z" fill="#0F62FE"/>
+</svg>
+</div>
+</div>
+</foreignObject>
+</g>
+<defs>
+<clipPath id="clip0_1_340">
+<rect width="1000" height="1000" fill="white"/>
+</clipPath>
+</defs>
+</svg>
