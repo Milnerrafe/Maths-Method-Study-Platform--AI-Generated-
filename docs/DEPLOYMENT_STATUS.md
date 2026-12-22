@@ -5,7 +5,7 @@
 - **Public URL:** https://studymaths.intelligencesystems.org/
 - **LAN URL:** http://192.168.20.3:8000/
 - **Health:** `/api/health` returns `{"status":"ok","lessons":178,"database":"sqlite"}`.
-- **Release:** user release `1.11.57`, deployed commit `6c4a177`; commit tag `v1.10.57` and user-release tag `v1.11.57` are local tags.
+- **Release:** user release `1.12.59`, deployed commit `1cf395f`; commit tag `v1.11.59` and user-release tag `v1.12.59` are local tags.
 - **Install location:** `/opt/study-maths`
 - **Service:** `study-maths.service` is enabled and active under systemd.
 - **Listener:** Gunicorn on `0.0.0.0:8000`.
@@ -23,15 +23,16 @@
 - The supplied hero artwork and four unit SVGs are deployed with native-resolution PNG fallbacks for Safari. Rounded unit icons and syllabus numbers sit inside thumbnail frames with corner offsets; unit cards use plain Carbon-style metadata rather than pills. The supplied app-icon sheet is deployed as SVG and 16, 32, 48, 180, 192, 512, 1024, and 2000 px PNGs, with PWA and Apple touch-icon references.
 - Grid/list and Server/YouTube use Carbon ContentSwitcher in icon mode. Login uses a User icon; logout retains its icon. Offline save/remove and Open on YouTube actions are in the playback-source row. The custom player supports click-to-play/pause, hover/focus-visible control hiding, fullscreen enter/exit, Safari native fullscreen fallback, and integrated playback-speed controls; the local-video tag has been removed.
 - The Continue lesson progress bar has been removed.
+- The home page is always grid view, uses “Maths Methods Study Guide” branding without SCSA/2026 labels, and includes a 1200×630 hero-derived Open Graph/Twitter sharing image.
 - The lessons filter supports All lessons (default), Completed, and Not completed.
 - Semantic search is active with the `BAAI/bge-small-en-v1.5` model and the rebuilt 178-lesson index.
 
 ## Verification
 
 - Eleven Flask/SQLite tests pass.
-- The production frontend build passes at version `1.11.57`.
+- The production frontend build passes at version `1.12.59`.
 - Local and public browser smoke tests pass, including account creation, practice questions, progress persistence, Desmos, and local video playback preferences.
-- Local and public asset browser tests pass for local thumbnails, thumbnail unit/code badges, Carbon view/source controls, player behavior, Safari PNG fallbacks, hero artwork, PWA icons, and mobile layout.
+- Local and public asset browser tests pass for local thumbnails, thumbnail unit/code badges, Carbon view/source controls, player behavior, Safari PNG fallbacks, hero artwork, OG/Twitter metadata and image delivery, PWA icons, and mobile layout.
 - Local and public browser checks cover the ContentSwitcher, User login icon, All/Completed/Not completed progress filters, video click play/pause, fullscreen enter/exit, control auto-hiding, and Continue progress-bar removal.
 - Local and public PWA tests pass for manifest/widgets, offline video, and offline progress synchronization.
 - Local and public accessibility audits report zero violation types across all tested pages.

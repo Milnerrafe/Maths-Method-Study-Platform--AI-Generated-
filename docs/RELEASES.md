@@ -22,6 +22,7 @@
 | `v1.8.52` | `05e56ff` | Refine Carbon navigation, thumbnail badges, metadata, and the video player |
 | `v1.9.55` | `16da538` | Add icon ContentSwitcher, User login icon, and lesson progress filtering |
 | `v1.10.57` | `6c4a177` | Refine playback controls and add Safari artwork fallbacks |
+| `v1.11.59` | `1cf395f` | Simplify the home grid, update study guide branding, and add hero-based social sharing artwork |
 
 ## 1.x user deployments
 
@@ -36,6 +37,7 @@
 | `v1.9.52` | `05e56ff` | Thumbnail-frame unit/code badges, plain metadata, Carbon view/source toggles, custom player with integrated speed, and header contrast fixes; verified on the public hostname |
 | `v1.10.55` | `16da538` | Icon-mode ContentSwitcher, User login icon, and All/Completed/Not completed lesson filtering; verified on the public hostname |
 | `v1.11.57` | `6c4a177` | Icon playback-source switcher, header offline/YouTube actions, fullscreen and hover player behavior, Safari PNG fallbacks, and Continue progress-bar removal; verified on the public hostname |
+| `v1.12.59` | `1cf395f` | Grid-only home page, Maths Methods Study Guide branding, and hero-derived Open Graph/Twitter sharing image; verified on the public hostname |
 
 ## Historical commit releases (v0.x scheme)
 
