@@ -47,6 +47,7 @@ try {
   await expectDesmos(page, 2);
 
   await page.goto(`${baseURL}/lesson/1.1.5`);
+  await page.locator('.katex').first().waitFor();
   assert.ok(await page.locator('.katex').count() > 0, 'Expected KaTeX-rendered maths');
   assert.equal(await page.getByTestId('app-version').textContent(), 'v1.1.0');
   const localVideo = page.getByTestId('local-video');
