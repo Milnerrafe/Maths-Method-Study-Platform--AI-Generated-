@@ -21,6 +21,7 @@
 | `v1.7.50` | `cdc2cb9` | Use local official YouTube thumbnails and supplied unit, hero, and app artwork |
 | `v1.8.52` | `05e56ff` | Refine Carbon navigation, thumbnail badges, metadata, and the video player |
 | `v1.9.55` | `16da538` | Add icon ContentSwitcher, User login icon, and lesson progress filtering |
+| `v1.10.57` | `6c4a177` | Refine playback controls and add Safari artwork fallbacks |
 
 ## 1.x user deployments
 
@@ -34,6 +35,7 @@
 | `v1.8.50` | `cdc2cb9` | Local official thumbnails, unit icons beside syllabus codes, supplied hero/app artwork, and PWA icon sizes; verified on the public hostname |
 | `v1.9.52` | `05e56ff` | Thumbnail-frame unit/code badges, plain metadata, Carbon view/source toggles, custom player with integrated speed, and header contrast fixes; verified on the public hostname |
 | `v1.10.55` | `16da538` | Icon-mode ContentSwitcher, User login icon, and All/Completed/Not completed lesson filtering; verified on the public hostname |
+| `v1.11.57` | `6c4a177` | Icon playback-source switcher, header offline/YouTube actions, fullscreen and hover player behavior, Safari PNG fallbacks, and Continue progress-bar removal; verified on the public hostname |
 
 ## Historical commit releases (v0.x scheme)
 
