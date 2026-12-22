@@ -1137,7 +1137,7 @@
         "embedUrl": "https://www.youtube.com/embed/Nhi3KciPGO8",
         "watchUrl": "https://www.youtube.com/watch?v=Nhi3KciPGO8",
         "thumbnailUrl": "https://i.ytimg.com/vi/Nhi3KciPGO8/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/Nhi3KciPGO8.mp4"
       },
       "interactive": {
         "prompt": "How many different teams of 2 players can be chosen from a squad of 5 players?",
@@ -2238,7 +2238,7 @@
         "embedUrl": "https://www.youtube.com/embed/NFv6-1oI5LE",
         "watchUrl": "https://www.youtube.com/watch?v=NFv6-1oI5LE",
         "thumbnailUrl": "https://i.ytimg.com/vi/NFv6-1oI5LE/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/NFv6-1oI5LE.mp4"
       },
       "interactive": {
         "prompt": "What is the turning point of y = (x − 2)² + 1?",
@@ -2984,7 +2984,7 @@
         "embedUrl": "https://www.youtube.com/embed/OwXDlwFpwhw",
         "watchUrl": "https://www.youtube.com/watch?v=OwXDlwFpwhw",
         "thumbnailUrl": "https://i.ytimg.com/vi/OwXDlwFpwhw/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/OwXDlwFpwhw.mp4"
       },
       "interactive": {
         "prompt": "What is the turning point of y = (x − 2)² + 1?",
@@ -3926,7 +3926,7 @@
         "embedUrl": "https://www.youtube.com/embed/OJEwU7YnAE8",
         "watchUrl": "https://www.youtube.com/watch?v=OJEwU7YnAE8",
         "thumbnailUrl": "https://i.ytimg.com/vi/OJEwU7YnAE8/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/OJEwU7YnAE8.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
@@ -6876,7 +6876,7 @@
         "embedUrl": "https://www.youtube.com/embed/NRSmIE5MMBQ",
         "watchUrl": "https://www.youtube.com/watch?v=NRSmIE5MMBQ",
         "thumbnailUrl": "https://i.ytimg.com/vi/NRSmIE5MMBQ/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/NRSmIE5MMBQ.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
@@ -9788,7 +9788,7 @@
         "embedUrl": "https://www.youtube.com/embed/Of1lkx9IXu4",
         "watchUrl": "https://www.youtube.com/watch?v=Of1lkx9IXu4",
         "thumbnailUrl": "https://i.ytimg.com/vi/Of1lkx9IXu4/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/Of1lkx9IXu4.mp4"
       },
       "interactive": {
         "prompt": "What is d/dx(eˣ)?",
