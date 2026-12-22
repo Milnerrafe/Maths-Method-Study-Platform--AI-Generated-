@@ -80,8 +80,14 @@ try {
   for (const card of await cards.all()) {
     await card.locator('label').first().click();
   }
+  const progressSaved = page.waitForResponse((response) =>
+    response.url().endsWith('/api/progress/2.3.6') &&
+    response.request().method() === 'PUT' &&
+    response.request().postData()?.includes('completed')
+  );
   await page.getByRole('button', { name: 'Check answers' }).click();
   await page.getByText('3/3 correct', { exact: true }).waitFor();
+  assert.equal((await progressSaved).status(), 200);
   const progress = await page.evaluate(() => fetch('/api/progress').then((response) => response.json()));
   const saved = progress.progress.find((item) => item.lessonCode === '2.3.6');
   assert.equal(saved.status, 'completed');
