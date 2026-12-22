@@ -10,6 +10,7 @@ A guided SCSA Mathematics Methods ATAR study platform covering **178 numbered do
 - Authorized local MP4s are streamed by Flask with HTTP range support when available; YouTube embedding is the fallback. The Carbon native-player slider offers 0.1×–3× speed, defaults to 1×, and preserves the choice across lessons, browser sessions, and logged-in accounts.
 - Responsive mobile layout, installable PWA manifest, service worker, offline indicator, and install prompt.
 - Every dot point has an explicit curated Eddie Woo video match (149 unique uploads across the 178 lessons). Reuse is intentional where one lesson covers related dot points. The example/question bank is currently topic-level seed content and can be expanded into unique dot-point assessments.
+- Desmos graphing calculators enhance 20 interactive examples and 3 question cards, including tangents, derivatives, areas, logarithms, and distributions.
 
 ## Local development
 
@@ -59,6 +60,17 @@ python3 scripts/expand_videos.py --apply
 The selected upload titles live in `server/video-catalog.json`. An optional full YouTube uploads export can be supplied with `--metadata /path/to/uploads.json` for validation. `scripts/match_videos.py` remains as a compatibility entry point for the same curated matcher.
 
 The PDFs and `Plan of action..pdf` are intentionally ignored by git because they are source documents and the plan contains credentials.
+
+## Desmos calculators
+
+Set `DESMOS_API_KEY` in the git-ignored `.env`; see the [Desmos API documentation](https://www.desmos.com/api/v1.12/docs/index.html?lang=en). Flask exposes the browser key through `/api/desmos/config` at runtime. Desmos browser keys are designed for client-side use, but the key is still kept out of React source and git.
+
+Calculator expressions live with the relevant content in `server/curriculum.json`. After regenerating the curriculum or changing the curated examples, review and apply them with:
+
+```bash
+python3 scripts/add_desmos.py
+python3 scripts/add_desmos.py --apply
+```
 
 ## Optional local video pipeline
 
