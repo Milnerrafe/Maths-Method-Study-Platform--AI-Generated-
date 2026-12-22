@@ -78,7 +78,8 @@ export default function Layout({ children }) {
         </nav>
         <Search
           className="header-search"
-          labelText="Search lessons"
+          aria-label="Header lesson search"
+          labelText="Header lesson search"
           placeholder="Search"
           size="sm"
           closeButtonLabelText="Clear search"

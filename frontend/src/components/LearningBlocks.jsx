@@ -23,6 +23,7 @@ export function InteractiveExample({ example, lessonCode }) {
               key={option}
               id={`interactive-${lessonCode}-${index}`}
               labelText={<MathText text={option} />}
+              aria-label={String(option)}
               value={String(index)}
             />
           ))}
@@ -81,6 +82,7 @@ export function PracticeQuestions({ questions, lessonCode, onComplete }) {
                       key={option}
                       id={`question-${lessonCode}-${questionIndex}-${optionIndex}`}
                       labelText={<MathText text={option} />}
+                      aria-label={String(option)}
                       value={String(optionIndex)}
                     />
                   ))}

@@ -15,6 +15,7 @@ function cardImage(lesson) {
 export default function CurriculumPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [lessons, setLessons] = useState([]);
+  const [searchMode, setSearchMode] = useState('lexical');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [query, setQuery] = useState(searchParams.get('q') || '');
@@ -35,12 +36,14 @@ export default function CurriculumPage() {
       api(`/api/lessons?${params.toString()}`)
         .then((data) => {
           setLessons(data.lessons);
+          setSearchMode(data.searchMode || 'lexical');
           setError('');
           window.StudyMathsOffline?.cacheLessons(data.lessons).catch(() => {});
         })
         .catch(async (err) => {
           const cached = await window.StudyMathsOffline?.getCachedLessons().catch(() => []);
           if (cached?.length) {
+            setSearchMode('lexical');
             const term = query.toLowerCase();
             setLessons(cached.filter((lesson) =>
               (!term || `${lesson.code} ${lesson.title} ${lesson.description} ${lesson.topicTitle}`.toLowerCase().includes(term)) &&
@@ -71,12 +74,13 @@ export default function CurriculumPage() {
     <div className="page curriculum-page" aria-busy={loading}>
       <div className="page-heading">
         <div><h1>Lessons</h1></div>
-        <div className="page-heading-actions"><Tag type="blue">{lessons.length} lessons</Tag><ViewToggle view={view} onChange={setView} label="Lesson view" /></div>
+        <div className="page-heading-actions">{searchMode === 'semantic' && <Tag type="purple">Semantic search</Tag>}<Tag type="blue">{lessons.length} lessons</Tag><ViewToggle view={view} onChange={setView} label="Lesson view" /></div>
       </div>
       <Tile className="filter-panel">
         <Search
           id="lesson-search"
-          labelText="Search lessons"
+          aria-label="Curriculum lesson search"
+          labelText="Curriculum lesson search"
           placeholder="Search by topic or idea"
           closeButtonLabelText="Clear search"
           value={query}

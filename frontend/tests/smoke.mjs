@@ -42,7 +42,7 @@ try {
 
   await page.goto(`${baseURL}/lesson/2.3.9`);
   await expectDesmos(page);
-  assert.equal(await page.locator('.desmos-heading h3').textContent(), 'Move the tangent point on y = x²');
+  assert.equal(await page.locator('.desmos-heading h3').getAttribute('aria-label'), 'Move the tangent point on y = x²');
   await page.goto(`${baseURL}/lesson/3.2.10`);
   await expectDesmos(page, 2);
 
@@ -77,7 +77,7 @@ try {
     await card.locator('label').first().click();
   }
   await page.getByRole('button', { name: 'Check answers' }).click();
-  await page.getByText('3/3 correct').waitFor();
+  await page.getByText('3/3 correct', { exact: true }).waitFor();
   const progress = await page.evaluate(() => fetch('/api/progress').then((response) => response.json()));
   const saved = progress.progress.find((item) => item.lessonCode === '2.3.6');
   assert.equal(saved.status, 'completed');

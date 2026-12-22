@@ -85,7 +85,7 @@ export default function DesmosCalculator({ config, lessonCode }) {
   return (
     <Tile className="desmos-tile">
       <div className="desmos-heading">
-        <h3><MathText text={config.title} /></h3>
+        <h3 aria-label={config.title}><MathText text={config.title} /></h3>
         <span>Desmos</span>
       </div>
       <div
