@@ -67,6 +67,12 @@ try {
   await page.reload();
   await answerAndQueueOffline(page);
   await accountContext.setOffline(false);
+  await page.waitForFunction(async () => {
+    const response = await fetch('/api/progress');
+    if (!response.ok) return false;
+    const data = await response.json();
+    return data.progress?.some((item) => item.lessonCode === '1.1.5' && item.status === 'completed');
+  }, undefined, { timeout: 30000 });
   await page.waitForFunction(() => window.StudyMathsOffline.queuedProgress().then((items) => items.length === 0), undefined, { timeout: 30000 });
   const progress = await page.evaluate(() => fetch('/api/progress').then((response) => response.json()));
   assert.equal(progress.progress.find((item) => item.lessonCode === '1.1.5')?.status, 'completed');
