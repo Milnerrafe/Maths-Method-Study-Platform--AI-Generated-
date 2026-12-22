@@ -2559,7 +2559,7 @@
         "embedUrl": "https://www.youtube.com/embed/aYN_aZ2fTc4",
         "watchUrl": "https://www.youtube.com/watch?v=aYN_aZ2fTc4",
         "thumbnailUrl": "https://i.ytimg.com/vi/aYN_aZ2fTc4/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/aYN_aZ2fTc4.mp4"
       },
       "interactive": {
         "prompt": "What is the turning point of y = (x − 2)² + 1?",
@@ -2638,7 +2638,7 @@
         "embedUrl": "https://www.youtube.com/embed/kJVw8D86_2g",
         "watchUrl": "https://www.youtube.com/watch?v=kJVw8D86_2g",
         "thumbnailUrl": "https://i.ytimg.com/vi/kJVw8D86_2g/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/kJVw8D86_2g.mp4"
       },
       "interactive": {
         "prompt": "What is the turning point of y = (x − 2)² + 1?",
@@ -2796,7 +2796,7 @@
         "embedUrl": "https://www.youtube.com/embed/EwZcwr_OPxA",
         "watchUrl": "https://www.youtube.com/watch?v=EwZcwr_OPxA",
         "thumbnailUrl": "https://i.ytimg.com/vi/EwZcwr_OPxA/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/EwZcwr_OPxA.mp4"
       },
       "interactive": {
         "prompt": "What is the turning point of y = (x − 2)² + 1?",
@@ -2954,7 +2954,7 @@
         "embedUrl": "https://www.youtube.com/embed/yfc1ZSKKMt0",
         "watchUrl": "https://www.youtube.com/watch?v=yfc1ZSKKMt0",
         "thumbnailUrl": "https://i.ytimg.com/vi/yfc1ZSKKMt0/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/yfc1ZSKKMt0.mp4"
       },
       "interactive": {
         "prompt": "What is the turning point of y = (x − 2)² + 1?",
@@ -3033,7 +3033,7 @@
         "embedUrl": "https://www.youtube.com/embed/5Hfz6Y12SvM",
         "watchUrl": "https://www.youtube.com/watch?v=5Hfz6Y12SvM",
         "thumbnailUrl": "https://i.ytimg.com/vi/5Hfz6Y12SvM/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/5Hfz6Y12SvM.mp4"
       },
       "interactive": {
         "prompt": "What is the turning point of y = (x − 2)² + 1?",
@@ -6983,7 +6983,7 @@
         "embedUrl": "https://www.youtube.com/embed/9D8xcMnXKHg",
         "watchUrl": "https://www.youtube.com/watch?v=9D8xcMnXKHg",
         "thumbnailUrl": "https://i.ytimg.com/vi/9D8xcMnXKHg/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/9D8xcMnXKHg.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
