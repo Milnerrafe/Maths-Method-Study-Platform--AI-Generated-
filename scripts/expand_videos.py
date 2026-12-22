@@ -287,7 +287,9 @@ def main() -> None:
     local_lessons = sum(bool(lesson['video'].get('localPath')) for lesson in lessons)
     print(f'Lessons={len(lessons)} unique_videos={before}->{after} changed={changed} local_lessons={local_lessons}')
     if args.apply:
-        CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        temporary = CATALOG.with_name(f'.{CATALOG.name}.tmp')
+        temporary.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        temporary.replace(CATALOG)
         print(f'Updated {CATALOG}')
     else:
         print('Dry run only; rerun with --apply to write the catalog.')

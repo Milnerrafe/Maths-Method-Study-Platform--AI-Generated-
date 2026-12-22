@@ -64,7 +64,9 @@ def link_video(identifier: str) -> None:
             lesson['video']['localPath'] = f'encoded/{identifier}.mp4'
             changed = True
     if changed:
-        CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        temporary = CATALOG.with_name(f'.{CATALOG.name}.tmp')
+        temporary.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        temporary.replace(CATALOG)
 
 
 def encode(identifier: str, source: Path) -> Path | None:
