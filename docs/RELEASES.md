@@ -3,10 +3,22 @@
 ## Scheme
 
 - **Version format:** `1.<deployment>.<commit>`. The major version is `1` because the application has been publicly released.
-- **Commit releases:** each commit increments the final digit. There are 42 existing commits, so the next commit is `1.3.43` while deployment 3 is current.
-- **User deployments:** each push to Fedora that changes the user-facing application, including a media-only catalog deployment, increments the second digit. There are 3 existing deployments, so the next user release is `1.4.43`.
+- **Commit releases:** each commit increments the final digit. Commit 43 is tagged `v1.3.43`; subsequent commit tags use the current deployment number and the chronological commit number.
+- **User deployments:** each push to Fedora that changes the user-facing application, including a media-only catalog deployment, increments the second digit. Deployment 4 is `v1.4.43`.
 - **Historical tags:** the existing `v0.x` tags are retained as superseded historical tags. New commit and deployment tags use the `1.x` scheme above.
 - **GitHub:** tags are local only until a remote is configured; no GitHub release or push has been performed.
+
+## 1.x commit releases
+
+| Tag | Commit | Subject |
+| --- | --- | --- |
+| `v1.3.43` | `9617a54` | Harden secret ignores and deploy the next media batch |
+
+## 1.x user deployments
+
+| Tag | Deployed commit | Note |
+| --- | --- | --- |
+| `v1.4.43` | `9617a54` | Security ignore rules, versioning update, and two additional local-video lesson links; verified on the public hostname |
 
 ## Historical commit releases (v0.x scheme)
 
