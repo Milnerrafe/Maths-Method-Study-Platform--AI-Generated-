@@ -4889,7 +4889,7 @@
         "embedUrl": "https://www.youtube.com/embed/I0iT3WUNMp4",
         "watchUrl": "https://www.youtube.com/watch?v=I0iT3WUNMp4",
         "thumbnailUrl": "https://i.ytimg.com/vi/I0iT3WUNMp4/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/I0iT3WUNMp4.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
