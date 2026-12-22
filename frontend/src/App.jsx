@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage';
 import CurriculumPage from './pages/CurriculumPage';
 import LessonPage from './pages/LessonPage';
 import LoginPage from './pages/LoginPage';
+import ContinuePage from './pages/ContinuePage';
 
 function NotFound() {
   return (
@@ -23,6 +24,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/curriculum" element={<CurriculumPage />} />
+        <Route path="/search" element={<CurriculumPage searchOnly />} />
+        <Route path="/continue" element={<ContinuePage />} />
         <Route path="/lesson/:code" element={<LessonPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="*" element={<NotFound />} />

@@ -8,7 +8,7 @@ A guided SCSA Mathematics Methods ATAR study platform covering **178 numbered do
 - React + Vite front end using IBM Carbon components, icons, and React KaTeX maths rendering.
 - Every dot point has a lesson page with its exact syllabus wording, an Eddie Woo video, an interactive check, a worked example, three practice questions, answers, and a Next up rail.
 - Authorized local MP4s are streamed by Flask with HTTP range support when available; YouTube embedding is the fallback. The Carbon native-player slider offers 0.1×–3× speed, defaults to 1×, and preserves the choice across lessons, browser sessions, and logged-in accounts.
-- Responsive mobile layout with a Carbon bottom tab bar, iOS-safe colors and safe-area spacing, a version footer, installable PWA manifest, service worker, offline indicator, install prompt, app shortcuts, and Windows Adaptive Card widgets.
+- Responsive mobile layout with a Carbon bottom tab bar, dedicated Search and Continue pages, an adaptive lesson-resume widget, 16px mobile form controls to prevent Safari zoom, iOS-safe colors and safe-area spacing, a version footer, installable PWA manifest, service worker, offline indicator, install prompt, app shortcuts, and Windows Adaptive Card widgets.
 - Offline lesson/catalog caching, explicit **Save for offline** video copies (up to 300 MB each), and account-specific progress queuing with synchronization after reconnecting.
 - Every dot point has an explicit curated Eddie Woo video match (149 unique uploads across the 178 lessons). Reuse is intentional where one lesson covers related dot points. The example/question bank is currently topic-level seed content and can be expanded into unique dot-point assessments.
 - Desmos graphing calculators enhance 48 interactive examples and 9 question cards, including tangents, derivatives, areas, logarithms, distributions, unit circles, and first-principles derivatives.
@@ -74,7 +74,7 @@ The PDFs and `Plan of action..pdf` are intentionally ignored by git because they
 
 ## Semantic search
 
-The app uses local `fastembed` embeddings from `BAAI/bge-small-en-v1.5`; no external search API is required. Build or refresh the checked-in index after changing curriculum content:
+The dedicated `/search` page uses local `fastembed` embeddings from `BAAI/bge-small-en-v1.5`; no external search API is required. The `/continue` page shows the most recently opened lesson in an adaptive Carbon resume widget, with account progress as a fallback. Build or refresh the checked-in index after changing curriculum content:
 
 ```bash
 .venv/bin/python scripts/build_search_index.py

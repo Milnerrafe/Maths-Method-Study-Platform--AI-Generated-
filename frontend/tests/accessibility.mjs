@@ -15,6 +15,8 @@ const pages = [
   ['login', '/login'],
   ['lesson', '/lesson/1.1.5'],
   ['desmos-lesson', '/lesson/2.3.9'],
+  ['search', '/search?q=derivative'],
+  ['continue', '/continue'],
 ];
 let failures = 0;
 

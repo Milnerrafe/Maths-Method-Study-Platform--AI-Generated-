@@ -12,7 +12,7 @@ function cardImage(lesson) {
   return '/images/card-statistics.svg';
 }
 
-export default function CurriculumPage() {
+export default function CurriculumPage({ searchOnly = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [lessons, setLessons] = useState([]);
   const [searchMode, setSearchMode] = useState('lexical');
@@ -27,12 +27,19 @@ export default function CurriculumPage() {
   useEffect(() => setQuery(urlQuery), [urlQuery]);
 
   useEffect(() => {
+    if (searchOnly && !query) {
+      setLessons([]);
+      setLoading(false);
+      setError('');
+      setSearchMode('lexical');
+      return;
+    }
     const timer = setTimeout(() => {
       setLoading(true);
       const params = new URLSearchParams();
       if (query) params.set('q', query);
-      if (year) params.set('year', year);
-      if (unit) params.set('unit', unit);
+      if (!searchOnly && year) params.set('year', year);
+      if (!searchOnly && unit) params.set('unit', unit);
       api(`/api/lessons?${params.toString()}`)
         .then((data) => {
           setLessons(data.lessons);
@@ -47,8 +54,8 @@ export default function CurriculumPage() {
             const term = query.toLowerCase();
             setLessons(cached.filter((lesson) =>
               (!term || `${lesson.code} ${lesson.title} ${lesson.description} ${lesson.topicTitle}`.toLowerCase().includes(term)) &&
-              (!year || String(lesson.year) === year) &&
-              (!unit || String(lesson.unit) === unit)
+              (searchOnly || !year || String(lesson.year) === year) &&
+              (searchOnly || !unit || String(lesson.unit) === unit)
             ));
           } else {
             setError(err.message);
@@ -57,7 +64,7 @@ export default function CurriculumPage() {
         .finally(() => setLoading(false));
     }, query ? 250 : 0);
     return () => clearTimeout(timer);
-  }, [query, year, unit]);
+  }, [query, year, unit, searchOnly]);
 
   const updateFilter = (key, value) => {
     const next = new URLSearchParams(searchParams);
@@ -73,29 +80,38 @@ export default function CurriculumPage() {
   return (
     <div className="page curriculum-page" aria-busy={loading}>
       <div className="page-heading">
-        <div><h1>Lessons</h1></div>
-        <div className="page-heading-actions">{searchMode === 'semantic' && <Tag type="purple">Semantic search</Tag>}<Tag type="blue">{lessons.length} lessons</Tag><ViewToggle view={view} onChange={setView} label="Lesson view" /></div>
+        <div><h1>{searchOnly ? 'Search' : 'Lessons'}</h1></div>
+        <div className="page-heading-actions">
+          {searchMode === 'semantic' && <Tag type="purple">Semantic search</Tag>}
+          <Tag type="blue">{lessons.length} lessons</Tag>
+          <ViewToggle view={view} onChange={setView} label="Lesson view" />
+        </div>
       </div>
-      <Tile className="filter-panel">
+      <Tile className={searchOnly ? 'search-only-panel' : 'filter-panel'}>
         <Search
           id="lesson-search"
-          aria-label="Curriculum lesson search"
-          labelText="Curriculum lesson search"
+          aria-label={searchOnly ? 'Site lesson search' : 'Curriculum lesson search'}
+          labelText={searchOnly ? 'Site lesson search' : 'Curriculum lesson search'}
           placeholder="Search by topic or idea"
           closeButtonLabelText="Clear search"
           value={query}
+          autoFocus={searchOnly}
           onChange={(event) => updateFilter('q', event.target.value)}
         />
-        <Select id="year-filter" labelText="Year" value={year} onChange={(event) => updateFilter('year', event.target.value)}>
-          <SelectItem value="" text="All years" />
-          <SelectItem value="11" text="Year 11" />
-          <SelectItem value="12" text="Year 12" />
-        </Select>
-        <Select id="unit-filter" labelText="Unit" value={unit} onChange={(event) => updateFilter('unit', event.target.value)}>
-          <SelectItem value="" text="All units" />
-          {[1, 2, 3, 4].map((value) => <SelectItem key={value} value={String(value)} text={`Unit ${value}`} />)}
-        </Select>
-        <Button kind="ghost" size="md" onClick={clearFilters}>Clear</Button>
+        {!searchOnly && (
+          <>
+            <Select id="year-filter" labelText="Year" value={year} onChange={(event) => updateFilter('year', event.target.value)}>
+              <SelectItem value="" text="All years" />
+              <SelectItem value="11" text="Year 11" />
+              <SelectItem value="12" text="Year 12" />
+            </Select>
+            <Select id="unit-filter" labelText="Unit" value={unit} onChange={(event) => updateFilter('unit', event.target.value)}>
+              <SelectItem value="" text="All units" />
+              {[1, 2, 3, 4].map((value) => <SelectItem key={value} value={String(value)} text={`Unit ${value}`} />)}
+            </Select>
+            <Button kind="ghost" size="md" onClick={clearFilters}>Clear</Button>
+          </>
+        )}
       </Tile>
       {error && <InlineNotification kind="error" title="Could not load lessons" subtitle={error} lowContrast />}
       {loading ? <Loading description="Loading lessons" /> : (
@@ -115,7 +131,13 @@ export default function CurriculumPage() {
           ))}
         </div>
       )}
-      {!loading && lessons.length === 0 && <Tile className="empty-state"><h2>No lessons found</h2><Button kind="primary" size="md" onClick={clearFilters}>Clear filters</Button></Tile>}
+      {!loading && lessons.length === 0 && (
+        <Tile className="empty-state">
+          <h2>{searchOnly && !query ? 'Find a lesson' : 'No lessons found'}</h2>
+          <p>{searchOnly && !query ? 'Search by topic, syllabus code, or an idea.' : 'Try another search or clear the filters.'}</p>
+          {(!searchOnly || query) && <Button kind="primary" size="md" onClick={clearFilters}>{searchOnly ? 'Clear search' : 'Clear filters'}</Button>}
+        </Tile>
+      )}
     </div>
   );
 }

@@ -31,6 +31,7 @@ export default function LessonPage() {
         const [detail, catalog] = await Promise.all([api(`/api/lessons/${code}`), api('/api/lessons')]);
         if (cancelled) return;
         setLesson(detail.lesson);
+        try { window.sessionStorage.setItem('study-maths.currentLesson', code); } catch { /* Storage is optional. */ }
         setLessons(catalog.lessons);
         progressRef.current = detail.lesson.progress;
         if (offline) {
@@ -45,6 +46,7 @@ export default function LessonPage() {
         const cachedLessons = canUseOfflineCopy && offline ? await offline.getCachedLessons().catch(() => []) : [];
         if (cachedLesson && cachedLessons.length) {
           setLesson(cachedLesson);
+          try { window.sessionStorage.setItem('study-maths.currentLesson', code); } catch { /* Storage is optional. */ }
           setLessons(cachedLessons);
           progressRef.current = cachedLesson.progress;
           setSaveMessage('Offline copy. Progress will sync when reconnected.');

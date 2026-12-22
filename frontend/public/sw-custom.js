@@ -52,7 +52,7 @@ async function handleWidgetAction(action) {
     'browse-lessons': '/curriculum',
     'open-year-11': '/curriculum?year=11',
     'open-year-12': '/curriculum?year=12',
-    'open-search': '/curriculum',
+    'open-search': '/search',
   };
   return openApp(destinations[action] || '/');
 }

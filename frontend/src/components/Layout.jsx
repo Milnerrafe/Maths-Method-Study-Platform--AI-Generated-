@@ -9,7 +9,7 @@ import {
   Search,
   Tag,
 } from '@carbon/react';
-import { Download, Home, List, Login, Logout, Search as SearchIcon, User, WifiOff } from '@carbon/icons-react';
+import { Download, Home, List, Login, Logout, Play, Search as SearchIcon, User, WifiOff } from '@carbon/icons-react';
 import { useAuth } from '../AuthContext';
 import ContextMenu from './ContextMenu';
 import packageJson from '../../package.json';
@@ -39,7 +39,7 @@ export default function Layout({ children }) {
   }, []);
 
   useEffect(() => {
-    if (location.pathname === '/curriculum') {
+    if (location.pathname === '/curriculum' || location.pathname === '/search') {
       setSearchQuery(new URLSearchParams(location.search).get('q') || '');
     }
   }, [location.pathname, location.search]);
@@ -47,11 +47,11 @@ export default function Layout({ children }) {
   const updateSearch = (event) => {
     const value = event.target.value;
     setSearchQuery(value);
-    navigate(value ? `/curriculum?q=${encodeURIComponent(value)}` : '/curriculum', { replace: true });
+    navigate(value ? `/search?q=${encodeURIComponent(value)}` : '/search', { replace: true });
   };
 
   const openSearch = () => {
-    navigate('/curriculum');
+    navigate('/search');
     window.setTimeout(() => document.getElementById('lesson-search')?.focus(), 150);
   };
 
@@ -73,6 +73,7 @@ export default function Layout({ children }) {
         <HeaderName href="/" prefix="SCSA">Maths Methods</HeaderName>
         <nav className="app-nav" aria-label="Main navigation">
           <Link to="/curriculum">Lessons</Link>
+          <Link to="/continue">Continue</Link>
           <Link to="/curriculum?year=11">Year 11</Link>
           <Link to="/curriculum?year=12">Year 12</Link>
         </nav>
@@ -102,9 +103,9 @@ export default function Layout({ children }) {
       <main id="main-content" className="main-content">{children}</main>
       <nav className="mobile-tab-bar" aria-label="Mobile navigation">
         <Button kind="ghost" size="sm" renderIcon={Home} aria-current={location.pathname === '/' ? 'page' : undefined} onClick={() => navigate('/')}>Home</Button>
-        <Button kind="ghost" size="sm" renderIcon={List} aria-current={location.pathname.startsWith('/lesson') || (location.pathname === '/curriculum' && !location.search.includes('q=')) ? 'page' : undefined} onClick={() => navigate('/curriculum')}>Lessons</Button>
-        <Button kind="ghost" size="sm" renderIcon={SearchIcon} aria-current={location.pathname === '/curriculum' && location.search.includes('q=') ? 'page' : undefined} onClick={openSearch}>Search</Button>
-        <Button kind="ghost" size="sm" renderIcon={user ? Logout : Login} aria-current={location.pathname === '/login' ? 'page' : undefined} onClick={user ? signOut : () => navigate('/login')}>{user ? 'Log out' : 'Log in'}</Button>
+        <Button kind="ghost" size="sm" renderIcon={List} aria-current={location.pathname === '/curriculum' ? 'page' : undefined} onClick={() => navigate('/curriculum')}>Lessons</Button>
+        <Button kind="ghost" size="sm" renderIcon={Play} aria-current={location.pathname === '/continue' || location.pathname.startsWith('/lesson') ? 'page' : undefined} onClick={() => navigate('/continue')}>Continue</Button>
+        <Button kind="ghost" size="sm" renderIcon={SearchIcon} aria-current={location.pathname === '/search' ? 'page' : undefined} onClick={openSearch}>Search</Button>
       </nav>
       <footer className="app-footer">
         <div><strong>Study Maths</strong><span>Years 11–12 · <span data-testid="app-version">v{packageJson.version}</span></span></div>

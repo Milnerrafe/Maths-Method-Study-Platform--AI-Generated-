@@ -29,7 +29,7 @@ export default defineConfig({
           {
             name: 'Continue learning',
             short_name: 'Continue',
-            url: '/',
+            url: '/continue',
             icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }],
           },
           {
@@ -47,7 +47,7 @@ export default defineConfig({
           {
             name: 'Search lessons',
             short_name: 'Search',
-            url: '/curriculum',
+            url: '/search',
             icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }],
           },
         ],
