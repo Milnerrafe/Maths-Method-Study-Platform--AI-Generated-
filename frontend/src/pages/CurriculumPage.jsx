@@ -32,8 +32,24 @@ export default function CurriculumPage() {
       if (year) params.set('year', year);
       if (unit) params.set('unit', unit);
       api(`/api/lessons?${params.toString()}`)
-        .then((data) => { setLessons(data.lessons); setError(''); })
-        .catch((err) => setError(err.message))
+        .then((data) => {
+          setLessons(data.lessons);
+          setError('');
+          window.StudyMathsOffline?.cacheLessons(data.lessons).catch(() => {});
+        })
+        .catch(async (err) => {
+          const cached = await window.StudyMathsOffline?.getCachedLessons().catch(() => []);
+          if (cached?.length) {
+            const term = query.toLowerCase();
+            setLessons(cached.filter((lesson) =>
+              (!term || `${lesson.code} ${lesson.title} ${lesson.description} ${lesson.topicTitle}`.toLowerCase().includes(term)) &&
+              (!year || String(lesson.year) === year) &&
+              (!unit || String(lesson.unit) === unit)
+            ));
+          } else {
+            setError(err.message);
+          }
+        })
         .finally(() => setLoading(false));
     }, query ? 250 : 0);
     return () => clearTimeout(timer);

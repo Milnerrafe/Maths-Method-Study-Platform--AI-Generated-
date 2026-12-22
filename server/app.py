@@ -180,6 +180,48 @@ def create_app(test_config: dict | None = None) -> Flask:
             "SELECT * FROM progress WHERE user_id = ? AND lesson_code = ?", (user_id, code)
         ).fetchone()
 
+    def widget_context():
+        user = current_user()
+        db = get_db()
+        total = db.execute("SELECT COUNT(*) FROM lessons").fetchone()[0]
+        completed = 0
+        if user:
+            completed = db.execute(
+                "SELECT COUNT(*) FROM progress WHERE user_id = ? AND status = 'completed'", (user["id"],)
+            ).fetchone()[0]
+        if user:
+            completed_codes = {
+                row["lesson_code"] for row in db.execute(
+                    "SELECT lesson_code FROM progress WHERE user_id = ? AND status = 'completed'", (user["id"],)
+                )
+            }
+        else:
+            completed_codes = set()
+        next_row = next(
+            (row for row in db.execute("SELECT * FROM lessons ORDER BY position") if row["code"] not in completed_codes),
+            None,
+        )
+        percent = round(completed / total * 100, 1) if total else 0
+        return {
+            "progressText": f"{completed}/{total} dot points complete" if user else f"{total} dot points to explore",
+            "percentText": f"{percent}% complete" if user else "Start your study path",
+            "continueText": f"Continue {next_row['code']}: {next_row['topic_title']}" if next_row else "Browse lessons",
+            "continueCode": next_row["code"] if next_row else "",
+        }
+
+    def widget_response(data):
+        response = jsonify(data)
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @app.get("/api/widgets/progress")
+    def progress_widget():
+        return widget_response(widget_context())
+
+    @app.get("/api/widgets/quick-actions")
+    def quick_actions_widget():
+        return widget_response(widget_context())
+
     @app.get("/api/desmos/config")
     def desmos_config():
         # Desmos calculator.js is a browser API; its key is intentionally

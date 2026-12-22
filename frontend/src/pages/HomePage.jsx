@@ -22,8 +22,17 @@ export default function HomePage() {
   const [unitView, setUnitView] = useState('card');
 
   useEffect(() => {
-    api('/api/continue').then((data) => setContinueLesson(data.lesson)).catch(() => {});
-    api('/api/lessons').then((data) => setLessons(data.lessons)).catch(() => {});
+    api('/api/continue').then((data) => setContinueLesson(data.lesson)).catch(async () => {
+      const cached = await window.StudyMathsOffline?.getCachedLessons().catch(() => []);
+      if (cached?.length) setContinueLesson(cached[0]);
+    });
+    api('/api/lessons').then((data) => {
+      setLessons(data.lessons);
+      window.StudyMathsOffline?.cacheLessons(data.lessons).catch(() => {});
+    }).catch(async () => {
+      const cached = await window.StudyMathsOffline?.getCachedLessons().catch(() => []);
+      if (cached?.length) setLessons(cached);
+    });
     if (user) api('/api/stats').then(setStats).catch(() => setStats(null));
     else setStats(null);
   }, [user]);

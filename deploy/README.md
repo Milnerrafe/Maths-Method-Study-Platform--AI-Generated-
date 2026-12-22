@@ -41,3 +41,9 @@ curl -I https://studymaths.intelligencesystems.org/
 ```
 
 Then run the browser smoke test with `BASE_URL=https://studymaths.intelligencesystems.org` if Chrome can reach the public URL. Check registration, progress persistence after reload, mobile layout, PWA installability, and YouTube fallback.
+
+## PWA deployment notes
+
+Keep the frontend, service worker, manifest, widget templates, and API on the same origin so the service worker can control offline navigation and widget requests. Do not add a runtime cache for `/api/*`; lesson and progress data use the explicit IndexedDB offline layer instead. Offline video copies live in the browser's IndexedDB, not on the Fedora host, and are limited to 300 MB per video.
+
+Windows widgets require a Windows/Edge version with Widgets Board support and the Adaptive Card JSON assets under `/widgets/`. The progress widget uses the authenticated session; quick actions are public. The `edge_side_panel` manifest entry is retained for compatibility, but Microsoft has deprecated that feature. For the public HTTPS hostname, use a secure session cookie configuration appropriate for HTTPS rather than the LAN HTTP preview setting.

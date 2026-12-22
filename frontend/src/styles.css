@@ -99,6 +99,7 @@ h3 { font-size: 1.125rem; }
 .video-placeholder { display: flex; align-items: center; justify-content: center; gap: .75rem; min-height: 240px; color: #f4f4f4; background: #393939; }
 .player-controls { display: flex; align-items: end; gap: 1rem; max-width: 360px; margin-top: 1rem; }
 .player-controls .cds--form-item { flex: 1; }
+.offline-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
 .example-tile { padding: 1.5rem; }
 .question-prompt { color: #393939; font-size: 1.05rem; line-height: 1.5; }
 .example-tile .cds--btn { margin-top: 1rem; }

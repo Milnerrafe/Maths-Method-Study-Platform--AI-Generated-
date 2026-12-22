@@ -11,6 +11,7 @@ import {
 } from '@carbon/react';
 import { Download, Login, Logout, User, WifiOff } from '@carbon/icons-react';
 import { useAuth } from '../AuthContext';
+import ContextMenu from './ContextMenu';
 
 export default function Layout({ children }) {
   const { user, logout } = useAuth();
@@ -99,6 +100,7 @@ export default function Layout({ children }) {
           <Link to="/curriculum">Lessons</Link>
         </div>
       </footer>
+      <ContextMenu />
     </div>
   );
 }

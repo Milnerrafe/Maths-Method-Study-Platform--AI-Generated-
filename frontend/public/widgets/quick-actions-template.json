@@ -1,0 +1,41 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Quick actions",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${continueText}",
+      "wrap": true,
+      "isSubtle": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Execute",
+      "title": "Continue",
+      "verb": "continue-learning"
+    },
+    {
+      "type": "Action.Execute",
+      "title": "Year 11",
+      "verb": "open-year-11"
+    },
+    {
+      "type": "Action.Execute",
+      "title": "Year 12",
+      "verb": "open-year-12"
+    },
+    {
+      "type": "Action.Execute",
+      "title": "Search",
+      "verb": "open-search"
+    }
+  ]
+}

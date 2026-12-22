@@ -3,6 +3,25 @@ import { api, jsonOptions } from './api';
 
 const AuthContext = createContext(null);
 const PLAYBACK_RATE_KEY = 'study-maths.playbackRate';
+const AUTH_USER_KEY = 'study-maths.user';
+
+function readCachedUser() {
+  try {
+    const value = JSON.parse(window.localStorage.getItem(AUTH_USER_KEY) || 'null');
+    return value?.id ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function storeCachedUser(user) {
+  try {
+    if (user) window.localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+    else window.localStorage.removeItem(AUTH_USER_KEY);
+  } catch {
+    // The server session still works when browser storage is unavailable.
+  }
+}
 
 function normalizePlaybackRate(value) {
   const rate = Number(value);
@@ -27,9 +46,48 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     api('/api/auth/me')
-      .then((data) => setUser(data.user))
-      .catch(() => setUser(null))
+      .then((data) => {
+        setUser(data.user);
+        storeCachedUser(data.user);
+      })
+      .catch((error) => {
+        if (error.status === 401) {
+          storeCachedUser(null);
+          setUser(null);
+          return;
+        }
+        // A cached identity lets an installed app queue progress after an
+        // offline reload. The session cookie is still checked on reconnect.
+        setUser(!navigator.onLine || !error.status || error.status >= 500 ? readCachedUser() : null);
+      })
       .finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    if (user) storeCachedUser(user);
+  }, [user]);
+
+  useEffect(() => {
+    const sync = () => window.StudyMathsOffline?.syncProgress();
+    const handleOnline = () => sync();
+    window.addEventListener('online', handleOnline);
+    if (user) sync();
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.ready
+        .then((registration) => registration.active?.postMessage({ type: 'UPDATE_WIDGETS' }))
+        .catch(() => {});
+    }
+    return () => window.removeEventListener('online', handleOnline);
+  }, [user?.id]);
+
+  useEffect(() => {
+    const handleMessage = (event) => {
+      if (event.data?.type === 'PROGRESS_SYNCED') {
+        window.dispatchEvent(new Event('study-maths-progress-synced'));
+      }
+    };
+    navigator.serviceWorker?.addEventListener('message', handleMessage);
+    return () => navigator.serviceWorker?.removeEventListener('message', handleMessage);
   }, []);
 
   // An account preference wins after login; logged-out browsers keep their
@@ -98,17 +156,23 @@ export function AuthProvider({ children }) {
     schedulePlaybackRateSave,
     login: async (email, password) => {
       const data = await api('/api/auth/login', jsonOptions('POST', { email, password }));
+      storeCachedUser(data.user);
       setUser(data.user);
       return data.user;
     },
     register: async (email, password) => {
       const data = await api('/api/auth/register', jsonOptions('POST', { email, password }));
+      storeCachedUser(data.user);
       setUser(data.user);
       return data.user;
     },
     logout: async () => {
-      await api('/api/auth/logout', { method: 'POST' });
-      setUser(null);
+      try {
+        await api('/api/auth/logout', { method: 'POST' });
+      } finally {
+        storeCachedUser(null);
+        setUser(null);
+      }
     },
   }), [user, loading, playbackRate, playbackRateError, updatePlaybackRate, savePlaybackRate, schedulePlaybackRateSave]);
 

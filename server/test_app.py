@@ -84,6 +84,15 @@ class StudyMathsApiTest(unittest.TestCase):
         question_lesson = self.client.get('/api/lessons/2.3.6').get_json()['lesson']
         self.assertIn('desmos', question_lesson['questions'][1])
 
+    def test_widget_endpoints(self):
+        for path in ('/api/widgets/progress', '/api/widgets/quick-actions'):
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.headers['Cache-Control'], 'no-store')
+            data = response.get_json()
+            self.assertIn('progressText', data)
+            self.assertIn('continueText', data)
+
     def test_playback_rate_preference(self):
         unauthorized = self.client.put('/api/account/playback-rate', json={'playbackRate': 1.5})
         self.assertEqual(unauthorized.status_code, 401)

@@ -9,17 +9,60 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
   const [source, setSource] = useState(null);
   const [error, setError] = useState('');
   const [useYouTube, setUseYouTube] = useState(false);
+  const [offlineUrl, setOfflineUrl] = useState(null);
+  const [cached, setCached] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [offlineMessage, setOfflineMessage] = useState('');
   const videoRef = useRef(null);
+  const offlineUrlRef = useRef(null);
   const lastSaved = useRef(0);
 
   useEffect(() => {
-    setSource(null); setError(''); setUseYouTube(false);
-    api(`/api/lessons/${lesson.code}/video`).then(setSource).catch((err) => setError(err.message));
+    let cancelled = false;
+    const offline = window.StudyMathsOffline;
+    setSource(null);
+    setError('');
+    setUseYouTube(false);
+    setOfflineMessage('');
+    api(`/api/lessons/${lesson.code}/video`)
+      .then(setSource)
+      .catch(async (err) => {
+        if (cancelled) return;
+        const blob = offline ? await offline.getCachedVideo(lesson.code).catch(() => null) : null;
+        if (blob) {
+          setSource({ mode: 'local', streamUrl: 'cached', title: lesson.video.title });
+        } else {
+          setError(err.message);
+        }
+      });
+    return () => { cancelled = true; };
+  }, [lesson.code]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setOfflineUrl(null);
+    setCached(false);
+    const offline = window.StudyMathsOffline;
+    if (source?.mode === 'local' && offline) {
+      offline.getCachedVideo(lesson.code).then((blob) => {
+        if (cancelled || !blob) return;
+        if (offlineUrlRef.current) URL.revokeObjectURL(offlineUrlRef.current);
+        const url = URL.createObjectURL(blob);
+        offlineUrlRef.current = url;
+        setOfflineUrl(url);
+        setCached(true);
+      }).catch(() => {});
+    }
+    return () => { cancelled = true; };
+  }, [lesson.code, source?.mode, source?.streamUrl]);
+
+  useEffect(() => () => {
+    if (offlineUrlRef.current) URL.revokeObjectURL(offlineUrlRef.current);
   }, [lesson.code]);
 
   useEffect(() => {
     if (videoRef.current) videoRef.current.playbackRate = playbackRate;
-  }, [playbackRate, source]);
+  }, [playbackRate, source, offlineUrl]);
 
   const saveTime = (event) => {
     const element = event.currentTarget;
@@ -28,18 +71,47 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
     onProgress?.(element.currentTime);
   };
 
+  const saveOffline = async () => {
+    if (!source || source.mode !== 'local' || cached) return;
+    setSaving(true);
+    setOfflineMessage('');
+    try {
+      const record = await window.StudyMathsOffline.cacheVideo(lesson.code, source.streamUrl);
+      if (offlineUrlRef.current) URL.revokeObjectURL(offlineUrlRef.current);
+      const url = URL.createObjectURL(record.blob);
+      offlineUrlRef.current = url;
+      setOfflineUrl(url);
+      setCached(true);
+      setOfflineMessage('Saved for offline playback.');
+    } catch (err) {
+      setOfflineMessage(err.message || 'Could not save this video for offline playback.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const removeOffline = async () => {
+    await window.StudyMathsOffline.removeCachedVideo(lesson.code).catch(() => {});
+    if (offlineUrlRef.current) URL.revokeObjectURL(offlineUrlRef.current);
+    offlineUrlRef.current = null;
+    setOfflineUrl(null);
+    setCached(false);
+    setOfflineMessage('Offline copy removed.');
+  };
+
   if (error) return <InlineNotification kind="error" title="Video unavailable" subtitle={error} lowContrast />;
   if (!source) return <div className="video-placeholder"><Play size={32} /><span>Loading…</span></div>;
 
   const youtube = useYouTube || source.mode === 'youtube';
   const embedUrl = source.embedUrl || lesson.video.embedUrl;
   const watchUrl = source.watchUrl || lesson.video.watchUrl;
+  const streamUrl = offlineUrl || source.streamUrl;
 
   return (
     <section className="video-section" aria-labelledby="video-heading">
       <div className="section-heading-row">
         <h2 id="video-heading">Video</h2>
-        <Tag type={youtube ? 'blue' : 'green'} size="sm">{youtube ? 'YouTube fallback' : 'Local video'}</Tag>
+        <Tag type={youtube ? 'blue' : 'green'} size="sm">{youtube ? 'YouTube fallback' : cached ? 'Offline video' : 'Local video'}</Tag>
       </div>
       <p className="video-title">{source.title || lesson.video.title}</p>
       {youtube ? (
@@ -48,6 +120,7 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
             <div className="video-frame"><iframe src={embedUrl} title={`${lesson.video.title} by Eddie Woo`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>
           </Tile>
           {source.mode === 'local' && <InlineNotification kind="info" title="Playback failed" subtitle="Trying YouTube." lowContrast />}
+          {!navigator.onLine && <InlineNotification kind="info" title="Offline" subtitle="YouTube requires an internet connection." lowContrast />}
           <a className="text-link" href={watchUrl} target="_blank" rel="noreferrer">Open on YouTube</a>
         </>
       ) : (
@@ -56,7 +129,7 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
             <div className="video-frame">
               <video
                 ref={videoRef}
-                key={source.streamUrl}
+                key={streamUrl}
                 controls
                 preload="metadata"
                 data-testid="local-video"
@@ -65,9 +138,12 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
                 onTimeUpdate={saveTime}
                 onPause={saveTime}
                 onEnded={onComplete}
-                onError={() => setUseYouTube(true)}
+                onError={() => {
+                  if (!offlineUrl && navigator.onLine) setUseYouTube(true);
+                  else setOfflineMessage('This video could not be played offline.');
+                }}
               >
-                <source src={source.streamUrl} type="video/mp4" />
+                <source src={streamUrl} type="video/mp4" />
                 Your browser does not support video.
               </video>
             </div>
@@ -92,7 +168,16 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
             />
           </div>
           {playbackRateError && <InlineNotification kind="info" title="Playback speed" subtitle={playbackRateError} lowContrast />}
-          <Button kind="ghost" size="sm" onClick={() => setUseYouTube(true)}>YouTube fallback</Button>
+          <div className="offline-actions">
+            {!cached && (
+              <Button kind="ghost" size="sm" onClick={saveOffline} disabled={saving || !navigator.onLine || !window.StudyMathsOffline}>
+                {saving ? 'Saving…' : 'Save for offline'}
+              </Button>
+            )}
+            {cached && <Button kind="ghost" size="sm" onClick={removeOffline}>Remove offline copy</Button>}
+            <Button kind="ghost" size="sm" onClick={() => setUseYouTube(true)}>YouTube fallback</Button>
+          </div>
+          {offlineMessage && <InlineNotification kind="info" title="Offline video" subtitle={offlineMessage} lowContrast />}
         </>
       )}
     </section>

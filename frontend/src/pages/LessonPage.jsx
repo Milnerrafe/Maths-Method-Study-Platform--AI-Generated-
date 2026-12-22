@@ -19,17 +19,44 @@ export default function LessonPage() {
   const progressRef = useRef(null);
 
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
     setError('');
     setLesson(null);
-    Promise.all([api(`/api/lessons/${code}`), api('/api/lessons')])
-      .then(([detail, catalog]) => {
+
+    async function loadLesson() {
+      const offline = window.StudyMathsOffline;
+      try {
+        const [detail, catalog] = await Promise.all([api(`/api/lessons/${code}`), api('/api/lessons')]);
+        if (cancelled) return;
         setLesson(detail.lesson);
         setLessons(catalog.lessons);
         progressRef.current = detail.lesson.progress;
-      })
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+        if (offline) {
+          offline.cacheLessons(catalog.lessons)
+            .then(() => offline.cacheLesson(detail.lesson))
+            .catch(() => {});
+        }
+      } catch (err) {
+        if (cancelled) return;
+        const canUseOfflineCopy = !navigator.onLine || !err.status || err.status >= 500;
+        const cachedLesson = canUseOfflineCopy && offline ? await offline.getCachedLesson(code).catch(() => null) : null;
+        const cachedLessons = canUseOfflineCopy && offline ? await offline.getCachedLessons().catch(() => []) : [];
+        if (cachedLesson && cachedLessons.length) {
+          setLesson(cachedLesson);
+          setLessons(cachedLessons);
+          progressRef.current = cachedLesson.progress;
+          setSaveMessage('Offline copy. Progress will sync when reconnected.');
+        } else {
+          setError(err.message);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    loadLesson();
+    return () => { cancelled = true; };
   }, [code]);
 
   const saveProgress = async (status, values = {}) => {
@@ -44,12 +71,24 @@ export default function LessonPage() {
       totalQuestions: values.totalQuestions ?? current.totalQuestions ?? lesson.questions.length,
       lastPositionSeconds: values.lastPositionSeconds ?? current.lastPositionSeconds ?? 0,
     };
+    const offline = window.StudyMathsOffline;
     try {
       const data = await api(`/api/progress/${lesson.code}`, jsonOptions('PUT', payload));
       progressRef.current = data.progress;
       setLesson((currentLesson) => ({ ...currentLesson, progress: data.progress }));
       setSaveMessage('');
+      if (offline && user) await offline.removeQueuedProgress(user.id, lesson.code).catch(() => {});
     } catch (err) {
+      const canQueue = user && offline && (!navigator.onLine || !err.status || err.status >= 500);
+      if (canQueue) {
+        try {
+          await offline.queueProgress({ userId: user.id, lessonCode: lesson.code, payload });
+          setSaveMessage('Saved offline. It will sync when you reconnect.');
+          return;
+        } catch {
+          // Fall through to the original error if IndexedDB is unavailable.
+        }
+      }
       setSaveMessage(err.message);
     }
   };

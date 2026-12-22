@@ -8,7 +8,8 @@ A guided SCSA Mathematics Methods ATAR study platform covering **178 numbered do
 - React + Vite front end using IBM Carbon components and icons.
 - Every dot point has a lesson page with its exact syllabus wording, an Eddie Woo video, an interactive check, a worked example, three practice questions, answers, and a Next up rail.
 - Authorized local MP4s are streamed by Flask with HTTP range support when available; YouTube embedding is the fallback. The Carbon native-player slider offers 0.1×–3× speed, defaults to 1×, and preserves the choice across lessons, browser sessions, and logged-in accounts.
-- Responsive mobile layout, installable PWA manifest, service worker, offline indicator, and install prompt.
+- Responsive mobile layout, installable PWA manifest, service worker, offline indicator, install prompt, app shortcuts, and Windows Adaptive Card widgets.
+- Offline lesson/catalog caching, explicit **Save for offline** video copies (up to 300 MB each), and account-specific progress queuing with synchronization after reconnecting.
 - Every dot point has an explicit curated Eddie Woo video match (149 unique uploads across the 178 lessons). Reuse is intentional where one lesson covers related dot points. The example/question bank is currently topic-level seed content and can be expanded into unique dot-point assessments.
 - Desmos graphing calculators enhance 20 interactive examples and 3 question cards, including tangents, derivatives, areas, logarithms, and distributions.
 
@@ -38,9 +39,19 @@ python3 -m unittest server.test_app -v
 cd frontend && npm run build
 # With the Flask server running and Chrome installed:
 cd frontend && npm run test:smoke
+cd frontend && npm run test:pwa
+cd frontend && npm run test:accessibility
 ```
 
-The browser smoke test creates a temporary account, answers a lesson, verifies saved progress, checks local video playback and playback-rate persistence for both an account and a guest, checks the PWA manifest, and checks a 390px mobile viewport for horizontal overflow. Set `CHROME_PATH` if Chrome is not at the default macOS path; set `BASE_URL` for another server.
+The browser smoke test creates a temporary account, answers a lesson, verifies saved progress, checks local video playback and playback-rate persistence for both an account and a guest, checks the PWA manifest, and checks a 390px mobile viewport for horizontal overflow. The PWA test covers manifest/widgets, the lesson context menu, offline video playback, and offline progress synchronization after an offline reload. Set `CHROME_PATH` if Chrome is not at the default macOS path; set `BASE_URL` for another server.
+
+## PWA and offline behavior
+
+- Install the app from a supported browser for standalone launch, app shortcuts, and offline navigation. Videos are **not** downloaded automatically: use **Save for offline** on a local-video lesson. Each copy is stored as an IndexedDB blob with a 300 MB per-video limit; browser storage quotas can reduce the available space.
+- Cached lessons and catalogs remain available offline. A cached account identity lets a logged-in user queue progress after an offline reload; queued records are tied to that account and sync when the session and network are available again.
+- Windows Widgets Board support uses the manifest's Adaptive Card JSON templates and `/api/widgets/*` data endpoints. The progress widget requires authentication; quick actions are available without one. Widget and side-panel support depends on the installed Edge/Windows version.
+- The manifest includes the `edge_side_panel` compatibility setting, but Microsoft has deprecated the Edge side panel. It is not a universally supported PWA feature.
+- Right-clicking a lesson or curriculum link opens a Carbon web context menu with Open, Open in new tab, and Copy link actions. This is a web menu, not a native Windows context menu.
 
 ## Curriculum maintenance
 
