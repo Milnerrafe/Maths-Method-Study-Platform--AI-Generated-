@@ -1408,7 +1408,7 @@
         "embedUrl": "https://www.youtube.com/embed/0jlrgJrlt_w",
         "watchUrl": "https://www.youtube.com/watch?v=0jlrgJrlt_w",
         "thumbnailUrl": "https://i.ytimg.com/vi/0jlrgJrlt_w/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/0jlrgJrlt_w.mp4"
       },
       "interactive": {
         "prompt": "What is the turning point of y = (x − 2)² + 1?",
@@ -3490,7 +3490,7 @@
         "embedUrl": "https://www.youtube.com/embed/0jlrgJrlt_w",
         "watchUrl": "https://www.youtube.com/watch?v=0jlrgJrlt_w",
         "thumbnailUrl": "https://i.ytimg.com/vi/0jlrgJrlt_w/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/0jlrgJrlt_w.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
