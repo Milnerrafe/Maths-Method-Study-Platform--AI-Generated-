@@ -1,7 +1,8 @@
 import { chromium } from 'playwright-core';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
+const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:5055';
 const chromePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 if (!existsSync(chromePath)) {
@@ -49,7 +50,7 @@ try {
   await page.goto(`${baseURL}/lesson/1.1.5`);
   await page.locator('.katex').first().waitFor();
   assert.ok(await page.locator('.katex').count() > 0, 'Expected KaTeX-rendered maths');
-  assert.equal(await page.getByTestId('app-version').textContent(), 'v0.2.0');
+  assert.equal(await page.getByTestId('app-version').textContent(), `v${version}`);
   const localVideo = page.getByTestId('local-video');
   await localVideo.waitFor();
   await page.waitForFunction(() => document.querySelector('[data-testid="local-video"]')?.readyState >= 1);
