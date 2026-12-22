@@ -3428,7 +3428,7 @@
         "embedUrl": "https://www.youtube.com/embed/Z4tXgDDgOII",
         "watchUrl": "https://www.youtube.com/watch?v=Z4tXgDDgOII",
         "thumbnailUrl": "https://i.ytimg.com/vi/Z4tXgDDgOII/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/Z4tXgDDgOII.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
@@ -3507,7 +3507,7 @@
         "embedUrl": "https://www.youtube.com/embed/5a15xwS7rW8",
         "watchUrl": "https://www.youtube.com/watch?v=5a15xwS7rW8",
         "thumbnailUrl": "https://i.ytimg.com/vi/5a15xwS7rW8/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/5a15xwS7rW8.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
@@ -4218,7 +4218,7 @@
         "embedUrl": "https://www.youtube.com/embed/X61JFyyDvG4",
         "watchUrl": "https://www.youtube.com/watch?v=X61JFyyDvG4",
         "thumbnailUrl": "https://i.ytimg.com/vi/X61JFyyDvG4/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/X61JFyyDvG4.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
@@ -4297,7 +4297,7 @@
         "embedUrl": "https://www.youtube.com/embed/4_viqcSyc5c",
         "watchUrl": "https://www.youtube.com/watch?v=4_viqcSyc5c",
         "thumbnailUrl": "https://i.ytimg.com/vi/4_viqcSyc5c/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/4_viqcSyc5c.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
@@ -4771,7 +4771,7 @@
         "embedUrl": "https://www.youtube.com/embed/7OstCuWfV9A",
         "watchUrl": "https://www.youtube.com/watch?v=7OstCuWfV9A",
         "thumbnailUrl": "https://i.ytimg.com/vi/7OstCuWfV9A/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/7OstCuWfV9A.mp4"
       },
       "interactive": {
         "prompt": "Evaluate 2⁻².",
@@ -4850,7 +4850,7 @@
         "embedUrl": "https://www.youtube.com/embed/7OstCuWfV9A",
         "watchUrl": "https://www.youtube.com/watch?v=7OstCuWfV9A",
         "thumbnailUrl": "https://i.ytimg.com/vi/7OstCuWfV9A/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/7OstCuWfV9A.mp4"
       },
       "interactive": {
         "prompt": "Evaluate 2⁻².",
@@ -5719,7 +5719,7 @@
         "embedUrl": "https://www.youtube.com/embed/8oSSNUGcM24",
         "watchUrl": "https://www.youtube.com/watch?v=8oSSNUGcM24",
         "thumbnailUrl": "https://i.ytimg.com/vi/8oSSNUGcM24/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/8oSSNUGcM24.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
@@ -5877,7 +5877,7 @@
         "embedUrl": "https://www.youtube.com/embed/8oSSNUGcM24",
         "watchUrl": "https://www.youtube.com/watch?v=8oSSNUGcM24",
         "thumbnailUrl": "https://i.ytimg.com/vi/8oSSNUGcM24/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/8oSSNUGcM24.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
@@ -6114,7 +6114,7 @@
         "embedUrl": "https://www.youtube.com/embed/8oSSNUGcM24",
         "watchUrl": "https://www.youtube.com/watch?v=8oSSNUGcM24",
         "thumbnailUrl": "https://i.ytimg.com/vi/8oSSNUGcM24/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/8oSSNUGcM24.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
@@ -6272,7 +6272,7 @@
         "embedUrl": "https://www.youtube.com/embed/Vq4U8E0pXvo",
         "watchUrl": "https://www.youtube.com/watch?v=Vq4U8E0pXvo",
         "thumbnailUrl": "https://i.ytimg.com/vi/Vq4U8E0pXvo/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/Vq4U8E0pXvo.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
@@ -6430,7 +6430,7 @@
         "embedUrl": "https://www.youtube.com/embed/8oSSNUGcM24",
         "watchUrl": "https://www.youtube.com/watch?v=8oSSNUGcM24",
         "thumbnailUrl": "https://i.ytimg.com/vi/8oSSNUGcM24/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/8oSSNUGcM24.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
@@ -6904,7 +6904,7 @@
         "embedUrl": "https://www.youtube.com/embed/Vq4U8E0pXvo",
         "watchUrl": "https://www.youtube.com/watch?v=Vq4U8E0pXvo",
         "thumbnailUrl": "https://i.ytimg.com/vi/Vq4U8E0pXvo/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/Vq4U8E0pXvo.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
@@ -7141,7 +7141,7 @@
         "embedUrl": "https://www.youtube.com/embed/Vq4U8E0pXvo",
         "watchUrl": "https://www.youtube.com/watch?v=Vq4U8E0pXvo",
         "thumbnailUrl": "https://i.ytimg.com/vi/Vq4U8E0pXvo/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/Vq4U8E0pXvo.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
