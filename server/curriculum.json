@@ -663,7 +663,7 @@
         "embedUrl": "https://www.youtube.com/embed/BBwaOmq1osM",
         "watchUrl": "https://www.youtube.com/watch?v=BBwaOmq1osM",
         "thumbnailUrl": "https://i.ytimg.com/vi/BBwaOmq1osM/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/BBwaOmq1osM.mp4"
       },
       "interactive": {
         "prompt": "How many different teams of 2 players can be chosen from a squad of 5 players?",
@@ -4448,7 +4448,7 @@
         "embedUrl": "https://www.youtube.com/embed/3dSta0NHomY",
         "watchUrl": "https://www.youtube.com/watch?v=3dSta0NHomY",
         "thumbnailUrl": "https://i.ytimg.com/vi/3dSta0NHomY/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/3dSta0NHomY.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
@@ -4652,7 +4652,7 @@
         "embedUrl": "https://www.youtube.com/embed/AOW3L-QWkHI",
         "watchUrl": "https://www.youtube.com/watch?v=AOW3L-QWkHI",
         "thumbnailUrl": "https://i.ytimg.com/vi/AOW3L-QWkHI/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/AOW3L-QWkHI.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
@@ -5047,7 +5047,7 @@
         "embedUrl": "https://www.youtube.com/embed/5V8V-Q47tPs",
         "watchUrl": "https://www.youtube.com/watch?v=5V8V-Q47tPs",
         "thumbnailUrl": "https://i.ytimg.com/vi/5V8V-Q47tPs/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/5V8V-Q47tPs.mp4"
       },
       "interactive": {
         "prompt": "Evaluate 2⁻².",
@@ -5506,7 +5506,7 @@
         "embedUrl": "https://www.youtube.com/embed/3DOrApDak-Q",
         "watchUrl": "https://www.youtube.com/watch?v=3DOrApDak-Q",
         "thumbnailUrl": "https://i.ytimg.com/vi/3DOrApDak-Q/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/3DOrApDak-Q.mp4"
       },
       "interactive": {
         "prompt": "Evaluate 2⁻².",
@@ -6302,7 +6302,7 @@
         "embedUrl": "https://www.youtube.com/embed/2z248Y6Cvbc",
         "watchUrl": "https://www.youtube.com/watch?v=2z248Y6Cvbc",
         "thumbnailUrl": "https://i.ytimg.com/vi/2z248Y6Cvbc/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/2z248Y6Cvbc.mp4"
       },
       "interactive": {
         "prompt": "A geometric sequence has t₁ = 3 and r = 2. What is t₄?",
@@ -7155,7 +7155,7 @@
         "embedUrl": "https://www.youtube.com/embed/593arm_0W6g",
         "watchUrl": "https://www.youtube.com/watch?v=593arm_0W6g",
         "thumbnailUrl": "https://i.ytimg.com/vi/593arm_0W6g/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/593arm_0W6g.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
@@ -7355,7 +7355,7 @@
         "embedUrl": "https://www.youtube.com/embed/7fJeIzy6FRU",
         "watchUrl": "https://www.youtube.com/watch?v=7fJeIzy6FRU",
         "thumbnailUrl": "https://i.ytimg.com/vi/7fJeIzy6FRU/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/7fJeIzy6FRU.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
@@ -8809,7 +8809,7 @@
         "embedUrl": "https://www.youtube.com/embed/8qatxhYCTew",
         "watchUrl": "https://www.youtube.com/watch?v=8qatxhYCTew",
         "thumbnailUrl": "https://i.ytimg.com/vi/8qatxhYCTew/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/8qatxhYCTew.mp4"
       },
       "interactive": {
         "prompt": "What is d/dx(eˣ)?",
@@ -8888,7 +8888,7 @@
         "embedUrl": "https://www.youtube.com/embed/7nTaMJoV2NI",
         "watchUrl": "https://www.youtube.com/watch?v=7nTaMJoV2NI",
         "thumbnailUrl": "https://i.ytimg.com/vi/7nTaMJoV2NI/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/7nTaMJoV2NI.mp4"
       },
       "interactive": {
         "prompt": "What is d/dx(eˣ)?",
@@ -9246,7 +9246,7 @@
         "embedUrl": "https://www.youtube.com/embed/AXP_tTlEyUk",
         "watchUrl": "https://www.youtube.com/watch?v=AXP_tTlEyUk",
         "thumbnailUrl": "https://i.ytimg.com/vi/AXP_tTlEyUk/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/AXP_tTlEyUk.mp4"
       },
       "interactive": {
         "prompt": "What is d/dx(eˣ)?",
@@ -12537,7 +12537,7 @@
         "embedUrl": "https://www.youtube.com/embed/A4BQ5Ji0w7k",
         "watchUrl": "https://www.youtube.com/watch?v=A4BQ5Ji0w7k",
         "thumbnailUrl": "https://i.ytimg.com/vi/A4BQ5Ji0w7k/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/A4BQ5Ji0w7k.mp4"
       },
       "interactive": {
         "prompt": "For 3 independent tosses of a fair coin, what is P(exactly 2 heads)?",
@@ -12616,7 +12616,7 @@
         "embedUrl": "https://www.youtube.com/embed/A4BQ5Ji0w7k",
         "watchUrl": "https://www.youtube.com/watch?v=A4BQ5Ji0w7k",
         "thumbnailUrl": "https://i.ytimg.com/vi/A4BQ5Ji0w7k/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/A4BQ5Ji0w7k.mp4"
       },
       "interactive": {
         "prompt": "For 3 independent tosses of a fair coin, what is P(exactly 2 heads)?",
@@ -12853,7 +12853,7 @@
         "embedUrl": "https://www.youtube.com/embed/A4BQ5Ji0w7k",
         "watchUrl": "https://www.youtube.com/watch?v=A4BQ5Ji0w7k",
         "thumbnailUrl": "https://i.ytimg.com/vi/A4BQ5Ji0w7k/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/A4BQ5Ji0w7k.mp4"
       },
       "interactive": {
         "prompt": "For 3 independent tosses of a fair coin, what is P(exactly 2 heads)?",
@@ -13325,7 +13325,7 @@
         "embedUrl": "https://www.youtube.com/embed/2V5h5gMMVGo",
         "watchUrl": "https://www.youtube.com/watch?v=2V5h5gMMVGo",
         "thumbnailUrl": "https://i.ytimg.com/vi/2V5h5gMMVGo/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/2V5h5gMMVGo.mp4"
       },
       "interactive": {
         "prompt": "If 2³ = 8, what is log₂ 8?",
@@ -13481,7 +13481,7 @@
         "embedUrl": "https://www.youtube.com/embed/3DOrApDak-Q",
         "watchUrl": "https://www.youtube.com/watch?v=3DOrApDak-Q",
         "thumbnailUrl": "https://i.ytimg.com/vi/3DOrApDak-Q/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/3DOrApDak-Q.mp4"
       },
       "interactive": {
         "prompt": "If 2³ = 8, what is log₂ 8?",
@@ -13869,7 +13869,7 @@
         "embedUrl": "https://www.youtube.com/embed/3tbjtsmexpQ",
         "watchUrl": "https://www.youtube.com/watch?v=3tbjtsmexpQ",
         "thumbnailUrl": "https://i.ytimg.com/vi/3tbjtsmexpQ/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/3tbjtsmexpQ.mp4"
       },
       "interactive": {
         "prompt": "If 2³ = 8, what is log₂ 8?",
@@ -15097,7 +15097,7 @@
         "embedUrl": "https://www.youtube.com/embed/4xQfcwkDr9M",
         "watchUrl": "https://www.youtube.com/watch?v=4xQfcwkDr9M",
         "thumbnailUrl": "https://i.ytimg.com/vi/4xQfcwkDr9M/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/4xQfcwkDr9M.mp4"
       },
       "interactive": {
         "prompt": "In a sample of 100, 40 successes are observed. What is p̂?",
@@ -15497,7 +15497,7 @@
         "embedUrl": "https://www.youtube.com/embed/70JM-26dJfQ",
         "watchUrl": "https://www.youtube.com/watch?v=70JM-26dJfQ",
         "thumbnailUrl": "https://i.ytimg.com/vi/70JM-26dJfQ/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/70JM-26dJfQ.mp4"
       },
       "interactive": {
         "prompt": "In a sample of 100, 40 successes are observed. What is p̂?",
