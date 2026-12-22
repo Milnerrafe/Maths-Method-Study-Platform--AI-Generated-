@@ -2,12 +2,13 @@
 
 ## Scheme
 
-- **Commit releases:** every commit receives an annotated `v0.0.N` tag in chronological order. Existing commits are tagged `v0.0.1` through `v0.0.35`.
-- **User deployments:** every push to Fedora that changes the user-facing application, including a media-only catalog deployment, receives an annotated `v0.M.0` tag. The minor version increments for each deployment.
-- **Baseline:** `v0.1.0` is assigned to commit `4565d05`, the latest known user-facing deployment when this scheme was adopted. Earlier deployments are not reconstructed or tagged because their exact deployment history is not available.
-- **GitHub:** tags are local only. No Git remote or `gh` CLI is configured, and no GitHub release or push has been performed.
+- **Version format:** `1.<deployment>.<commit>`. The major version is `1` because the application has been publicly released.
+- **Commit releases:** each commit increments the final digit. There are 42 existing commits, so the next commit is `1.3.43` while deployment 3 is current.
+- **User deployments:** each push to Fedora that changes the user-facing application, including a media-only catalog deployment, increments the second digit. There are 3 existing deployments, so the next user release is `1.4.43`.
+- **Historical tags:** the existing `v0.x` tags are retained as superseded historical tags. New commit and deployment tags use the `1.x` scheme above.
+- **GitHub:** tags are local only until a remote is configured; no GitHub release or push has been performed.
 
-## Commit releases
+## Historical commit releases (v0.x scheme)
 
 | Tag | Commit | Subject |
 | --- | --- | --- |
@@ -53,7 +54,7 @@
 | `v0.0.40` | `8b1bee2` | Read the expected version from package metadata |
 | `v0.0.41` | `32b0ffb` | Wait for progress saves in browser smoke tests |
 
-## Deployment releases
+## Historical deployment releases (v0.x scheme)
 
 | Tag | Deployed commit | Note |
 | --- | --- | --- |
@@ -63,7 +64,7 @@
 
 ## Release process
 
-1. After each commit, create the next chronological `v0.0.N` annotated tag on that commit.
-2. Before a user-facing deployment, increment the deployment minor version in `frontend/package.json` and `frontend/package-lock.json`.
-3. Deploy and verify the application, then create the corresponding `v0.M.0` annotated tag on the deployed commit and record it in this file.
-4. Media-only catalog updates count as deployments and follow the same minor-version rule.
+1. After each commit, create an annotated commit tag `v1.<current-deployment>.<commit-number>` on that commit.
+2. Before a user-facing deployment, set `frontend/package.json` and `frontend/package-lock.json` to `1.<next-deployment>.<commit-number>`.
+3. Deploy and verify the application, then create the annotated user-release tag `v1.<next-deployment>.<commit-number>` on the deployed commit and record it in this file.
+4. Media-only catalog updates count as user deployments and follow the same second-digit rule.

@@ -7731,7 +7731,7 @@
         "embedUrl": "https://www.youtube.com/embed/MnZfIhVBys8",
         "watchUrl": "https://www.youtube.com/watch?v=MnZfIhVBys8",
         "thumbnailUrl": "https://i.ytimg.com/vi/MnZfIhVBys8/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/MnZfIhVBys8.mp4"
       },
       "interactive": {
         "prompt": "What is the derivative of x³ with respect to x?",
@@ -8651,7 +8651,7 @@
         "embedUrl": "https://www.youtube.com/embed/Ma8v8fiAgDg",
         "watchUrl": "https://www.youtube.com/watch?v=Ma8v8fiAgDg",
         "thumbnailUrl": "https://i.ytimg.com/vi/Ma8v8fiAgDg/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/Ma8v8fiAgDg.mp4"
       },
       "interactive": {
         "prompt": "What is d/dx(eˣ)?",
