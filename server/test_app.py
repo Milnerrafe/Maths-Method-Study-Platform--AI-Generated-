@@ -18,6 +18,7 @@ class StudyMathsApiTest(unittest.TestCase):
             'DATABASE': str(root / 'test.sqlite3'),
             'VIDEO_DIR': str(self.video_dir),
             'DESMOS_API_KEY': 'test-desmos-key',
+            'SEARCH_ENABLED': False,
         })
         self.client = self.app.test_client()
 
@@ -57,6 +58,8 @@ class StudyMathsApiTest(unittest.TestCase):
         search = self.client.get('/api/lessons?q=derivative')
         self.assertEqual(search.status_code, 200)
         self.assertGreater(search.get_json()['total'], 0)
+        self.assertEqual(search.get_json()['searchMode'], 'lexical')
+        self.assertEqual(self.client.get('/api/search/status').get_json()['mode'], 'lexical')
         detail = self.client.get('/api/lessons/2.3.6')
         self.assertEqual(detail.status_code, 200)
         lesson = detail.get_json()['lesson']

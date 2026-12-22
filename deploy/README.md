@@ -8,6 +8,7 @@ The intended layout is `/opt/study-maths`, with the Flask app bound to `0.0.0.0:
 SESSION_COOKIE_SECURE=0
 DATABASE_PATH=/opt/study-maths/server/data/study_maths.sqlite3
 VIDEO_DIR=/opt/study-maths/server/videos
+FASTEMBED_CACHE_PATH=/opt/study-maths/.cache/fastembed
 ```
 
 Install `deploy/study-maths.service` as `/etc/systemd/system/study-maths.service`, then run:
@@ -20,6 +21,10 @@ curl http://127.0.0.1:8000/api/health
 ```
 
 The unit runs one Gunicorn worker with four threads, which avoids SQLite initialization races and is sufficient for this small application. Leave `SESSION_COOKIE_SECURE=0` for the LAN HTTP preview; set it to `1` and restart the service when the public HTTPS tunnel is live.
+
+## Semantic search deployment
+
+Deploy `server/search_index.json` with the application and install the updated `server/requirements.txt` in the service virtual environment. `FASTEMBED_CACHE_PATH` points to a persistent model cache; copy the local fastembed cache there to avoid a first-query download, or allow the server to download the model on first use. If the model cannot be loaded, `/api/lessons` automatically retains lexical search. Verify with `curl https://studymaths.intelligencesystems.org/api/search/status`.
 
 ## Public hostname and tunnel
 

@@ -12,6 +12,8 @@ from dotenv import load_dotenv
 from flask import Flask, g, jsonify, request, send_file, send_from_directory, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from .search import SemanticSearch
+
 BASE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = BASE_DIR.parent
 load_dotenv(ROOT_DIR / ".env")
@@ -70,6 +72,10 @@ def create_app(test_config: dict | None = None) -> Flask:
         VIDEO_DIR=os.environ.get("VIDEO_DIR", str(BASE_DIR / "videos")),
         YOUTUBE_CHANNEL_ID=os.environ.get("YOUTUBE_CHANNEL_ID", "UCq0EGvLTyy-LLT1oUSO_0FQ"),
         DESMOS_API_KEY=os.environ.get("DESMOS_API_KEY", ""),
+        SEARCH_ENABLED=os.environ.get("SEARCH_ENABLED", "1") == "1",
+        SEARCH_INDEX_PATH=os.environ.get("SEARCH_INDEX_PATH", str(BASE_DIR / "search_index.json")),
+        SEARCH_MODEL=os.environ.get("SEARCH_MODEL", "BAAI/bge-small-en-v1.5"),
+        SEARCH_CACHE_DIR=os.environ.get("FASTEMBED_CACHE_PATH"),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "0") == "1",
@@ -127,6 +133,12 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     with app.app_context():
         init_db()
+
+    semantic_search = SemanticSearch(
+        app.config["SEARCH_INDEX_PATH"],
+        model_name=app.config["SEARCH_MODEL"],
+        cache_dir=app.config["SEARCH_CACHE_DIR"],
+    ) if app.config["SEARCH_ENABLED"] else None
 
     def current_user():
         user_id = session.get("user_id")
@@ -236,6 +248,15 @@ def create_app(test_config: dict | None = None) -> Flask:
         count = get_db().execute("SELECT COUNT(*) FROM lessons").fetchone()[0]
         return jsonify({"status": "ok", "lessons": count, "database": "sqlite"})
 
+    @app.get("/api/search/status")
+    def search_status():
+        indexed = bool(semantic_search and semantic_search.index_path.is_file())
+        return jsonify({
+            "mode": "semantic" if indexed else "lexical",
+            "indexed": indexed,
+            "model": app.config["SEARCH_MODEL"] if indexed else None,
+        })
+
     @app.post("/api/auth/register")
     def register():
         payload = request.get_json(silent=True) or {}
@@ -307,10 +328,6 @@ def create_app(test_config: dict | None = None) -> Flask:
         clauses = []
         params = []
         query = request.args.get("q", "").strip()
-        if query:
-            clauses.append("(code LIKE ? OR title LIKE ? OR description LIKE ? OR topic_title LIKE ?)")
-            term = f"%{query}%"
-            params.extend([term, term, term, term])
         for argument, column in [("year", "year"), ("unit", "unit"), ("topic", "topic")]:
             value = request.args.get(argument)
             if value:
@@ -318,14 +335,41 @@ def create_app(test_config: dict | None = None) -> Flask:
                 params.append(value)
         where = " WHERE " + " AND ".join(clauses) if clauses else ""
         rows = get_db().execute(f"SELECT * FROM lessons{where} ORDER BY position", params).fetchall()
+
+        scored_rows = None
+        search_mode = "lexical"
+        if query and semantic_search:
+            ranked = semantic_search.rank(query, rows)
+            if ranked is not None:
+                scored_rows = [item for item in ranked if item[1] >= 0.5][:20]
+                if not scored_rows:
+                    scored_rows = ranked[:10]
+                search_mode = "semantic"
+        if query and scored_rows is None:
+            term = query.casefold()
+            rows = [
+                row for row in rows
+                if term in " ".join(str(row[key]) for key in (
+                    "code", "title", "description", "topic_title", "summary"
+                )).casefold()
+            ]
+            scored_rows = [(row, None) for row in rows]
+        elif scored_rows is None:
+            scored_rows = [(row, None) for row in rows]
+
         progress_rows = {}
         if user:
             progress_rows = {
                 row["lesson_code"]: row
                 for row in get_db().execute("SELECT * FROM progress WHERE user_id = ?", (user["id"],)).fetchall()
             }
-        items = [lesson_from_row(row, progress_row=progress_rows.get(row["code"])) for row in rows]
-        return jsonify({"lessons": items, "total": len(items)})
+        items = []
+        for row, score in scored_rows:
+            item = lesson_from_row(row, progress_row=progress_rows.get(row["code"]))
+            if score is not None:
+                item["searchScore"] = round(score, 4)
+            items.append(item)
+        return jsonify({"lessons": items, "total": len(items), "searchMode": search_mode})
 
     @app.get("/api/lessons/<code>")
     def lesson_detail(code: str):

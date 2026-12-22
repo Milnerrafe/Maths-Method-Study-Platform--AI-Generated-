@@ -4,14 +4,14 @@ A guided SCSA Mathematics Methods ATAR study platform covering **178 numbered do
 
 ## What is included
 
-- Flask + SQLite API with email/password accounts, secure password hashes, sessions, search, progress, statistics, and continue-where-you-left-off.
-- React + Vite front end using IBM Carbon components and icons.
+- Flask + SQLite API with email/password accounts, secure password hashes, sessions, semantic and lexical search, progress, statistics, and continue-where-you-left-off.
+- React + Vite front end using IBM Carbon components, icons, and React KaTeX maths rendering.
 - Every dot point has a lesson page with its exact syllabus wording, an Eddie Woo video, an interactive check, a worked example, three practice questions, answers, and a Next up rail.
 - Authorized local MP4s are streamed by Flask with HTTP range support when available; YouTube embedding is the fallback. The Carbon native-player slider offers 0.1×–3× speed, defaults to 1×, and preserves the choice across lessons, browser sessions, and logged-in accounts.
-- Responsive mobile layout, installable PWA manifest, service worker, offline indicator, install prompt, app shortcuts, and Windows Adaptive Card widgets.
+- Responsive mobile layout with a Carbon bottom tab bar, iOS-safe colors and safe-area spacing, a version footer, installable PWA manifest, service worker, offline indicator, install prompt, app shortcuts, and Windows Adaptive Card widgets.
 - Offline lesson/catalog caching, explicit **Save for offline** video copies (up to 300 MB each), and account-specific progress queuing with synchronization after reconnecting.
 - Every dot point has an explicit curated Eddie Woo video match (149 unique uploads across the 178 lessons). Reuse is intentional where one lesson covers related dot points. The example/question bank is currently topic-level seed content and can be expanded into unique dot-point assessments.
-- Desmos graphing calculators enhance 20 interactive examples and 3 question cards, including tangents, derivatives, areas, logarithms, and distributions.
+- Desmos graphing calculators enhance 48 interactive examples and 9 question cards, including tangents, derivatives, areas, logarithms, distributions, unit circles, and first-principles derivatives.
 
 ## Local development
 
@@ -27,7 +27,7 @@ cd frontend
 npm ci
 npm run build
 cd ..
-python3 -m server.app
+.venv/bin/python -m server.app
 ```
 
 Open `http://127.0.0.1:5055`. Port 5055 is used because macOS AirPlay commonly occupies port 5000. For frontend hot reloading, run `cd frontend && npm run dev` in another terminal; Vite proxies `/api` to port 5055.
@@ -72,6 +72,16 @@ The selected upload titles live in `server/video-catalog.json`. An optional full
 
 The PDFs and `Plan of action..pdf` are intentionally ignored by git because they are source documents and the plan contains credentials.
 
+## Semantic search
+
+The app uses local `fastembed` embeddings from `BAAI/bge-small-en-v1.5`; no external search API is required. Build or refresh the checked-in index after changing curriculum content:
+
+```bash
+.venv/bin/python scripts/build_search_index.py
+```
+
+The index is deployed as `server/search_index.json`; model files remain in the local fastembed cache and are not committed. Set `FASTEMBED_CACHE_PATH` to reuse a model cache on another machine. The server loads the model lazily, ranks the 20 strongest matches, and falls back to lexical search if the index or model is unavailable. Check `/api/search/status` for the active mode. Set `SEARCH_ENABLED=0` to disable semantic ranking explicitly.
+
 ## Desmos calculators
 
 Set `DESMOS_API_KEY` in the git-ignored `.env`; see the [Desmos API documentation](https://www.desmos.com/api/v1.12/docs/index.html?lang=en). Flask exposes the browser key through `/api/desmos/config` at runtime. Desmos browser keys are designed for client-side use, but the key is still kept out of React source and git.
@@ -94,7 +104,7 @@ python3 scripts/video_pipeline.py download https://www.youtube.com/watch?v=VIDEO
 python3 scripts/encode_downloads.py --watch
 ```
 
-FFmpeg must be on `PATH`. The worker encodes curated uploads into `server/videos/encoded/`, atomically updates their `video.localPath` values in `server/curriculum.json`, and leaves unfinished lessons on YouTube fallback. PreMute remains available through `scripts/video_pipeline.py --postprocessing permute` when its own FFmpeg dependency is configured.
+FFmpeg must be on `PATH`. The worker automatically uses Apple VideoToolbox when available and falls back to libx264; use `--encoder libx264` or `--encoder videotoolbox` to force a backend. It encodes curated uploads into `server/videos/encoded/`, atomically updates their `video.localPath` values in `server/curriculum.json`, and leaves unfinished lessons on YouTube fallback. PreMute remains available through `scripts/video_pipeline.py --postprocessing permute` when its own FFmpeg dependency is configured.
 
 ## Deployment
 
