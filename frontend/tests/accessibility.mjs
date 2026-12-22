@@ -24,7 +24,7 @@ try {
   for (const [name, path] of pages) {
     await page.goto(`${baseURL}${path}`, { waitUntil: 'domcontentloaded' });
     if (name === 'desmos-lesson') {
-      await page.getByTestId('desmos-calculator').waitFor({ timeout: 60000 });
+      await page.getByTestId('desmos-calculator').first().waitFor({ timeout: 60000 });
     } else {
       await page.waitForTimeout(500);
     }

@@ -21,8 +21,22 @@ async function register(page) {
 
 async function answerAndQueueOffline(page) {
   await page.getByRole('heading', { name: 'Practice questions' }).waitFor();
+  const lesson = await page.evaluate(() => window.StudyMathsOffline.getCachedLesson('1.1.5'));
+  const questions = lesson.questions;
   const cards = page.locator('.question-card');
-  for (const card of await cards.all()) await card.locator('label').first().click();
+  for (let index = 0; index < questions.length; index += 1) {
+    const card = cards.nth(index);
+    const question = questions[index];
+    const type = question.type || 'multipleChoice';
+    if (type === 'multipleChoice') {
+      await card.locator('label').nth(question.answer).click();
+    } else if (type === 'shortAnswer') {
+      const answer = Array.isArray(question.answer) ? question.answer[0] : question.answer;
+      await card.getByRole('textbox', { name: 'Your answer' }).fill(String(answer));
+    } else {
+      await card.getByRole('textbox', { name: 'Your response' }).fill('A worked response showing the key method and result.');
+    }
+  }
   await page.getByRole('button', { name: 'Check answers' }).click();
   await page.getByText('Saved offline. It will sync when you reconnect.').waitFor({ timeout: 30000 });
   assert.equal((await page.evaluate(() => window.StudyMathsOffline.queuedProgress())).length, 1);

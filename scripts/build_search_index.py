@@ -22,6 +22,15 @@ DEFAULT_OUTPUT = ROOT / 'server' / 'search_index.json'
 MODEL_NAME = 'BAAI/bge-small-en-v1.5'
 
 
+def answer_parts(value) -> list[str]:
+    """Flatten string and list model answers for semantic indexing."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return [part for item in value for part in answer_parts(item)]
+    return []
+
+
 def lesson_text(lesson: dict) -> str:
     parts = [
         lesson['code'], lesson['title'], lesson['description'],
@@ -29,10 +38,20 @@ def lesson_text(lesson: dict) -> str:
     ]
     interactive = lesson.get('interactive', {})
     parts.extend([interactive.get('prompt', ''), interactive.get('explanation', '')])
+    explanation = lesson.get('explanation', {})
+    parts.extend([explanation.get('intro', '')])
+    for section in explanation.get('sections', []):
+        parts.extend([section.get('heading', ''), section.get('body', ''), *section.get('bullets', [])])
+    for animation in lesson.get('animations', []):
+        parts.extend([animation.get('title', ''), animation.get('description', '')])
     worked = lesson.get('workedExample', {})
-    parts.extend([worked.get('title', ''), worked.get('statement', ''), *worked.get('steps', []), worked.get('answer', '')])
+    parts.extend([worked.get('title', ''), worked.get('statement', ''), *worked.get('steps', []), worked.get('answer', ''), worked.get('explanation', '')])
     for question in lesson.get('questions', []):
-        parts.extend([question.get('prompt', ''), *question.get('options', []), question.get('explanation', '')])
+        parts.extend([
+            question.get('prompt', ''), *question.get('options', []),
+            *answer_parts(question.get('answer')),
+            question.get('explanation', ''), question.get('scsaFocus', ''),
+        ])
     return '\n'.join(str(part) for part in parts if part)
 
 

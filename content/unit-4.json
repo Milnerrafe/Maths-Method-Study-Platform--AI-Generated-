@@ -1,0 +1,3738 @@
+{
+  "4.1.1": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "A logarithm is simply another way of looking at an exponential: instead of asking 'what result do I get from this power?', it asks 'which power did I use?'. The video introduces logarithms through a growth story in which the base is a growth rate, the index is the time spent growing, and the result is the final size.",
+      "sections": [
+        {
+          "heading": "Logarithms as reversed exponentials",
+          "body": "The defining equivalence is: aˣ = b is equivalent to x = logₐ b (with a > 0, a ≠ 1 and b > 0). The base stays the same when converting between the two forms; only the positions of the index and the result swap.",
+          "bullets": [
+            "2⁵ = 32 is equivalent to log₂ 32 = 5.",
+            "3⁴ = 81 is equivalent to log₃ 81 = 4.",
+            "In words: log₂ 32 = 5 means '2 to the power of what gives 32? Answer: 5'."
+          ]
+        },
+        {
+          "heading": "The growth-rate story",
+          "body": "Think of the base as a growth rate and the index as time. If something doubles (base 2) for 5 steps, it ends up 32 times its original size. The logarithm runs this story backwards: given the growth rate and the final size, how much time was spent growing?",
+          "bullets": [
+            "Base = growth rate (doubling, tripling, ...).",
+            "Index = time or number of steps.",
+            "Result = final size relative to the start."
+          ]
+        },
+        {
+          "heading": "Zero and negative indices",
+          "body": "The same story explains the special cases. Zero time means no growth at all, so the size is unchanged; going backwards in time means the quantity was smaller than it is now.",
+          "bullets": [
+            "2⁰ = 1, so log₂ 1 = 0 (no time elapsed, no growth).",
+            "2⁻¹ = ½, so log₂ ½ = −1 (one step backwards in time)."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Converting between index and logarithmic form",
+      "statement": "Express 5³ = 125 in logarithmic form, then evaluate log₅ 125 and log₂ 8.",
+      "steps": [
+        "In 5³ = 125 the base is 5, the index is 3 and the result is 125.",
+        "The logarithmic form keeps the base and swaps the index into the log: 3 = log₅ 125.",
+        "So log₅ 125 = 3, because 5³ = 125.",
+        "For log₂ 8, ask: 2 to the power of what gives 8? Since 2³ = 8, log₂ 8 = 3."
+      ],
+      "answer": "3 = log₅ 125; log₅ 125 = 3; log₂ 8 = 3",
+      "explanation": "A logarithm always answers the question 'which power of the base produces this result?'. Converting forms never changes the base."
+    },
+    "questions": [
+      {
+        "id": "4.1.1-q1",
+        "type": "multipleChoice",
+        "prompt": "Which statement is equivalent to 4⁵ = 1024?",
+        "options": [
+          "5 = log₄ 1024",
+          "4 = log₅ 1024",
+          "log₄ 5 = 1024",
+          "1024 = log₄ 5"
+        ],
+        "answer": 0,
+        "explanation": "The base 4 stays the same and the index 5 becomes the value of the logarithm: 4⁵ = 1024 ⟺ 5 = log₄ 1024. Option B swaps base and index incorrectly; C and D misplace the result.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.1 convert between index form and logarithmic form"
+      },
+      {
+        "id": "4.1.1-q2",
+        "type": "shortAnswer",
+        "prompt": "Evaluate log₃ 81 and log₂ ½.",
+        "answer": [
+          "log₃ 81 = 4 because 3⁴ = 81",
+          "log₂ ½ = −1 because 2⁻¹ = ½"
+        ],
+        "explanation": "Each logarithm asks for the index. Award 1 mark for each correct value with valid exponential reasoning (3×3×3×3 = 81; 2⁻¹ = 1/2).",
+        "marks": 2,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.1 evaluate simple logarithms using the definition"
+      },
+      {
+        "id": "4.1.1-q3",
+        "type": "shortAnswer",
+        "prompt": "A population doubles every hour. After t hours it is 64 times its original size. Write an equation using a logarithm to find t, and state the value of t.",
+        "answer": [
+          "2ᵗ = 64, so t = log₂ 64",
+          "t = 6 hours because 2⁶ = 64"
+        ],
+        "explanation": "Model the growth as 2ᵗ = 64, convert to logarithmic form t = log₂ 64, then evaluate using 2⁶ = 64. Award 1 mark for the logarithmic equation, 1 for evaluating to 6, and 1 for interpreting the units (hours).",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.1 use the logarithmic definition in a growth context"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "Logarithm as a reversed exponential",
+        "description": "The two dashed curves show y = eˣ and y = ln x as opposite perspectives of the same relationship: a logarithmic value answers the question 'which power of the base produces this result?'.",
+        "config": {
+          "relationship": "a^x = b if and only if x = log_a b"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "ntBWrcbAhaY",
+      "status": "available",
+      "keyTerms": [
+        "logarithm",
+        "base",
+        "index",
+        "power",
+        "growth rate",
+        "logarithmic equation"
+      ]
+    }
+  },
+  "4.1.2": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The logarithm laws are the index laws run in reverse. The video stresses that they must be known backwards and forwards so that calculus with logarithms becomes automatic — the same reason guitarists practise fingerings until they are reflexive.",
+      "sections": [
+        {
+          "heading": "Product, quotient and power laws",
+          "body": "Because multiplying same-base powers adds indices (aᵐ × aⁿ = aᵐ⁺ⁿ), the logarithm of a product is the sum of logarithms. Division subtracts, and an index in front becomes a multiplier. All of these laws require a valid base (a > 0, a ≠ 1) and positive arguments (M, N > 0).",
+          "bullets": [
+            "Product law: logₐ(MN) = logₐ M + logₐ N.",
+            "Quotient law: logₐ(M/N) = logₐ M − logₐ N.",
+            "Power law: logₐ(Mⁿ) = n logₐ M.",
+            "Domain conditions: a > 0, a ≠ 1; M, N > 0 in the product and quotient laws."
+          ]
+        },
+        {
+          "heading": "Logarithms of the base and of 1",
+          "body": "Two cases fall straight out of the definition: a¹ = a gives logₐ a = 1, and a⁰ = 1 gives logₐ 1 = 0. These hold for any valid base a (a > 0, a ≠ 1).",
+          "bullets": [
+            "logₐ a = 1 (for example ln e = 1).",
+            "logₐ 1 = 0."
+          ]
+        },
+        {
+          "heading": "Change of base and the natural logarithm",
+          "body": "Calculators usually offer base-10 and base-e logarithms, so any logarithm can be rewritten with a consistent new base. In mathematical writing, ln x means logₑ x, and log x with no base stated usually means logₑ x in pure mathematics (but base 10 on a calculator).",
+          "bullets": [
+            "Change of base: logₐ b = (logₓ b)/(logₓ a) for any consistent base x.",
+            "Natural logarithm: ln x = logₑ x.",
+            "The change-of-base and power laws are the ones most often forgotten."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Expanding and evaluating with logarithm laws",
+      "statement": "Expand logₐ(x²y³/z) into a sum and difference of logarithms, then use log 2 = 0.3010 and log 5 = 0.6990 (base 10) to evaluate log 20.",
+      "steps": [
+        "Power law first: logₐ(x²y³/z) = logₐ(x²) + logₐ(y³) − logₐ z.",
+        "Apply the power law again: = 2 logₐ x + 3 logₐ y − logₐ z.",
+        "For log 20, factor 20 = 4 × 5 = 2² × 5.",
+        "log 20 = log(2²) + log 5 = 2 log 2 + log 5.",
+        "Substitute: 2(0.3010) + 0.6990 = 0.6020 + 0.6990 = 1.3010."
+      ],
+      "answer": "2 logₐ x + 3 logₐ y − logₐ z; log 20 = 1.3010",
+      "explanation": "Products become sums, quotients become differences, and indices move to the front as multipliers. The change-of-base law is what lets a base-10 calculator evaluate any logarithm. (All logarithm laws require a > 0, a ≠ 1 and positive arguments.)"
+    },
+    "questions": [
+      {
+        "id": "4.1.2-q1",
+        "type": "multipleChoice",
+        "prompt": "Which expression is equal to logₐ(M/N)?",
+        "options": [
+          "logₐ M − logₐ N",
+          "logₐ M + logₐ N",
+          "(logₐ M)/(logₐ N)",
+          "logₐ M × logₐ N"
+        ],
+        "answer": 0,
+        "explanation": "The quotient law states logₐ(M/N) = logₐ M − logₐ N, reversing the index law for division. Addition would correspond to a product, not a quotient.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.2 apply the quotient law of logarithms"
+      },
+      {
+        "id": "4.1.2-q2",
+        "type": "shortAnswer",
+        "prompt": "Write logₐ(x²y/z³) as a sum and difference of logarithms of x, y and z.",
+        "answer": "2 logₐ x + logₐ y − 3 logₐ z",
+        "explanation": "Product law splits the numerator, quotient law makes the denominator a subtraction, and the power law brings the indices 2 and 3 to the front. Award 1 mark per correctly transformed term (3 marks total).",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.2 expand a logarithm using all three laws"
+      },
+      {
+        "id": "4.1.2-q3",
+        "type": "shortAnswer",
+        "prompt": "Use the change-of-base law to write log₂ 12 in terms of base-10 logarithms, and evaluate it correct to 2 decimal places.",
+        "answer": [
+          "log₂ 12 = (log 12)/(log 2)",
+          "log₂ 12 ≈ 1.0792/0.3010 ≈ 3.58"
+        ],
+        "explanation": "Change of base with x = 10: log₂ 12 = log₁₀ 12 / log₁₀ 2. Using log 12 ≈ 1.0792 and log 2 ≈ 0.3010 gives ≈ 3.58. Award 1 mark for the correct change-of-base expression, 1 for correct substitution, 1 for the decimal.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.2 use the change-of-base law with a calculator"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "Logarithm laws reverse index laws",
+        "description": "Each logarithm law is the mirror image of an index law: multiplying powers adds indices, so the log of a product is a sum of logs.",
+        "config": {
+          "laws": [
+            "product",
+            "quotient",
+            "power",
+            "change of base"
+          ]
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "16H9vgX0_Mo",
+      "status": "available",
+      "keyTerms": [
+        "logarithm laws",
+        "index law",
+        "product law",
+        "quotient law",
+        "power law",
+        "change of base",
+        "natural logarithm"
+      ]
+    }
+  },
+  "4.1.3": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "A function takes an input to an output; an inverse function works backwards, recovering the input from the output. The video builds the growth-box story that shows why exponentials and logarithms are inverse functions of each other.",
+      "sections": [
+        {
+          "heading": "Functions and inverse functions",
+          "body": "A function asks 'what will you get at the end?'; its inverse asks 'where did you come from?'. Algebraically, finding an inverse corresponds to swapping x and y.",
+          "bullets": [
+            "y = aˣ takes an index x to a result y.",
+            "The inverse asks: given the result y, which index x produced it? That is x = logₐ y.",
+            "Swapping the labels gives the inverse function y = logₐ x.",
+            "Domain conditions: a > 0, a ≠ 1, and the result y must be positive (y > 0) for logₐ y to exist."
+          ]
+        },
+        {
+          "heading": "The growth-box story",
+          "body": "An object in a doubling box grows by a factor of 2 each minute. After 5 minutes its size is 32 times the original: 2⁵ = 32. Zero minutes means no growth (2⁰ = 1); one minute backwards in time means it was half the size (2⁻¹ = ½).",
+          "bullets": [
+            "Base = growth rate, index = time in the box, result = final size.",
+            "Negative time means going backwards, so the quantity shrinks."
+          ]
+        },
+        {
+          "heading": "Why multiplying powers adds indices",
+          "body": "Doubling for 2 minutes and then for another 3 minutes is the same as doubling for 5 minutes, so 2² × 2³ = 2⁵. This is why the logarithm of a product becomes a sum of logarithms.",
+          "bullets": [
+            "2² × 2³ = 2²⁺³ = 2⁵ because the times add.",
+            "The same reasoning produces the product law logₐ(MN) = logₐ M + logₐ N."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Finding the inverse of an exponential",
+      "statement": "For the function y = 3ˣ: (a) write the equivalent logarithmic equation; (b) find x when y = 27; (c) state the inverse function.",
+      "steps": [
+        "y = 3ˣ is equivalent to x = log₃ y (the index is recovered by a log base 3).",
+        "When y = 27: x = log₃ 27.",
+        "Since 3³ = 27, x = 3.",
+        "The inverse function is found by swapping x and y: y = log₃ x."
+      ],
+      "answer": "(a) x = log₃ y; (b) x = 3; (c) y = log₃ x",
+      "explanation": "Inverse functions undo each other: the domain of y = 3ˣ (all real x) becomes the range of y = log₃ x, and the range of y = 3ˣ (y > 0) becomes the domain of the inverse. The equivalence y = aˣ ⟺ x = logₐ y requires a > 0, a ≠ 1 and y > 0."
+    },
+    "questions": [
+      {
+        "id": "4.1.3-q1",
+        "type": "multipleChoice",
+        "prompt": "If y = 5ˣ, which equation gives x in terms of y?",
+        "options": [
+          "x = log₅ y",
+          "x = 5 log y",
+          "y = log₅ x",
+          "x = log₅ 5"
+        ],
+        "answer": 0,
+        "explanation": "y = 5ˣ ⟺ x = log₅ y: the inverse relationship recovers the index with a logarithm of the same base. Option C gives the forward direction instead.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.3 write the inverse relationship of an exponential"
+      },
+      {
+        "id": "4.1.3-q2",
+        "type": "shortAnswer",
+        "prompt": "For y = 2ˣ, find x when y = 32, and state the domain and range of the inverse function y = log₂ x.",
+        "answer": [
+          "x = log₂ 32 = 5 because 2⁵ = 32",
+          "domain of y = log₂ x: x > 0; range: all real numbers"
+        ],
+        "explanation": "The inverse of y = 2ˣ is y = log₂ x. Its domain is the range of the exponential (x > 0) and its range is the domain of the exponential (all reals). Award 1 mark for x = 5 with reasoning, 1 for the domain, 1 for the range.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.3 domain and range of inverse exponential/logarithm pairs"
+      },
+      {
+        "id": "4.1.3-q3",
+        "type": "extendedResponse",
+        "prompt": "Using the doubling-box model, explain why 2² × 2³ = 2⁵, and use the same idea to justify the logarithm product law logₐ(MN) = logₐ M + logₐ N.",
+        "answer": [
+          "Doubling for 2 minutes and then for 3 more minutes is the same as doubling for 5 minutes in total, so the indices add: 2² × 2³ = 2²⁺³ = 2⁵.",
+          "Write M = a^(logₐ M) and N = a^(logₐ N) using the definition of a logarithm.",
+          "Then MN = a^(logₐ M) · a^(logₐ N) = a^(logₐ M + logₐ N) because same-base powers multiply by adding indices.",
+          "But MN = a^(logₐ(MN)) by definition, so logₐ(MN) = logₐ M + logₐ N."
+        ],
+        "explanation": "Marking guidance: 1 mark for the time-addition explanation of 2²·2³ = 2⁵; 1 mark for writing M and N in index form; 1 mark for adding indices when multiplying; 1 mark for equating the two expressions for MN to conclude the product law; 1 mark for clear logical connection throughout. (The argument requires M, N > 0 and a > 0, a ≠ 1.)",
+        "marks": 5,
+        "difficulty": "hard",
+        "scsaFocus": "4.1.3 justify the product law from the inverse relationship"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "Inverse functions: y = aˣ and y = logₐ x",
+        "description": "An exponential and its inverse logarithm are the same relationship viewed from opposite directions: each undoes the other.",
+        "config": {
+          "pair": "y = a^x and y = log_a x"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "2V5h5gMMVGo",
+      "status": "available",
+      "keyTerms": [
+        "function",
+        "input",
+        "output",
+        "inverse function",
+        "growth rate",
+        "index"
+      ]
+    }
+  },
+  "4.1.4": {
+    "contentStatus": "pending_review",
+    "explanation": {
+      "intro": "Status: pending review — the mapped video (Introduction to Logarithms 2 of 2: Numerical examples) is available but works numerical log conversions rather than logarithmic scales, so this draft is based on the syllabus dot point only and awaits review against suitable transcript coverage. A logarithmic scale compresses a huge range of values into a manageable one: equal ratios correspond to equal steps.",
+      "sections": [
+        {
+          "heading": "What a logarithmic scale is",
+          "body": "On a linear scale, equal differences mean equal amounts. On a logarithmic scale, equal ratios mean equal steps: each unit represents multiplication by a fixed factor (commonly 10).",
+          "bullets": [
+            "On a base-10 log scale, a reading of 3 corresponds to 10³ and a reading of 1 to 10¹, so the underlying quantities differ by a factor of 10³/10¹ = 100 — each unit of difference is a factor of 10.",
+            "Log scales are used whenever data spans many orders of magnitude."
+          ]
+        },
+        {
+          "heading": "pH and hydrogen ion concentration",
+          "body": "The pH scale is logarithmic: pH = −log₁₀[H⁺], so [H⁺] = 10^(−pH). Each decrease of 1 in pH means a tenfold increase in hydrogen ion concentration.",
+          "bullets": [
+            "pH 4 has [H⁺] = 10⁻⁴ mol/L; pH 6 has [H⁺] = 10⁻⁶ mol/L.",
+            "A solution at pH 4 is 100 times more acidic (in [H⁺] terms) than one at pH 6."
+          ]
+        },
+        {
+          "heading": "Other logarithmic scales",
+          "body": "The Richter scale for earthquake magnitude and the decibel scale for sound intensity are both logarithmic, but their units differ: on the Richter scale each unit of magnitude corresponds to a tenfold change in amplitude, while the decibel level is L = 10 log₁₀(I/I₀), so each 10 dB — not each 1 dB — corresponds to a tenfold change in intensity.",
+          "bullets": [
+            "Richter: each unit of magnitude = 10× the measured amplitude.",
+            "Decibels: L = 10 log₁₀(I/I₀), so each 10 dB = 10× the sound intensity (each 1 dB is only about ×1.26)."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Comparing pH values",
+      "statement": "Solution A has pH 4 and solution B has pH 6. How many times greater is the hydrogen ion concentration [H⁺] in A than in B?",
+      "steps": [
+        "Use pH = −log₁₀[H⁺], so [H⁺] = 10^(−pH).",
+        "[H⁺] for A = 10⁻⁴ mol/L.",
+        "[H⁺] for B = 10⁻⁶ mol/L.",
+        "Ratio = 10⁻⁴ / 10⁻⁶ = 10² = 100."
+      ],
+      "answer": "100 times greater",
+      "explanation": "On a base-10 logarithmic scale, a difference of 2 pH units corresponds to a factor of 10² = 100 in concentration. Lower pH means higher [H⁺] (more acidic)."
+    },
+    "questions": [
+      {
+        "id": "4.1.4-q1",
+        "type": "multipleChoice",
+        "prompt": "On a base-10 logarithmic scale, how many times bigger is a quantity with reading 3 than one with reading 1?",
+        "options": [
+          "3 times",
+          "10 times",
+          "100 times",
+          "1000 times"
+        ],
+        "answer": 2,
+        "explanation": "The readings differ by 2 units, and each unit is a factor of 10, so the quantities differ by 10² = 100. (Reading 3 means 10³ and reading 1 means 10¹ on the underlying scale; 10³/10¹ = 100.)",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.4 interpret a base-10 logarithmic scale"
+      },
+      {
+        "id": "4.1.4-q2",
+        "type": "shortAnswer",
+        "prompt": "A solution has pH 3. Calculate [H⁺]. Then find the pH of a solution with twice the [H⁺].",
+        "answer": [
+          "[H⁺] = 10⁻³ mol/L",
+          "new [H⁺] = 2 × 10⁻³, so pH = −log(2 × 10⁻³) = 3 − log 2 ≈ 2.70"
+        ],
+        "explanation": "From pH = −log[H⁺], [H⁺] = 10^(−pH) = 10⁻³. Doubling [H⁺] gives pH = −log(2×10⁻³) = 3 − log 2 ≈ 3 − 0.301 = 2.70. Award 1 mark for [H⁺], 1 for the new concentration, 1 for the pH calculation.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.4 use pH = −log[H⁺] in both directions"
+      },
+      {
+        "id": "4.1.4-q3",
+        "type": "extendedResponse",
+        "prompt": "The Richter scale records earthquake magnitude M, where each increase of 1 in M corresponds to a 10-fold increase in measured amplitude. An earthquake of magnitude 7 has amplitude A. (a) Express the amplitude of a magnitude 5 earthquake in terms of A. (b) Explain why an increase of 2 in magnitude means a 100-fold increase in amplitude, and why a logarithmic scale is useful for reporting earthquakes.",
+        "answer": [
+          "(a) Magnitude 5 is 2 units below 7, so its amplitude is A/10² = A/100.",
+          "(b) Each unit of magnitude multiplies amplitude by 10, so 2 units multiply by 10 × 10 = 100.",
+          "A logarithmic scale compresses the enormous range of possible amplitudes into a short, manageable scale of magnitude values."
+        ],
+        "explanation": "Marking guidance: 2 marks for (a) with correct reasoning (A/100); 2 marks for (b) explaining the 10² factor; 1 mark for the compression/practical usefulness of the log scale.",
+        "marks": 5,
+        "difficulty": "hard",
+        "scsaFocus": "4.1.4 apply a logarithmic scale to a real-world measurement"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "Equal ratios, equal steps",
+        "description": "On a logarithmic scale each equal step multiplies the underlying quantity by a fixed factor, compressing a huge range into a short scale.",
+        "config": {
+          "scale": "base-10 logarithmic scale"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "MEAwyRUsX2o",
+      "status": "available",
+      "keyTerms": [
+        "logarithmic scale",
+        "pH",
+        "hydrogen ion concentration",
+        "Richter scale",
+        "decibel"
+      ]
+    }
+  },
+  "4.1.5": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "When the index is unknown, trial and error only brackets the answer. The video solves 5ˣ = 17 by taking logarithms of both sides — a general principle: if two things are equal, you may apply any function to both sides.",
+      "sections": [
+        {
+          "heading": "Bracketing the answer first",
+          "body": "For 5ˣ = 17, testing whole-number indices gives 5¹ = 5 and 5² = 25, so 1 < x < 2. Since 17 is not a power of 5, x is not an integer and guessing whole numbers will never give an exact answer.",
+          "bullets": [
+            "Bracketing shows the answer lies between consecutive integers.",
+            "An exact answer requires logarithms."
+          ]
+        },
+        {
+          "heading": "Taking logs of both sides",
+          "body": "Apply base-10 logarithms to both sides of 5ˣ = 17: log(5ˣ) = log 17. The power law brings the unknown index down: x log 5 = log 17. Dividing by log 5 makes x the subject.",
+          "bullets": [
+            "x = (log 17)/(log 5) ≈ 1.76, which lies between 1 and 2 as expected.",
+            "This is the change-of-base form of log₅ 17."
+          ]
+        },
+        {
+          "heading": "Why a calculator cannot do it directly",
+          "body": "A calculator has log (base 10) and ln (base e) buttons but no base-5 button, so the logarithmic form must be converted with the change-of-base law before evaluating.",
+          "bullets": [
+            "logₐ b = (log b)/(log a) using any consistent base.",
+            "Always check the decimal answer by substituting back."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Solving an exponential equation with logarithms",
+      "statement": "Solve 3ˣ = 20, giving an exact logarithmic answer and a decimal correct to 2 decimal places.",
+      "steps": [
+        "Bracket the solution: 3² = 9 < 20 < 27 = 3³, so 2 < x < 3.",
+        "Take base-10 logarithms of both sides: log(3ˣ) = log 20.",
+        "Power law: x log 3 = log 20.",
+        "Make x the subject: x = (log 20)/(log 3).",
+        "Evaluate: x ≈ 1.30103/0.47712 ≈ 2.73. Check: 3^2.73 ≈ 20."
+      ],
+      "answer": "x = (log 20)/(log 3) = log₃ 20 ≈ 2.73",
+      "explanation": "Applying a function (here log) to both sides of an equality preserves the equality. The power law isolates the unknown index, and the change-of-base law connects the result to log₃ 20."
+    },
+    "questions": [
+      {
+        "id": "4.1.5-q1",
+        "type": "multipleChoice",
+        "prompt": "To solve 4ˣ = 10, which equation correctly isolates x?",
+        "options": [
+          "x = (log 10)/(log 4)",
+          "x = (log 4)/(log 10)",
+          "x = 10 log 4",
+          "x = log(10/4)"
+        ],
+        "answer": 0,
+        "explanation": "Taking logs of both sides gives x log 4 = log 10, so x = (log 10)/(log 4). The other options misapply the power law or the change-of-base law.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.5 solve an exponential equation using logarithms"
+      },
+      {
+        "id": "4.1.5-q2",
+        "type": "shortAnswer",
+        "prompt": "Solve 2ˣ = 50, giving an exact answer in logarithmic form and a decimal correct to 2 decimal places.",
+        "answer": [
+          "x = (log 50)/(log 2) = log₂ 50",
+          "x ≈ 5.64"
+        ],
+        "explanation": "x log 2 = log 50 gives x = log 50 / log 2 = 1.69897/0.30103 ≈ 5.64. Award 1 mark for the exact logarithmic form, 1 for correct substitution, 1 for the decimal.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.5 exact and decimal solutions of exponential equations"
+      },
+      {
+        "id": "4.1.5-q3",
+        "type": "shortAnswer",
+        "prompt": "A culture of bacteria triples every hour. After how many hours will the population be 100 times its original size? Give an exact logarithmic answer and a decimal correct to 1 decimal place.",
+        "answer": [
+          "3ᵗ = 100, so t = (log 100)/(log 3) = 2/(log 3)",
+          "t ≈ 4.2 hours"
+        ],
+        "explanation": "Model 3ᵗ = 100; take logs: t log 3 = log 100 = 2, so t = 2/log 3 ≈ 2/0.47712 ≈ 4.19 ≈ 4.2 hours. Award 1 mark for the model, 1 for the logarithmic solution, 1 for the decimal, 1 for units/interpretation.",
+        "marks": 4,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.5 model exponential growth and solve for the index"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "Solving aˣ = b graphically",
+        "description": "The equation aˣ = b is solved where the curve y = aˣ meets the horizontal line y = b; the x-coordinate of the intersection is logₐ b.",
+        "config": {
+          "method": "intersection of y = a^x with y = b"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "3DOrApDak-Q",
+      "status": "available",
+      "keyTerms": [
+        "exponential equation",
+        "logarithmic form",
+        "taking logs of both sides",
+        "power law",
+        "irrational"
+      ]
+    }
+  },
+  "4.1.6": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The video builds the graph of y = 2ˣ point by point — doubling to the right and halving towards the x-axis without ever touching it, so y = 0 is the asymptote — then reflects it across the line y = x to obtain y = log₂ x. Swapping inputs and outputs turns the horizontal asymptote into the vertical asymptote x = 0, and the logarithm grows slowly without bound. When graphing, include the intercepts, the asymptote and a point for scale, because every basic logarithmic graph y = logₐ x passes through (1, 0) and a second point is needed to fix the base. The translation cases below are developed from the syllabus dot point.",
+      "sections": [
+        {
+          "heading": "From the exponential graph to the logarithm graph",
+          "body": "Reflecting y = aˣ across the line y = x swaps the inputs and outputs and produces y = logₐ x. The horizontal asymptote y = 0 of the exponential becomes the vertical asymptote x = 0 of the logarithm.",
+          "bullets": [
+            "y = aˣ and y = logₐ x are reflections of each other in the line y = x.",
+            "the exponential's asymptote y = 0 becomes the logarithm's vertical asymptote x = 0."
+          ]
+        },
+        {
+          "heading": "Qualitative features of y = logₐ x (a > 1)",
+          "body": "The logarithmic curve exists only for positive x, increases throughout but grows ever more slowly (concave down) with no upper asymptote, and passes through (1, 0) because logₐ 1 = 0.",
+          "bullets": [
+            "domain: x > 0; range: all real numbers.",
+            "vertical asymptote: x = 0.",
+            "passes through (1, 0) and (a, 1)."
+          ]
+        },
+        {
+          "heading": "Graphing essentials and translations",
+          "body": "When graphing a logarithmic function, include the intercepts, the asymptote and a point for scale — without a scale point the base cannot be determined, since every basic graph y = logₐ x passes through (1, 0) — a translated graph needs its own scale point. The dot point's translations: y = logₐ x + b shifts the graph vertically by b (the asymptote is unchanged), and y = logₐ(x − c) shifts it horizontally by c (the asymptote moves to x = c).",
+          "bullets": [
+            "graph essentials: intercepts + asymptote + point for scale.",
+            "y = logₐ x + b: vertical shift by b; asymptote x = 0 unchanged.",
+            "y = logₐ(x − c): horizontal shift by c; asymptote x = c."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Sketching a translated logarithm",
+      "statement": "Sketch y = log₂(x − 2) + 1, stating the vertical asymptote and three points on the curve.",
+      "steps": [
+        "Start with y = log₂ x: asymptote x = 0, through (1, 0), (2, 1) and (4, 2).",
+        "The replacement x → (x − 2) shifts the graph 2 units right: asymptote x = 2; points move to (3, 0), (4, 1), (6, 2).",
+        "Adding 1 shifts the graph 1 unit up: points become (3, 1), (4, 2), (6, 3).",
+        "The vertical shift does not move the asymptote: it remains x = 2."
+      ],
+      "answer": "Vertical asymptote x = 2; curve passes through (3, 1), (4, 2) and (6, 3); increasing and concave down.",
+      "explanation": "Horizontal translations move the asymptote; vertical translations do not. Known points on the basic curve (where the argument is 1, the base, or the base squared) translate with the graph.",
+      "desmos": {
+        "title": "Logarithm with base, horizontal and vertical shifts",
+        "expressions": [
+          {
+            "id": "a",
+            "latex": "a=2",
+            "sliderBounds": {
+              "min": 1.1,
+              "max": 5,
+              "step": 0.1
+            }
+          },
+          {
+            "id": "b",
+            "latex": "b=1",
+            "sliderBounds": {
+              "min": -5,
+              "max": 5,
+              "step": 0.1
+            }
+          },
+          {
+            "id": "c",
+            "latex": "c=2",
+            "sliderBounds": {
+              "min": -2,
+              "max": 8,
+              "step": 0.1
+            }
+          },
+          {
+            "id": "logarithm",
+            "latex": "y=ln(x-c)/ln(a)+b",
+            "color": "#0f62fe"
+          },
+          {
+            "id": "asymptote",
+            "latex": "x=c",
+            "color": "#da1e28"
+          }
+        ],
+        "bounds": {
+          "left": -2,
+          "right": 10,
+          "bottom": -5,
+          "top": 5
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "4.1.6-q1",
+        "type": "multipleChoice",
+        "prompt": "What is the vertical asymptote of y = log₃(x + 4)?",
+        "options": [
+          "x = −4",
+          "x = 4",
+          "x = 0",
+          "y = −4"
+        ],
+        "answer": 0,
+        "explanation": "y = log₃(x + 4) = log₃(x − (−4)) is the basic curve shifted 4 units left, so the asymptote x = 0 moves to x = −4. This is where the argument of the logarithm equals zero.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.6 asymptote of a translated logarithm"
+      },
+      {
+        "id": "4.1.6-q2",
+        "type": "shortAnswer",
+        "prompt": "State the domain, range and vertical asymptote of y = logₐ x (a > 1), and give two points on the curve.",
+        "answer": [
+          "domain: x > 0",
+          "range: all real numbers",
+          "vertical asymptote: x = 0",
+          "points include (1, 0) and (a, 1)"
+        ],
+        "explanation": "The logarithm is defined only for positive arguments, so the domain is x > 0 and the y-axis is the vertical asymptote. Since logₐ 1 = 0 and logₐ a = 1, the curve passes through (1, 0) and (a, 1). Award 1 mark each for the domain, the range, the vertical asymptote, the point (1, 0) and the point (a, 1) — 5 marks total.",
+        "marks": 5,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.6 domain, range, asymptote and key points of y = logₐ x"
+      },
+      {
+        "id": "4.1.6-q3",
+        "type": "shortAnswer",
+        "prompt": "For y = log₂ x + 3: find the x-intercept, state how the graph is related to y = log₂ x, and give the vertical asymptote.",
+        "answer": [
+          "x-intercept: log₂ x = −3, so x = 2⁻³ = 1/8, giving (1/8, 0)",
+          "the graph of y = log₂ x shifted 3 units up",
+          "vertical asymptote: x = 0 (unchanged)"
+        ],
+        "explanation": "At the x-intercept y = 0, so log₂ x = −3 and x = 2⁻³ = 1/8. A vertical shift moves every point up 3 units but leaves the asymptote x = 0 in place. Award 1 mark for setting log₂ x = −3, 1 mark for x = 2⁻³ = 1/8, 1 mark for describing the vertical shift of 3 units, and 1 mark for the asymptote x = 0 — 4 marks total.",
+        "marks": 4,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.6 intercepts and translations of logarithmic graphs"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "The basic logarithmic curve and its asymptote",
+        "description": "For a > 1 the curve y = logₐ x is the reflection of y = aˣ in the line y = x: it increases, is concave down, passes through (1, 0) and (a, 1), and approaches the vertical asymptote x = 0 without touching it.",
+        "config": {
+          "features": [
+            "domain x > 0",
+            "asymptote x = 0",
+            "points (1,0) and (a,1)",
+            "reflection of y = a^x in y = x"
+          ]
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "rcuqWUCa-FQ",
+      "status": "available",
+      "keyTerms": [
+        "logarithmic graph",
+        "vertical asymptote",
+        "reflection in y = x",
+        "point for scale",
+        "intercept"
+      ]
+    }
+  },
+  "4.1.7": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "A logarithmic equation contains logarithms. The video solves simple ones by converting back to index form, and harder ones by recognising a quadratic in a log function and using the substitution u = logₐ x.",
+      "sections": [
+        {
+          "heading": "Algebraic solutions",
+          "body": "The basic strategy is to isolate the logarithm and convert to index form, keeping the base unchanged. For example log₂ x = 6 becomes x = 2⁶ = 64.",
+          "bullets": [
+            "Isolate the log, then rewrite in index form.",
+            "Use logarithm laws first if the equation is complicated (power law, product law, quotient law)."
+          ]
+        },
+        {
+          "heading": "A quadratic in a log function",
+          "body": "Some equations become quadratic once the power law is applied — for example (log₂ x)² − 2 log₂ x − 8 = 0. Substituting u = log₂ x gives u² − 2u − 8 = 0, which factorises to (u − 4)(u + 2) = 0.",
+          "bullets": [
+            "Substitute u = logₐ x, solve the quadratic, then convert each u back: x = aᵘ.",
+            "Negative logarithmic values are allowed: log₂ x = −2 gives x = 2⁻² = ¼.",
+            "Always check that solutions lie in the domain (x > 0 for logs)."
+          ]
+        },
+        {
+          "heading": "Graphical solutions",
+          "body": "An equation such as ln x = 2 can be solved graphically as the intersection of y = ln x with the horizontal line y = 2; the x-coordinate of the intersection is the solution. Technology confirms the algebraic answer.",
+          "bullets": [
+            "Graph both sides as functions of x and find the intersection.",
+            "The intersection x-coordinate satisfies the original equation."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Solving a quadratic in a logarithm",
+      "statement": "Solve (log₂ x)² − 3 log₂ x − 4 = 0 for x > 0.",
+      "steps": [
+        "Substitute u = log₂ x: the equation becomes u² − 3u − 4 = 0.",
+        "Factorise: (u − 4)(u + 1) = 0, so u = 4 or u = −1.",
+        "Convert back: log₂ x = 4 gives x = 2⁴ = 16.",
+        "log₂ x = −1 gives x = 2⁻¹ = ½.",
+        "Both values are positive, so both are valid."
+      ],
+      "answer": "x = 16 or x = ½",
+      "explanation": "The substitution turns a logarithmic equation into a quadratic. Each root of the quadratic is then converted back to index form. Negative logs are perfectly valid and produce fractional x-values."
+    },
+    "questions": [
+      {
+        "id": "4.1.7-q1",
+        "type": "multipleChoice",
+        "prompt": "Solve log₅ x = 3.",
+        "options": [
+          "x = 15",
+          "x = 125",
+          "x = 1/125",
+          "x = (log 3)/(log 5)"
+        ],
+        "answer": 1,
+        "explanation": "Convert to index form: x = 5³ = 125. Option A multiplies instead of exponentiating; C inverts incorrectly; D is the change-of-base expression for a different question.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.7 solve a simple logarithmic equation"
+      },
+      {
+        "id": "4.1.7-q2",
+        "type": "shortAnswer",
+        "prompt": "Solve ln x = 2 both graphically (intersection of y = ln x and y = 2) and algebraically.",
+        "answer": [
+          "graphically: the intersection of y = ln x and y = 2 occurs at x = e²",
+          "algebraically: x = e² ≈ 7.39"
+        ],
+        "explanation": "Graphically, plot y = ln x and y = 2 and read the x-coordinate of the intersection. Algebraically, ln x = 2 ⟺ x = e² ≈ 7.389. Award 1 mark for the graphical method, 1 for the exact answer, 1 for the decimal.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.7 solve a logarithmic equation algebraically and graphically",
+        "desmos": {
+          "title": "Solve a logarithmic equation graphically",
+          "expressions": [
+            {
+              "id": "logarithm",
+              "latex": "y=ln(x)",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "target",
+              "latex": "y=2",
+              "color": "#da1e28"
+            }
+          ],
+          "bounds": {
+            "left": 0.01,
+            "right": 10,
+            "bottom": -2,
+            "top": 5
+          }
+        }
+      },
+      {
+        "id": "4.1.7-q3",
+        "type": "extendedResponse",
+        "prompt": "Solve (log₃ x)² − 5 log₃ x + 6 = 0 for x > 0, showing each step.",
+        "answer": [
+          "Substitute u = log₃ x: u² − 5u + 6 = 0.",
+          "Factorise: (u − 2)(u − 3) = 0, so u = 2 or u = 3.",
+          "log₃ x = 2 gives x = 3² = 9.",
+          "log₃ x = 3 gives x = 3³ = 27.",
+          "Both x = 9 and x = 27 are positive, so both are solutions."
+        ],
+        "explanation": "Marking guidance: 1 mark for the substitution; 1 for factorising/solving the quadratic; 1 for each correct conversion back to x (2 marks); 1 for checking domain validity. Total 5 marks.",
+        "marks": 5,
+        "difficulty": "hard",
+        "scsaFocus": "4.1.7 solve a quadratic in a log function"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "Logarithmic equations as intersections",
+        "description": "Solving logₐ x = k graphically means finding where y = logₐ x crosses the horizontal line y = k; the x-coordinate is aᵏ.",
+        "config": {
+          "method": "intersection of y = log_a x with y = k"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "fQ50T0yvmmw",
+      "status": "available",
+      "keyTerms": [
+        "logarithmic equation",
+        "quadratic in a log function",
+        "substitution",
+        "factorisation",
+        "index form"
+      ]
+    }
+  },
+  "4.1.8": {
+    "contentStatus": "pending_review",
+    "explanation": {
+      "intro": "Status: pending review — the mapped video (Graphing Logarithmic Functions 1 of 2: Overview) is available but covers graphing of logarithmic functions rather than modelling contexts and practical problems, so this draft is based on the syllabus dot point only and awaits review. Logarithmic functions are suitable for modelling situations where the interesting question is 'how long until...?' when the underlying growth or decay is exponential.",
+      "sections": [
+        {
+          "heading": "When a logarithmic model fits",
+          "body": "If a quantity grows or decays exponentially, then the time needed to reach a target level is found with a logarithm. Contexts include population growth, compound interest, radioactive decay (half-life) and cooling.",
+          "bullets": [
+            "Exponential model: N = N₀ · aᵗ.",
+            "Solving for the time t requires logarithms: t = log(N/N₀) / log a.",
+            "The logarithm answers 'how many growth periods were needed?'."
+          ]
+        },
+        {
+          "heading": "Other suitable contexts",
+          "body": "Any measurement reported on a logarithmic scale — pH, earthquake magnitude, sound intensity — is modelled by a logarithmic function of the underlying physical quantity.",
+          "bullets": [
+            "pH = −log₁₀[H⁺] relates acidity to hydrogen ion concentration.",
+            "Richter magnitude and decibel levels compress huge ranges into readable numbers."
+          ]
+        },
+        {
+          "heading": "Using the model practically",
+          "body": "Typical problems give an exponential model and ask for the time to reach a level, or give a logarithmic scale and ask for a ratio of the underlying quantities.",
+          "bullets": [
+            "Set up the exponential model, then solve for the exponent with logs.",
+            "Check the answer by substituting back into the model."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Modelling bacterial growth",
+      "statement": "A culture doubles every 20 minutes and starts with 500 bacteria. How long until there are 64 000 bacteria?",
+      "steps": [
+        "Model the population: N = 500 · 2^(t/20), where t is in minutes.",
+        "Set N = 64 000: 64 000 = 500 · 2^(t/20).",
+        "Divide by 500: 128 = 2^(t/20).",
+        "Take log base 2: t/20 = log₂ 128.",
+        "Since 2⁷ = 128, t/20 = 7, so t = 140 minutes."
+      ],
+      "answer": "140 minutes (2 hours 20 minutes)",
+      "explanation": "The population grows exponentially, so the time to reach a target is found by solving an exponential equation with logarithms. Here 64 000/500 = 128 = 2⁷, so seven doubling periods of 20 minutes each."
+    },
+    "questions": [
+      {
+        "id": "4.1.8-q1",
+        "type": "multipleChoice",
+        "prompt": "Which situation is best modelled by a logarithmic function?",
+        "options": [
+          "The height of a ball t seconds after being thrown",
+          "The time taken for a population growing exponentially to reach a target size",
+          "The distance travelled at a constant speed as a function of time",
+          "The area of a circle as a function of its radius"
+        ],
+        "answer": 1,
+        "explanation": "The time required for an exponentially growing quantity to reach a target size is a logarithm of the ratio of sizes. The other options are modelled by quadratic relationships (projectile height, circle area) or a linear relationship (constant speed).",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.8 identify contexts suitable for logarithmic modelling"
+      },
+      {
+        "id": "4.1.8-q2",
+        "type": "shortAnswer",
+        "prompt": "A sum of money grows at 8% per year (compound). How many years until it doubles? Give your answer correct to 1 decimal place.",
+        "answer": [
+          "1.08ᵗ = 2, so t = (log 2)/(log 1.08)",
+          "t ≈ 9.0 years"
+        ],
+        "explanation": "Doubling means 1.08ᵗ = 2. Taking logs: t = log 2 / log 1.08 = 0.30103/0.033424 ≈ 9.006 ≈ 9.0 years. Award 1 mark for the model, 1 for the logarithmic solution, 1 for the decimal.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.8 solve a compound-growth model for time"
+      },
+      {
+        "id": "4.1.8-q3",
+        "type": "extendedResponse",
+        "prompt": "A radioactive isotope has its mass halved every 5730 years. A sample has mass 80 g. (a) Write a model for the mass after t years. (b) How long until the mass is 5 g? (c) Explain why a logarithmic function is needed to answer (b).",
+        "answer": [
+          "(a) m = 80 · (½)^(t/5730).",
+          "(b) 5 = 80 · (½)^(t/5730) gives (½)^(t/5730) = 1/16 = (½)⁴, so t/5730 = 4 and t = 22 920 years (equivalently t = 5730 · log(1/16)/log(1/2)).",
+          "(c) The model is exponential in t, so solving for the exponent t requires taking logarithms of both sides."
+        ],
+        "explanation": "Marking guidance: 2 marks for the correct model in (a); 3 marks for (b) including correct handling of the fraction 1/16 = (½)⁴ or equivalent log working; 1 mark for (c) explaining that logarithms isolate the exponent.",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.1.8 exponential decay model solved with logarithms"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "From exponential growth to logarithmic time",
+        "description": "Exponential growth reaches a target level after a time given by a logarithm: the log answers how many growth periods were needed.",
+        "config": {
+          "model": "N = N0 * a^t, solve t with logarithms"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "rcuqWUCa-FQ",
+      "status": "available",
+      "keyTerms": [
+        "modelling",
+        "exponential growth",
+        "logarithmic model",
+        "half-life"
+      ]
+    }
+  },
+  "4.1.9": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The natural logarithm ln x = logₑ x uses the natural base e ≈ 2.718. The video links it to calculus: because differentiation and integration are reverse processes, the fact that eˣ differentiates to itself immediately suggests results for ln x.",
+      "sections": [
+        {
+          "heading": "Defining the natural logarithm",
+          "body": "ln x = logₑ x, so ln x is the power to which e must be raised to produce x. Since eʸ > 0 for every real y, ln x is only defined for x > 0.",
+          "bullets": [
+            "ln e = 1 because e¹ = e.",
+            "ln 1 = 0 because e⁰ = 1.",
+            "ln(eᵏ) = k for any real k."
+          ]
+        },
+        {
+          "heading": "Notation conventions",
+          "body": "In mathematical literature, log x with no base stated usually means logₑ x. On a scientific calculator the labels differ: log means base 10 and ln means base e, while eˣ, 10ˣ and ×10ˣ buttons give visual clues about each function.",
+          "bullets": [
+            "Pure mathematics: log x = ln x = logₑ x when no base is stated.",
+            "Calculator: log = log₁₀, ln = logₑ."
+          ]
+        },
+        {
+          "heading": "The reverse-process connection",
+          "body": "Differentiation and integration undo each other. Since d/dx eˣ = eˣ, integrating eˣ gives eˣ + C. Adding the constant C shifts the graph vertically without changing its gradient.",
+          "bullets": [
+            "d/dx eˣ = eˣ.",
+            "∫ eˣ dx = eˣ + C, where C is an arbitrary constant.",
+            "Exponentials model growth and decay (populations, radioactive substances)."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Evaluating natural logarithms",
+      "statement": "Evaluate ln e, ln 1 and ln(e³), and explain why ln x is only defined for x > 0.",
+      "steps": [
+        "ln e = logₑ e = 1, because e¹ = e.",
+        "ln 1 = 0, because e⁰ = 1.",
+        "ln(e³) = 3 logₑ e = 3 · 1 = 3, using the power law.",
+        "For the domain: eʸ is positive for every real y, so no real power of e can produce a zero or negative number — hence ln x requires x > 0."
+      ],
+      "answer": "ln e = 1; ln 1 = 0; ln(e³) = 3; domain x > 0 because eʸ > 0 for all real y",
+      "explanation": "Each evaluation comes straight from the definition ln x = logₑ x: ask which power of e gives the argument. The domain restriction follows because the exponential function never outputs zero or negative values."
+    },
+    "questions": [
+      {
+        "id": "4.1.9-q1",
+        "type": "multipleChoice",
+        "prompt": "On a scientific calculator, which key gives logₑ x?",
+        "options": [
+          "log",
+          "ln",
+          "10^x",
+          "e^x"
+        ],
+        "answer": 1,
+        "explanation": "The ln key gives the natural logarithm (base e); the log key gives base 10. In pure mathematics, log x without a stated base usually means logₑ x.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.9 calculator notation for natural and base-10 logarithms"
+      },
+      {
+        "id": "4.1.9-q2",
+        "type": "shortAnswer",
+        "prompt": "Evaluate ln(e⁵) and ln(e⁻²).",
+        "answer": [
+          "ln(e⁵) = 5",
+          "ln(e⁻²) = −2"
+        ],
+        "explanation": "ln and eˣ are inverse functions, so ln(eᵏ) = k for any real k. Award 1 mark for each correct value.",
+        "marks": 2,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.9 inverse relationship of ln and eˣ"
+      },
+      {
+        "id": "4.1.9-q3",
+        "type": "shortAnswer",
+        "prompt": "Explain why the graph of y = ln x + 5 has the same gradient as y = ln x at corresponding x-values, and state how the graph is transformed.",
+        "answer": [
+          "y = ln x + 5 is y = ln x shifted 5 units up (a vertical translation).",
+          "d/dx(ln x + 5) = 1/x + 0 = 1/x, the same derivative as ln x, so gradients are equal at the same x."
+        ],
+        "explanation": "Adding a constant only shifts the graph vertically; it does not change the derivative, so the gradient at any given x is unchanged. Award 1 mark for the transformation, 1 for the derivative reasoning, 1 for the conclusion.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.9 vertical translation and invariance of gradient"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "Natural logarithm and its vertical shifts",
+        "description": "Adding a constant to ln x shifts the curve vertically without changing its shape or gradient; ln x is only defined for x > 0.",
+        "config": {
+          "function": "y = ln(x) + b"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "3tbjtsmexpQ",
+      "status": "available",
+      "keyTerms": [
+        "natural logarithm",
+        "natural base e",
+        "exponential growth and decay",
+        "arbitrary constant",
+        "differentiation and integration"
+      ]
+    }
+  },
+  "4.1.10": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The functions y = eˣ and y = ln x are inverses: each undoes the other. The video derives this by viewing the same equation from opposite directions — differentiating with respect to x versus with respect to y.",
+      "sections": [
+        {
+          "heading": "The same equation, two perspectives",
+          "body": "Starting from y = eˣ, the equation can be rewritten with x as the subject: x = logₑ y = ln y. Swapping the labels x and y turns this into y = ln x — the inverse function.",
+          "bullets": [
+            "y = eˣ ⟺ x = ln y.",
+            "Swap labels: y = ln x.",
+            "The derivative notation mirrors this: dy/dx and dx/dy are reciprocals (rise over run in opposite directions)."
+          ]
+        },
+        {
+          "heading": "How inverse functions undo each other",
+          "body": "Because ln x asks 'which power of e gives x?', applying eˣ afterwards returns x: e^(ln x) = x for x > 0. Similarly ln(eˣ) = x for all real x.",
+          "bullets": [
+            "e^(ln x) = x (x > 0) and ln(eˣ) = x (all real x).",
+            "Domain of one function is the range of the other: eˣ has domain all reals and range y > 0; ln x has domain x > 0 and range all reals."
+          ]
+        },
+        {
+          "heading": "Graphical meaning",
+          "body": "The graphs of y = eˣ and y = ln x are reflections of each other in the line y = x, because inverse functions swap input and output.",
+          "bullets": [
+            "Reflection in y = x swaps the coordinates of every point.",
+            "The asymptote of ln x (x = 0) corresponds to the horizontal asymptote behaviour of eˣ as x → −∞."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Inverse functions of eˣ and ln x",
+      "statement": "For y = eˣ: (a) write x in terms of y using a logarithm; (b) state the inverse function; (c) verify e^(ln 5) = 5 and ln(e²) = 2.",
+      "steps": [
+        "y = eˣ ⟺ x = logₑ y = ln y.",
+        "Swapping x and y gives the inverse function y = ln x.",
+        "e^(ln 5) = 5 because ln 5 is the power of e that produces 5, and eˣ undoes it.",
+        "ln(e²) = 2 because e² and ln are inverse operations applied in the other order."
+      ],
+      "answer": "(a) x = ln y; (b) y = ln x; (c) both identities hold because eˣ and ln x are inverses",
+      "explanation": "Inverse functions undo each other in either order (on the appropriate domains). The domain of eˣ (all reals) is the range of ln x, and the range of eˣ (positive reals) is the domain of ln x."
+    },
+    "questions": [
+      {
+        "id": "4.1.10-q1",
+        "type": "multipleChoice",
+        "prompt": "Which pair of functions are inverses of each other?",
+        "options": [
+          "y = eˣ and y = ln x",
+          "y = eˣ and y = 1/x",
+          "y = ln x and y = x",
+          "y = eˣ and y = e⁻ˣ"
+        ],
+        "answer": 0,
+        "explanation": "y = eˣ and y = ln x undo each other: e^(ln x) = x and ln(eˣ) = x. The other pairs do not reverse each other's operations.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.10 identify inverse function pairs"
+      },
+      {
+        "id": "4.1.10-q2",
+        "type": "shortAnswer",
+        "prompt": "State the domain and range of y = eˣ and of its inverse y = ln x, and explain the connection.",
+        "answer": [
+          "y = eˣ: domain all real x, range y > 0.",
+          "y = ln x: domain x > 0, range all real y.",
+          "The domain of each function is the range of the other, because inverse functions swap inputs and outputs."
+        ],
+        "explanation": "eˣ accepts any real input and always gives a positive output; ln x accepts only positive inputs and can give any real output. Award 1 mark for each correct domain and range statement (domain and range of eˣ, domain and range of ln x — 4 marks) and 1 mark for explaining that the domain of each function is the range of the other — 5 marks total.",
+        "marks": 5,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.10 domain and range of inverse exponential/logarithm functions"
+      },
+      {
+        "id": "4.1.10-q3",
+        "type": "shortAnswer",
+        "prompt": "If y = e^(2x), find x in terms of y.",
+        "answer": "ln y = 2x, so x = (ln y)/2",
+        "explanation": "Take the natural log of both sides: ln y = ln(e^(2x)) = 2x, then divide by 2. Award 1 mark for taking ln of both sides and 1 for isolating x.",
+        "marks": 2,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.10 use the inverse relationship to rearrange"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "eˣ and ln x are reflections in y = x",
+        "description": "The exponential curve and the natural logarithm curve are mirror images in the line y = x because they are inverse functions.",
+        "config": {
+          "pair": "y = e^x and y = ln x, reflected in y = x"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "I0qxOtGUjmA",
+      "status": "available",
+      "keyTerms": [
+        "inverse functions",
+        "natural logarithm",
+        "dy/dx",
+        "dx/dy",
+        "rise over run"
+      ]
+    }
+  },
+  "4.1.11": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The derivative of the natural logarithm, d/dx (ln x) = 1/x, is established by viewing y = eˣ and y = ln x from opposite directions. It is also the special case the power rule cannot handle.",
+      "sections": [
+        {
+          "heading": "Deriving d/dx ln x = 1/x",
+          "body": "Start with y = eˣ, whose derivative is dy/dx = eˣ = y. The reciprocal derivative dx/dy = 1/y describes the same relationship in the opposite direction. Since y = eˣ is equivalent to x = ln y, swapping the labels x and y gives y = ln x with dy/dx = 1/x.",
+          "bullets": [
+            "y = eˣ → dy/dx = eˣ = y.",
+            "Reciprocal: dx/dy = 1/y.",
+            "y = eˣ ⟺ x = ln y; swap labels → y = ln x with dy/dx = 1/x (x > 0)."
+          ]
+        },
+        {
+          "heading": "Why the power rule misses this case",
+          "body": "Writing 1/x = x⁻¹ and trying the power rule ∫ xⁿ dx = x^(n+1)/(n+1) + C with n = −1 would require dividing by n + 1 = 0. The natural logarithm is the separate required case.",
+          "bullets": [
+            "The power rule for integration requires n ≠ −1.",
+            "∫ 1/x dx = ln x + C (for x > 0) is the exceptional result."
+          ]
+        },
+        {
+          "heading": "Using the formula",
+          "body": "The formula d/dx ln x = 1/x is used directly and inside the chain rule: d/dx ln f(x) = f′(x)/f(x). It also reverses to give the integral of 1/x.",
+          "bullets": [
+            "Direct use: d/dx ln x = 1/x.",
+            "Chain rule form: d/dx ln f(x) = f′(x)/f(x).",
+            "Reverse use: ∫ (1/x) dx = ln x + C."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Deriving the derivative of ln x",
+      "statement": "Starting from y = eˣ with dy/dx = eˣ, derive d/dx (ln x) = 1/x.",
+      "steps": [
+        "For y = eˣ, dy/dx = eˣ = y.",
+        "The reciprocal derivative is dx/dy = 1/y.",
+        "The equation y = eˣ is equivalent to x = ln y — the same relationship with the roles of x and y reversed.",
+        "Swapping the labels x and y (and dy/dx with dx/dy) gives y = ln x with dy/dx = 1/x."
+      ],
+      "answer": "d/dx (ln x) = 1/x for x > 0",
+      "explanation": "This is the inverse-function derivative: differentiating a function and its inverse give reciprocal gradients. A useful consequence is ∫ (1/x) dx = ln x + C, the case the power rule cannot handle because it would divide by zero."
+    },
+    "questions": [
+      {
+        "id": "4.1.11-q1",
+        "type": "multipleChoice",
+        "prompt": "What is d/dx (ln x)?",
+        "options": [
+          "1/x",
+          "x",
+          "eˣ",
+          "ln x"
+        ],
+        "answer": 0,
+        "explanation": "The derivative of the natural logarithm is 1/x (for x > 0). It is established from the inverse relationship with y = eˣ.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.11 recall d/dx ln x = 1/x"
+      },
+      {
+        "id": "4.1.11-q2",
+        "type": "shortAnswer",
+        "prompt": "Differentiate y = ln(3x) in two ways: using the chain-rule form f′(x)/f(x), and using logarithm laws.",
+        "answer": [
+          "Chain-rule form: f(x) = 3x, f′(x) = 3, so dy/dx = 3/(3x) = 1/x.",
+          "Log laws: ln(3x) = ln 3 + ln x, so dy/dx = 0 + 1/x = 1/x."
+        ],
+        "explanation": "Both methods give 1/x: multiplying the input by a constant only shifts the graph vertically (by ln 3), leaving the gradient unchanged. Award 1 mark for each method and 1 for noting they agree.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.11 differentiate ln f(x) using chain rule and log laws"
+      },
+      {
+        "id": "4.1.11-q3",
+        "type": "shortAnswer",
+        "prompt": "Explain why the power rule for integration cannot be used to integrate x⁻¹, and state the correct integral.",
+        "answer": [
+          "The power rule ∫ xⁿ dx = x^(n+1)/(n+1) + C requires n ≠ −1; for n = −1 it would divide by zero.",
+          "The correct result is ∫ (1/x) dx = ln x + C (for x > 0), or ln|x| + C in general."
+        ],
+        "explanation": "With n = −1 the new power n + 1 = 0, so the power rule breaks down. The natural logarithm is the required exceptional case. Award 1 mark for the division-by-zero explanation and 1 for the correct integral.",
+        "marks": 2,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.11 the n = −1 exception to the power rule"
+      }
+    ],
+    "animations": [
+      {
+        "type": "derivative",
+        "title": "Gradient of ln x decreases as x increases",
+        "description": "The derivative of y = ln x is 1/x: the gradient is large near the y-axis and shrinks towards zero as x grows, so the curve is concave down.",
+        "config": {
+          "function": "y = ln(x), derivative 1/x"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "I0qxOtGUjmA",
+      "status": "available",
+      "keyTerms": [
+        "derivative",
+        "reciprocal derivative",
+        "inverse functions",
+        "power rule exception",
+        "natural logarithm"
+      ]
+    }
+  },
+  "4.1.12": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "Because d/dx ln x = 1/x, differentiation and integration reverse each other: ∫ (1/x) dx = ln x + C. The video develops this result, its chain-rule form, and the absolute value that appears on the reference sheet.",
+      "sections": [
+        {
+          "heading": "The basic integral",
+          "body": "The derivative of ln x is 1/x (for x > 0), so integrating 1/x gives ln x + C. The constant of integration C accounts for the family of primitive functions.",
+          "bullets": [
+            "∫ (1/x) dx = ln x + C for x > 0.",
+            "On the reference sheet this appears with an absolute value: ∫ (1/x) dx = ln|x| + C."
+          ]
+        },
+        {
+          "heading": "The chain-rule form",
+          "body": "By the chain rule, d/dx ln f(x) = f′(x)/f(x) (with f(x) > 0). Reversing this gives the integral of f′(x)/f(x).",
+          "bullets": [
+            "∫ f′(x)/f(x) dx = ln|f(x)| + C.",
+            "Recognise the numerator as the derivative of the denominator."
+          ]
+        },
+        {
+          "heading": "Why absolute values?",
+          "body": "The graph of y = 1/x exists for negative as well as positive x, even though ln x does not. The graph of y = 1/x in quadrants I and III shows why ln|x| is a suitable primitive for both signs of x — not merely because absolute values 'make numbers positive'.",
+          "bullets": [
+            "ln x is only defined for x > 0.",
+            "1/x is defined for all x ≠ 0.",
+            "ln|x| works for both signs, which is why the reference sheet uses it."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Integrating using the ln rule",
+      "statement": "Find ∫ (3x²)/(x³ + 1) dx.",
+      "steps": [
+        "Let f(x) = x³ + 1; then f′(x) = 3x², which is exactly the numerator.",
+        "Use ∫ f′(x)/f(x) dx = ln|f(x)| + C.",
+        "Answer: ln|x³ + 1| + C.",
+        "Check by differentiating: d/dx ln|x³ + 1| = 3x²/(x³ + 1). ✓"
+      ],
+      "answer": "ln|x³ + 1| + C",
+      "explanation": "This integral has the form ∫ f′(x)/f(x) dx, the reverse of the chain rule for ln f(x). Always check by differentiating your answer."
+    },
+    "questions": [
+      {
+        "id": "4.1.12-q1",
+        "type": "multipleChoice",
+        "prompt": "∫ (1/x) dx equals:",
+        "options": [
+          "ln|x| + C",
+          "1/x² + C",
+          "−1/x² + C",
+          "ln x² + C"
+        ],
+        "answer": 0,
+        "explanation": "The integral of 1/x is ln|x| + C (ln x + C for x > 0). The power rule cannot be used because n = −1 would divide by zero.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.12 recall ∫ 1/x dx = ln|x| + C"
+      },
+      {
+        "id": "4.1.12-q2",
+        "type": "shortAnswer",
+        "prompt": "Find ∫ (5x⁴)/(x⁵ + 2) dx.",
+        "answer": "ln|x⁵ + 2| + C",
+        "explanation": "Let f(x) = x⁵ + 2, so f′(x) = 5x⁴ is the numerator. Then ∫ f′/f dx = ln|f(x)| + C = ln|x⁵ + 2| + C. Award 1 mark for identifying f and f′, 1 for the ln form, 1 for the constant of integration.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.12 integrate f′(x)/f(x) form"
+      },
+      {
+        "id": "4.1.12-q3",
+        "type": "shortAnswer",
+        "prompt": "Evaluate ∫₁^e (1/x) dx exactly.",
+        "answer": [
+          "∫₁^e (1/x) dx = [ln x]₁^e",
+          "= ln e − ln 1 = 1 − 0 = 1"
+        ],
+        "explanation": "Using ∫ (1/x) dx = ln x + C on the interval [1, e]: ln e − ln 1 = 1 − 0 = 1. The area under y = 1/x from x = 1 to x = e is exactly 1. Award 1 mark for the limits, 1 for ln e = 1, 1 for the final value.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.12 evaluate a definite integral of 1/x"
+      }
+    ],
+    "animations": [
+      {
+        "type": "integral",
+        "title": "Area under y = 1/x",
+        "description": "Integrating 1/x accumulates area under the hyperbola; from x = 1 to x = e the accumulated area is exactly 1, matching ln e − ln 1.",
+        "config": {
+          "integrand": "1/x",
+          "result": "ln|x| + C"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "JVLLFfNmX6E",
+      "status": "available",
+      "keyTerms": [
+        "primitive",
+        "constant of integration",
+        "absolute value",
+        "domain restriction",
+        "chain rule"
+      ]
+    }
+  },
+  "4.1.13": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "For derivatives of ln f(x) and integrals of f′(x)/f(x), the quick method is to recognise the pattern f′(x)/f(x) directly. The video also shows that rewriting with logarithm laws first can simplify the calculation dramatically.",
+      "sections": [
+        {
+          "heading": "The f′(x)/f(x) shortcut",
+          "body": "If y = ln f(x), then dy/dx = f′(x)/f(x) — identify f and its derivative, no long chain-rule working needed. The corresponding integral is ∫ f′(x)/f(x) dx = ln|f(x)| + C.",
+          "bullets": [
+            "d/dx ln f(x) = f′(x)/f(x) for f(x) > 0.",
+            "∫ f′(x)/f(x) dx = ln|f(x)| + C."
+          ]
+        },
+        {
+          "heading": "Rewrite with logarithm laws first",
+          "body": "A product inside a logarithm splits into a sum, and a quotient into a difference. Differentiating the pieces separately is often easier than using f′/f on the whole expression.",
+          "bullets": [
+            "ln(ab) = ln a + ln b and ln(a/b) = ln a − ln b.",
+            "Example: y = ln(x² + 5x + 6) = ln(x+2) + ln(x+3), so dy/dx = 1/(x+2) + 1/(x+3) = (2x+5)/(x²+5x+6) (valid where both factors are positive, i.e. x > −2)."
+          ]
+        },
+        {
+          "heading": "Graphical consequences of rewriting",
+          "body": "Multiplying the input by a constant, as in ln(3x) = ln 3 + ln x, only produces a vertical shift — the gradient is unchanged. Squaring the input, as in ln(x²), gives an even function that is symmetric about the y-axis, so the graph exists on both sides of the y-axis.",
+          "bullets": [
+            "ln(3x): vertical shift by ln 3; dy/dx = 1/x, same as ln x.",
+            "ln(x²): symmetric about the y-axis (even function); dy/dx = 2/x for x ≠ 0; note ln(x²) = 2 ln|x|, which equals 2 ln x only for x > 0.",
+            "ln(−1) is undefined because no real power of e gives −1."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Rewrite, then differentiate",
+      "statement": "Differentiate y = ln(x²/(x + 4)) (the domain is x²/(x + 4) > 0, i.e. x > 0 or x < −4; the working below is for x > 0).",
+      "steps": [
+        "Quotient law: y = ln(x²) − ln(x + 4).",
+        "Power law: y = 2 ln x − ln(x + 4).",
+        "Differentiate term by term: dy/dx = 2/x − 1/(x + 4).",
+        "Combine: dy/dx = (2(x + 4) − x)/(x(x + 4)) = (x + 8)/(x² + 4x).",
+        "Check with f′/f: f = x²/(x+4), f′ = (x² + 8x)/(x+4)², and f′/f = (x + 8)/(x(x + 4)) — the same result."
+      ],
+      "answer": "dy/dx = 2/x − 1/(x + 4) = (x + 8)/(x² + 4x)",
+      "explanation": "Rewriting with logarithm laws before differentiating often simplifies the working. Both methods — rewriting and the direct f′/f form — must agree; use this as a check. On the other branch (x < −4) the same derivative is obtained using ln|x| forms, since d/dx ln|x + 4| = 1/(x + 4) for x ≠ −4."
+    },
+    "questions": [
+      {
+        "id": "4.1.13-q1",
+        "type": "multipleChoice",
+        "prompt": "d/dx ln(x² + 1) equals:",
+        "options": [
+          "2x/(x²+1)",
+          "2x",
+          "1/(x²+1)",
+          "2/(x²+1)"
+        ],
+        "answer": 0,
+        "explanation": "Using d/dx ln f(x) = f′(x)/f(x) with f(x) = x² + 1 and f′(x) = 2x gives 2x/(x² + 1).",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.13 differentiate ln f(x) using f′/f"
+      },
+      {
+        "id": "4.1.13-q2",
+        "type": "shortAnswer",
+        "prompt": "Differentiate y = ln(3x²).",
+        "answer": [
+          "dy/dx = 2/x",
+          "because ln(3x²) = ln 3 + 2 ln x, so dy/dx = 0 + 2/x"
+        ],
+        "explanation": "Either rewrite first: ln(3x²) = ln 3 + 2 ln x, derivative 2/x; or use f′/f: f = 3x², f′ = 6x, so 6x/(3x²) = 2/x. Award 1 mark for the method, 1 for the simplification, 1 for the final answer.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.13 simplify with log laws before differentiating"
+      },
+      {
+        "id": "4.1.13-q3",
+        "type": "extendedResponse",
+        "prompt": "Differentiate y = ln(x² + 5x + 6) in two ways: (a) using d/dx ln f(x) = f′(x)/f(x); (b) by factorising and using logarithm laws. Show that both methods give the same result.",
+        "answer": [
+          "(a) f(x) = x² + 5x + 6, f′(x) = 2x + 5, so dy/dx = (2x + 5)/(x² + 5x + 6).",
+          "(b) x² + 5x + 6 = (x + 2)(x + 3), so y = ln(x + 2) + ln(x + 3) and dy/dx = 1/(x + 2) + 1/(x + 3).",
+          "Combining: 1/(x + 2) + 1/(x + 3) = ((x + 3) + (x + 2))/((x + 2)(x + 3)) = (2x + 5)/(x² + 5x + 6), the same as (a)."
+        ],
+        "explanation": "Marking guidance: 2 marks for method (a) including correct f and f′; 2 marks for factorising and splitting the log in (b); 2 marks for showing the two results are algebraically identical.",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.1.13 two methods for differentiating ln f(x)"
+      }
+    ],
+    "animations": [
+      {
+        "type": "derivative",
+        "title": "Derivative of ln f(x) is f′/f",
+        "description": "Differentiating a logarithm of a function gives the derivative of the inside divided by the inside — the gradient depends on the relative rate of change of f.",
+        "config": {
+          "rule": "d/dx ln f(x) = f'(x)/f(x)"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "SNg4t5a7VOc",
+      "status": "available",
+      "keyTerms": [
+        "chain rule",
+        "f′(x)/f(x) form",
+        "logarithm laws",
+        "vertical shift",
+        "reflection"
+      ]
+    }
+  },
+  "4.1.14": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The video works through a test-style question: sketching y = ln(x + 1) by translating the basic logarithmic curve. The key examination skills are finding the shifted asymptote and intercept, and choosing a scale point that fixes the base.",
+      "sections": [
+        {
+          "heading": "Translating the basic curve",
+          "body": "For y = ln(x + 1), the replacement x → (x + 1) shifts the basic curve of y = ln x one unit left. The asymptote x = 0 moves to x = −1, and the x-intercept (1, 0) moves to (0, 0).",
+          "bullets": [
+            "Vertical asymptote: x = −1.",
+            "x-intercept: (0, 0), because x + 1 = 1 when x = 0."
+          ]
+        },
+        {
+          "heading": "The scale point fixes the base",
+          "body": "Without a scale point, the graph could represent another base (such as base 2 or base 4) and still look similar. Since ln e = 1, the point (e − 1, 1) lies on y = ln(x + 1) and establishes the base-e scale.",
+          "bullets": [
+            "Basic curve y = ln x has scale point (e, 1) because ln e = 1.",
+            "Shifted: (e − 1, 1); check: ln((e − 1) + 1) = ln e = 1.",
+            "Omitting the scale point can cost a mark because the base cannot then be determined."
+          ]
+        },
+        {
+          "heading": "Asymptotes and practical use",
+          "body": "Setting the argument of a logarithm equal to zero is a rule of thumb for asymptotes, but for complicated functions it is safer to shift the known basic asymptote. Logarithmic functions and their derivatives solve practical problems involving growth, decay and rates of change.",
+          "bullets": [
+            "Prefer shifting the known asymptote over the zero-argument rule of thumb.",
+            "The derivative d/dx ln f(x) = f′/f gives rates of change in context."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Sketching and using y = ln(x + 2)",
+      "statement": "Sketch y = ln(x + 2), stating the asymptote, the x-intercept and a scale point, then find the x-value where y = 2.",
+      "steps": [
+        "Basic curve y = ln x: asymptote x = 0, intercept (1, 0), scale point (e, 1).",
+        "Shift 2 units left (x → x + 2): asymptote x = −2; intercept (−1, 0); scale point (e − 2, 1).",
+        "Check the scale point: ln((e − 2) + 2) = ln e = 1. ✓",
+        "For y = 2: ln(x + 2) = 2, so x + 2 = e² and x = e² − 2 ≈ 5.39."
+      ],
+      "answer": "Asymptote x = −2; x-intercept (−1, 0); scale point (e − 2, 1); y = 2 at x = e² − 2 ≈ 5.39",
+      "explanation": "Translations move the asymptote, intercept and scale point together. The scale point is what distinguishes base e from any other base on the graph."
+    },
+    "questions": [
+      {
+        "id": "4.1.14-q1",
+        "type": "multipleChoice",
+        "prompt": "The vertical asymptote of y = ln(x − 3) is:",
+        "options": [
+          "x = 3",
+          "x = −3",
+          "x = 0",
+          "y = 3"
+        ],
+        "answer": 0,
+        "explanation": "y = ln(x − 3) is the basic curve shifted 3 units right, so the asymptote x = 0 moves to x = 3 (where the argument x − 3 equals zero).",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.1.14 asymptote of a translated natural logarithm"
+      },
+      {
+        "id": "4.1.14-q2",
+        "type": "shortAnswer",
+        "prompt": "For y = ln(x + 1), find the x-intercept and the point where y = 1.",
+        "answer": [
+          "x-intercept: x + 1 = 1, so x = 0, giving (0, 0)",
+          "y = 1: x + 1 = e, so x = e − 1, giving (e − 1, 1)"
+        ],
+        "explanation": "The x-intercept occurs where the argument equals 1; the point with y = 1 occurs where the argument equals e (since ln e = 1). Award 1 mark for each point with valid reasoning.",
+        "marks": 2,
+        "difficulty": "medium",
+        "scsaFocus": "4.1.14 intercepts and scale points of ln(x + c)"
+      },
+      {
+        "id": "4.1.14-q3",
+        "type": "extendedResponse",
+        "prompt": "The function y = ln(x + 1) models a quantity y as a function of x for x > −1. (a) State the vertical asymptote and the x-intercept. (b) Find the gradient of the tangent at x = 0. (c) If y is the concentration of a pollutant and x is time in years, interpret the gradient found in (b) and describe how the rate of change behaves as x increases.",
+        "answer": [
+          "(a) Vertical asymptote x = −1; x-intercept (0, 0).",
+          "(b) dy/dx = 1/(x + 1), so at x = 0 the gradient is 1.",
+          "(c) At time 0 the pollutant concentration is increasing at a rate of 1 unit per year; because the derivative 1/(x + 1) decreases as x grows, the concentration keeps increasing but at a slowing rate (the graph is concave down)."
+        ],
+        "explanation": "Marking guidance: 1 mark each for the asymptote and intercept in (a); 2 marks for the derivative and its evaluation in (b); 2 marks for a correct contextual interpretation of the gradient and its decreasing behaviour in (c).",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.1.14 use a logarithmic function and its derivative in context"
+      }
+    ],
+    "animations": [
+      {
+        "type": "logarithm",
+        "title": "Translated natural logarithm graph",
+        "description": "The graph of y = ln(x + c) is the basic curve shifted horizontally; its asymptote, intercept and scale point all move with the translation.",
+        "config": {
+          "function": "y = ln(x + c)"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "PghX8aiFZZY",
+      "status": "available",
+      "keyTerms": [
+        "translation",
+        "vertical asymptote",
+        "intercept",
+        "scale point",
+        "gradient"
+      ]
+    }
+  },
+  "4.2.1": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "Probabilities for a continuous random variable can be estimated from data using relative frequencies. The video develops frequency, cumulative frequency and relative frequency columns in a table; the continuous-variable interpretation comes from the syllabus dot point: for a continuous variable, probabilities correspond to areas under a density curve, estimated by relative frequencies from histograms.",
+      "sections": [
+        {
+          "heading": "Relative frequency",
+          "body": "The relative frequency of a category is its frequency divided by the total number of observations. It estimates the probability of that category. In the video's table the total is 40, so a category with frequency 1 has relative frequency 1/40 = 0.025 = 2.5%.",
+          "bullets": [
+            "relative frequency = category frequency ÷ total population.",
+            "Relative frequencies across all categories add to 1.",
+            "Larger samples give more stable estimates of probability."
+          ]
+        },
+        {
+          "heading": "Cumulative frequency",
+          "body": "The cumulative frequency is the running total of frequencies up to and including each value. It lets answers to 'how many are less than or equal to...' be read directly from the column rather than re-adding frequencies.",
+          "bullets": [
+            "Cumulative frequency = running total of ordinary frequencies.",
+            "The final cumulative frequency equals the total population.",
+            "Cumulative relative frequency estimates P(X ≤ x)."
+          ]
+        },
+        {
+          "heading": "From data to continuous models",
+          "body": "For a continuous random variable, probabilities are estimated from a histogram using bar areas: the area of a bar (height × class width) equals the relative frequency of that class, which estimates the probability of the interval. With equal class widths the heights are proportional to the frequencies, but it is the areas that give the probabilities. As the sample grows, the relative frequency settles closer to the true probability.",
+          "bullets": [
+            "bar area = height × class width = relative frequency, which estimates probability; P(a < X < b) ≈ total bar area over (a, b).",
+            "For a density curve, probability = area under the curve over the interval."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Estimating probabilities from data",
+      "statement": "In a sample of 200 measurements of a continuous variable, 50 observations lie between 10 and 15, and 130 observations are less than or equal to 15. Estimate P(10 < X < 15) and P(X ≤ 15).",
+      "steps": [
+        "Relative frequency for the interval (10, 15): 50/200 = 0.25.",
+        "So P(10 < X < 15) ≈ 0.25.",
+        "Cumulative relative frequency up to 15: 130/200 = 0.65.",
+        "So P(X ≤ 15) ≈ 0.65."
+      ],
+      "answer": "P(10 < X < 15) ≈ 0.25; P(X ≤ 15) ≈ 0.65",
+      "explanation": "Relative frequencies estimated from data approximate probabilities; cumulative relative frequencies approximate cumulative probabilities P(X ≤ x)."
+    },
+    "questions": [
+      {
+        "id": "4.2.1-q1",
+        "type": "multipleChoice",
+        "prompt": "In a frequency table with a total of 40 observations, the relative frequency of a category with frequency 5 is:",
+        "options": [
+          "5/40 = 0.125",
+          "5",
+          "40/5 = 8",
+          "1/5 = 0.2"
+        ],
+        "answer": 0,
+        "explanation": "Relative frequency = frequency ÷ total = 5/40 = 0.125. The other options confuse frequency with relative frequency or invert the ratio.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.2.1 calculate a relative frequency"
+      },
+      {
+        "id": "4.2.1-q2",
+        "type": "shortAnswer",
+        "prompt": "A histogram of 500 continuous measurements has a bar of area 0.18 over the interval 20–25. Estimate P(20 < X < 25), and describe how the estimate would change with a larger sample.",
+        "answer": [
+          "P(20 < X < 25) ≈ 0.18 (the bar area estimates the probability).",
+          "With a larger sample the relative frequency should settle closer to the true probability, with less sampling variability."
+        ],
+        "explanation": "For a continuous variable, probability is represented by area; the histogram bar area is the relative frequency estimate. Larger samples produce more reliable estimates. Award 1 mark for the estimate and 2 for the description of improved stability.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.2.1 estimate a probability from a histogram"
+      },
+      {
+        "id": "4.2.1-q3",
+        "type": "extendedResponse",
+        "prompt": "A frequency table for a discrete variable has category frequencies 3, 7, 10 and 5 (total 25). (a) Construct the cumulative frequency column. (b) Calculate the relative frequency of each category. (c) Use the table to estimate P(X is in the first three categories).",
+        "answer": [
+          "(a) Cumulative frequencies: 3, 10, 20, 25.",
+          "(b) Relative frequencies: 3/25 = 0.12, 7/25 = 0.28, 10/25 = 0.40, 5/25 = 0.20.",
+          "(c) P(first three categories) ≈ cumulative relative frequency up to the third category = 20/25 = 0.80."
+        ],
+        "explanation": "Marking guidance: 2 marks for the cumulative column; 2 marks for the four relative frequencies (they must sum to 1); 2 marks for using the cumulative relative frequency 20/25 = 0.80 in (c).",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.2.1 construct cumulative and relative frequency columns and estimate probabilities"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Relative frequencies as probability estimates",
+        "description": "The bars represent category frequencies; dividing by the total gives relative frequencies, which estimate probabilities and accumulate to 1.",
+        "config": {
+          "concept": "relative frequency estimates probability"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "1-XmMhOIgaA",
+      "status": "available",
+      "keyTerms": [
+        "frequency",
+        "cumulative frequency",
+        "relative frequency",
+        "total population",
+        "histogram"
+      ]
+    }
+  },
+  "4.2.2": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The video introduces continuous random variables — quantities that take values from a continuum because they are measured rather than counted — and continuous models for discrete data. This lesson develops the density-function formalism from the syllabus dot point: probabilities of a continuous random variable are given by integrals of its probability density function.",
+      "sections": [
+        {
+          "heading": "Discrete versus continuous random variables",
+          "body": "A discrete random variable takes separate, distinct values (customers: 10 or 11, but not 10.5). A continuous random variable takes values from a continuum — temperature can be 37°, 37.1° or 37.05°, limited only by instrument accuracy. Continuous variables are natural whenever something is measured rather than counted.",
+          "bullets": [
+            "Discrete: counted, distinct values with gaps between them.",
+            "Continuous: measured, values from a continuum.",
+            "Large datasets of discrete outcomes can resemble a continuous curve (the video fits one with Desmos)."
+          ]
+        },
+        {
+          "heading": "Probability density functions",
+          "body": "A probability density function f(x) satisfies f(x) ≥ 0 everywhere and has total area 1 under the curve. Probabilities are areas: P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx.",
+          "bullets": [
+            "f(x) ≥ 0 for all x.",
+            "∫ (over all x) f(x) dx = 1.",
+            "P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx = area under f from a to b."
+          ]
+        },
+        {
+          "heading": "Cumulative distribution functions",
+          "body": "The cumulative distribution function F(x) = P(X ≤ x) = ∫₋∞ˣ f(t) dt accumulates probability from the left. It increases from 0 to 1, and P(a < X < b) = F(b) − F(a).",
+          "bullets": [
+            "F(x) = P(X ≤ x).",
+            "F is non-decreasing, with F → 0 as x → −∞ and F → 1 as x → +∞.",
+            "P(a < X < b) = F(b) − F(a)."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Density function and probabilities",
+      "statement": "X has probability density function f(x) = 3x² for 0 ≤ x ≤ 1 (and f(x) = 0 otherwise). Verify that f is a valid pdf, then find P(X ≤ ½) and P(¼ ≤ X ≤ ¾).",
+      "steps": [
+        "f(x) = 3x² ≥ 0 on [0, 1], so the non-negativity condition holds.",
+        "Total area: ∫₀¹ 3x² dx = [x³]₀¹ = 1 − 0 = 1, so f is a valid pdf.",
+        "Cumulative distribution: F(x) = ∫₀ˣ 3t² dt = x³ on [0, 1].",
+        "P(X ≤ ½) = F(½) = (½)³ = 1/8 = 0.125.",
+        "P(¼ ≤ X ≤ ¾) = F(¾) − F(¼) = 27/64 − 1/64 = 26/64 = 13/32 ≈ 0.406."
+      ],
+      "answer": "Valid pdf (area = 1); P(X ≤ ½) = 1/8; P(¼ ≤ X ≤ ¾) = 13/32 ≈ 0.406",
+      "explanation": "Probabilities of a continuous random variable are areas under the pdf, computed as definite integrals; the cdf F(x) = x³ makes the calculations quick.",
+      "desmos": {
+        "title": "Area under the density curve f(x) = 3x²",
+        "expressions": [
+          {
+            "id": "pdf",
+            "latex": "y=3*x^2",
+            "color": "#0f62fe"
+          },
+          {
+            "id": "bounds",
+            "latex": "0 <= x <= 0.5"
+          },
+          {
+            "id": "shaded-area",
+            "latex": "0 <= y <= 3*x^2",
+            "color": "#78a9ff"
+          }
+        ],
+        "bounds": {
+          "left": -0.2,
+          "right": 1.2,
+          "bottom": -0.1,
+          "top": 3.2
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "4.2.2-q1",
+        "type": "multipleChoice",
+        "prompt": "For a probability density function f(x), the total area under the curve equals:",
+        "options": [
+          "0",
+          "1",
+          "the mean of X",
+          "∞"
+        ],
+        "answer": 1,
+        "explanation": "The total area under a pdf is exactly 1, because the total probability over all possible values must be 1.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.2.2 total area under a pdf"
+      },
+      {
+        "id": "4.2.2-q2",
+        "type": "shortAnswer",
+        "prompt": "For f(x) = 2x on 0 ≤ x ≤ 1, find P(0 ≤ X ≤ ½) by integration.",
+        "answer": [
+          "P(0 ≤ X ≤ ½) = ∫₀^(1/2) 2x dx",
+          "= [x²]₀^(1/2) = 1/4"
+        ],
+        "explanation": "Integrate the pdf over the interval: ∫₀^(1/2) 2x dx = [x²]₀^(1/2) = ¼ − 0 = ¼. Award 1 mark for the integral setup, 1 for the evaluation, 1 for the final value.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.2.2 calculate a probability as an integral of a pdf"
+      },
+      {
+        "id": "4.2.2-q3",
+        "type": "extendedResponse",
+        "prompt": "A continuous random variable X has cumulative distribution function F(x) = 0 for x < 0, F(x) = x² for 0 ≤ x ≤ 1, and F(x) = 1 for x > 1. (a) Find the probability density function f(x). (b) Find P(X ≤ ½) and P(⅓ ≤ X ≤ ⅔). (c) Explain the difference between a pdf and a cdf.",
+        "answer": [
+          "(a) f(x) = F′(x) = 2x for 0 ≤ x ≤ 1, and f(x) = 0 otherwise.",
+          "(b) P(X ≤ ½) = F(½) = ¼; P(⅓ ≤ X ≤ ⅔) = F(⅔) − F(⅓) = 4/9 − 1/9 = 1/3.",
+          "(c) The pdf gives the density (height) of the distribution and probabilities are areas under it; the cdf gives the accumulated probability P(X ≤ x), increasing from 0 to 1."
+        ],
+        "explanation": "Marking guidance: 2 marks for f(x) = F′(x) in (a); 2 marks for the two probabilities in (b) using F(b) − F(a); 2 marks for a clear pdf-versus-cdf explanation in (c).",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.2.2 relationship between pdf and cdf, probabilities from each"
+      }
+    ],
+    "animations": [
+      {
+        "type": "integral",
+        "title": "Probability as area under a density curve",
+        "description": "For a continuous random variable, P(a ≤ X ≤ b) is the area under the pdf between a and b; the cdf accumulates this area from the left.",
+        "config": {
+          "concept": "P(a <= X <= b) = integral of f(x) from a to b"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "HZoHarCLnao",
+      "status": "available",
+      "keyTerms": [
+        "probability density function",
+        "cumulative distribution function",
+        "continuous random variable",
+        "integral",
+        "area"
+      ]
+    }
+  },
+  "4.2.3": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The video works a complete expected-value example for a continuous random variable with a linear probability density function, showing where the formula E[X] = ∫ x f(x) dx comes from (multiplying each probability by its score, as in the discrete case) and sanity-checking the calculator answer against the shape of the density. Variance and standard deviation are developed from the syllabus dot point.",
+      "sections": [
+        {
+          "heading": "Expected value of a continuous random variable",
+          "body": "The mean and the expected value are the same thing. For a continuous random variable X with pdf f(x) on its domain, E[X] = ∫ x f(x) dx over the domain — the continuous analogue of summing value × probability in the discrete case.",
+          "bullets": [
+            "E[X] = ∫ x f(x) dx over the domain of f.",
+            "the extra factor x multiplies each probability by its score.",
+            "mean = expected value."
+          ]
+        },
+        {
+          "heading": "Worked example from the video",
+          "body": "For f(x) = 1/5 − x/50 on 0 ≤ x ≤ 10 (total area 1), E[X] = ∫₀¹⁰ (x/5 − x²/50) dx = [x²/10 − x³/150]₀¹⁰ = 10 − 20/3 = 10/3 ≈ 3.33. The density is a line from (0, 1/5) down to (10, 0), so a mean left of the halfway point 5 makes sense — and the answer can never be negative here.",
+          "bullets": [
+            "verify the pdf first: ∫₀¹⁰ f(x) dx = 1.",
+            "E[X] = 10/3 ≈ 3.33.",
+            "sanity-check calculator answers against the shape of the density."
+          ]
+        },
+        {
+          "heading": "Variance and standard deviation",
+          "body": "From the syllabus dot point: the variance measures spread around the mean, Var(X) = E[(X − μ)²] = E[X²] − (E[X])², where E[X²] = ∫ x² f(x) dx. The standard deviation is σ = √Var(X).",
+          "bullets": [
+            "Var(X) = E[X²] − (E[X])².",
+            "σ = √(Var(X)), in the same units as X."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Expected value, variance and standard deviation of a continuous variable",
+      "statement": "X has probability density function f(x) = 1/5 − x/50 for 0 ≤ x ≤ 10 (and f(x) = 0 otherwise). Verify that f is a valid pdf, then find E[X], Var(X) and the standard deviation σ.",
+      "steps": [
+        "Total area: ∫₀¹⁰ (1/5 − x/50) dx = [x/5 − x²/100]₀¹⁰ = 2 − 1 = 1, so f is a valid pdf.",
+        "E[X] = ∫₀¹⁰ x(1/5 − x/50) dx = ∫₀¹⁰ (x/5 − x²/50) dx = [x²/10 − x³/150]₀¹⁰ = 10 − 20/3 = 10/3.",
+        "E[X²] = ∫₀¹⁰ x²(1/5 − x/50) dx = [x³/15 − x⁴/200]₀¹⁰ = 200/3 − 50 = 50/3.",
+        "Var(X) = E[X²] − (E[X])² = 50/3 − (10/3)² = 50/3 − 100/9 = 50/9.",
+        "σ = √(50/9) = 5√2/3 ≈ 2.36."
+      ],
+      "answer": "valid pdf; E[X] = 10/3 ≈ 3.33; Var(X) = 50/9; σ = 5√2/3 ≈ 2.36",
+      "explanation": "The expected-value integral is the one worked in the video; the variance uses the shortcut E[X²] − μ² and the standard deviation is its square root. The mean 10/3 lies left of the midpoint 5 because the density decreases across the domain."
+    },
+    "questions": [
+      {
+        "id": "4.2.3-q1",
+        "type": "multipleChoice",
+        "prompt": "The expected value of a continuous random variable X with pdf f(x) is:",
+        "options": [
+          "∫ x f(x) dx over all x",
+          "∫ f(x) dx",
+          "∫ x² f(x) dx",
+          "the maximum of f(x)"
+        ],
+        "answer": 0,
+        "explanation": "E[X] = ∫ x f(x) dx over all x — each value weighted by its density. Option B integrates the pdf itself (which equals 1); C gives E[X²].",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.2.3 definition of expected value of a continuous variable"
+      },
+      {
+        "id": "4.2.3-q2",
+        "type": "shortAnswer",
+        "prompt": "For f(x) = 2x on [0, 1], calculate E[X].",
+        "answer": [
+          "E[X] = ∫₀¹ 2x² dx = [2x³/3]₀¹ = 2/3"
+        ],
+        "explanation": "E[X] = ∫ x f(x) dx = ∫₀¹ 2x² dx = 2/3. Award 1 mark for the integral setup and 1 for the value 2/3.",
+        "marks": 2,
+        "difficulty": "easy",
+        "scsaFocus": "4.2.3 evaluate an expected value by integration"
+      },
+      {
+        "id": "4.2.3-q3",
+        "type": "extendedResponse",
+        "prompt": "For the probability density function f(x) = 3x² on [0, 1], find E[X], Var(X) and the standard deviation, showing each integral.",
+        "answer": [
+          "E[X] = ∫₀¹ x · 3x² dx = ∫₀¹ 3x³ dx = [3x⁴/4]₀¹ = 3/4.",
+          "E[X²] = ∫₀¹ x² · 3x² dx = ∫₀¹ 3x⁴ dx = [3x⁵/5]₀¹ = 3/5.",
+          "Var(X) = E[X²] − (E[X])² = 3/5 − 9/16 = 48/80 − 45/80 = 3/80.",
+          "σ = √(3/80) = √15/20 ≈ 0.194."
+        ],
+        "explanation": "Marking guidance: 2 marks for E[X] with integral working; 2 marks for E[X²]; 1 mark for Var = E[X²] − μ²; 1 mark for σ. Total 6 marks.",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.2.3 evaluate mean, variance and standard deviation of a continuous variable"
+      }
+    ],
+    "animations": [
+      {
+        "type": "integral",
+        "title": "Mean and variance as integrals",
+        "description": "The mean is the integral of x times the density; the variance accumulates squared deviations (x − μ)² weighted by the density, and the standard deviation is its square root.",
+        "config": {
+          "concept": "E[X] = ∫ x f(x) dx, Var(X) = ∫ (x-mu)^2 f(x) dx"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "qLxGgi9YhPs",
+      "status": "available",
+      "keyTerms": [
+        "expected value",
+        "mean",
+        "probability density function",
+        "integral",
+        "domain restriction",
+        "calculator check"
+      ]
+    }
+  },
+  "4.2.4": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "When every value of a random variable is transformed linearly, the mean, variance and standard deviation transform in predictable ways. The video works through scale changes (metres to centimetres) and origin changes, and shows how to transform a distribution without rebuilding the whole spreadsheet.",
+      "sections": [
+        {
+          "heading": "Change of scale",
+          "body": "If every value is multiplied by a scale factor k, the expected value is multiplied by k, the variance by k², and the standard deviation by |k|. Changing metres to centimetres multiplies values by 100, so the variance grows by 100² = 10 000 while the standard deviation grows only by 100.",
+          "bullets": [
+            "E(kX) = k E(X).",
+            "Var(kX) = k² Var(X).",
+            "σ(kX) = |k| σ(X) — the standard deviation is non-negative, so a negative scale factor contributes |k| (the square root undoes one factor of k²)."
+          ]
+        },
+        {
+          "heading": "Change of origin",
+          "body": "Adding or subtracting a constant from every value shifts the expected value by exactly that constant, but leaves the variance and standard deviation unchanged — the spread of the distribution does not change.",
+          "bullets": [
+            "E(X + c) = E(X) + c.",
+            "Var(X + c) = Var(X); σ(X + c) = σ(X)."
+          ]
+        },
+        {
+          "heading": "Combined transformations",
+          "body": "For Y = aX + b: E(Y) = aE(X) + b, Var(Y) = a²Var(X) and σ(Y) = |a|σ(X). The video's example transforms a distribution with E(X) = 2.85 by Y = 2X − 4, giving E(Y) = 2(2.85) − 4 = 1.7 without rebuilding the spreadsheet.",
+          "bullets": [
+            "Apply the scale factor first, then the origin shift.",
+            "Alternatively, transform every value in a spreadsheet and recalculate to check."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Scale and origin change",
+      "statement": "X has mean 12 and standard deviation 3. Y = 5X − 10. Find the mean and standard deviation of Y.",
+      "steps": [
+        "Scale factor 5: mean becomes 5 × 12 = 60; standard deviation becomes 5 × 3 = 15.",
+        "Origin shift −10: mean becomes 60 − 10 = 50; standard deviation unchanged at 15.",
+        "Check with variances: Var(X) = 9, so Var(Y) = 5² × 9 = 225 and σ_Y = √225 = 15. ✓"
+      ],
+      "answer": "E(Y) = 50; σ_Y = 15",
+      "explanation": "The mean is affected by both the scale factor and the shift; the standard deviation is affected only by the scale factor. Variance scales by the square of the factor because it is based on squared deviations."
+    },
+    "questions": [
+      {
+        "id": "4.2.4-q1",
+        "type": "multipleChoice",
+        "prompt": "If every value of a data set is multiplied by 4, the standard deviation is multiplied by:",
+        "options": [
+          "4",
+          "16",
+          "2",
+          "unchanged"
+        ],
+        "answer": 0,
+        "explanation": "The standard deviation scales by the same factor (4); the variance would scale by 4² = 16. Adding a constant would leave it unchanged.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.2.4 effect of a scale change on standard deviation"
+      },
+      {
+        "id": "4.2.4-q2",
+        "type": "shortAnswer",
+        "prompt": "A discrete random variable X has E(X) = 3.2. Find E(2X − 4).",
+        "answer": "E(2X − 4) = 2(3.2) − 4 = 6.4 − 4 = 2.4",
+        "explanation": "Apply the scale factor to the mean, then the origin shift: E(aX + b) = aE(X) + b. Award 1 mark for the formula and 1 for the value 2.4.",
+        "marks": 2,
+        "difficulty": "easy",
+        "scsaFocus": "4.2.4 transform an expected value under a linear change"
+      },
+      {
+        "id": "4.2.4-q3",
+        "type": "extendedResponse",
+        "prompt": "X has mean μ and standard deviation σ. For Y = aX + b with a > 0, derive expressions for the mean, variance and standard deviation of Y, and explain why the variance is multiplied by a² while the standard deviation is only multiplied by a.",
+        "answer": [
+          "Mean: E(Y) = aμ + b (scale then shift).",
+          "Variance: Var(Y) = a²σ² (the shift b does not affect spread).",
+          "Standard deviation: σ_Y = aσ.",
+          "Variance is based on squared deviations, so scaling values by a squares the deviations — hence a². Taking the square root to recover the standard deviation removes one factor of a. Adding b shifts every value equally and does not change any deviations."
+        ],
+        "explanation": "Marking guidance: 1 mark each for the mean, variance and standard deviation expressions (3); 2 marks for explaining the a² in variance; 1 mark for explaining the unchanged spread under the shift. Total 6 marks.",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.2.4 derive mean, variance and sd under linear transformations"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Scale stretches, origin shifts",
+        "description": "Multiplying all values by a scale factor stretches the distribution (variance by the squared factor); adding a constant shifts it without changing its spread.",
+        "config": {
+          "concept": "E(aX+b) = aE(X)+b, Var(aX+b) = a²Var(X)"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "DUt0v_BZpFc",
+      "status": "available",
+      "keyTerms": [
+        "change of scale",
+        "change of origin",
+        "expected value",
+        "variance",
+        "standard deviation"
+      ]
+    }
+  },
+  "4.2.5": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The normal distribution — the bell curve — is the most important probability distribution, and it frequently arises when a measurement is the combined effect of many independent factors, such as height, temperature or test scores. The video shows how standardising scores with z = (x − μ)/σ lets us compare results across tests with different means and spreads.",
+      "sections": [
+        {
+          "heading": "Features of the normal distribution",
+          "body": "The normal distribution is symmetrical about the mean μ, bell-shaped, and asymptotic to the horizontal axis (the tails approach but never touch it). For a normal distribution the mean, median and mode are all equal to μ.",
+          "bullets": [
+            "Symmetrical about μ; half the area on each side.",
+            "mean = median = mode = μ.",
+            "Tails are asymptotic to the x-axis."
+          ]
+        },
+        {
+          "heading": "Standardising with z-scores",
+          "body": "A raw score alone does not show how good or bad a result is; its position relative to the mean and standard deviation does. The z-score z = (x − μ)/σ counts how many standard deviations a score is above or below the mean.",
+          "bullets": [
+            "z = (x − μ)/σ.",
+            "Example from the video: a score of 75 with mean 60 gives z = 1.5 when σ = 10, but z = 2.5 when σ = 6 — more exceptional when scores are tightly bunched."
+          ]
+        },
+        {
+          "heading": "The empirical rule",
+          "body": "For a normal distribution, approximately 68% of values lie within 1 standard deviation of the mean, 95% within 2, and 99.7% within 3. These percentages are given on the ATAR reference sheet, so they do not need to be memorised.",
+          "bullets": [
+            "−1 ≤ z ≤ 1: about 68%.",
+            "−2 ≤ z ≤ 2: about 95%.",
+            "−3 ≤ z ≤ 3: about 99.7%."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Comparing scores across tests",
+      "statement": "A student scores 82 in Maths (mean 70, standard deviation 8) and 88 in History (mean 80, standard deviation 10). In which test did they perform relatively better?",
+      "steps": [
+        "Maths: z = (82 − 70)/8 = 12/8 = 1.5.",
+        "History: z = (88 − 80)/10 = 8/10 = 0.8.",
+        "Since 1.5 > 0.8, the Maths score is further above its mean in standard-deviation units.",
+        "So the student performed relatively better in Maths."
+      ],
+      "answer": "Maths (z = 1.5 compared with z = 0.8 in History)",
+      "explanation": "Standardising puts scores on a common scale measured in standard deviations from the mean, making comparisons across tests with different means and spreads meaningful."
+    },
+    "questions": [
+      {
+        "id": "4.2.5-q1",
+        "type": "multipleChoice",
+        "prompt": "A z-score of 2 means the score is:",
+        "options": [
+          "2 marks above the mean",
+          "2 standard deviations above the mean",
+          "twice the mean",
+          "in the top 2% exactly"
+        ],
+        "answer": 1,
+        "explanation": "z = (x − μ)/σ counts standard deviations from the mean, so z = 2 means 2 standard deviations above the mean. It is not exactly the top 2% — about 2.5% of a normal distribution lies above z = 2.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.2.5 interpret a z-score"
+      },
+      {
+        "id": "4.2.5-q2",
+        "type": "shortAnswer",
+        "prompt": "Scores are normally distributed with mean 50 and standard deviation 10. Find the z-score for x = 65 and state approximately what percentage of scores lie below it.",
+        "answer": [
+          "z = (65 − 50)/10 = 1.5.",
+          "About 93% of scores lie below z = 1.5 (between the 84% below z = 1 and the 97.5% below z = 2 given by the empirical rule; technology gives 93.3%)."
+        ],
+        "explanation": "Standardise first, then use the empirical rule or technology to find the cumulative percentage. Award 1 mark for z = 1.5 and 2 marks for a sensible percentage with reasoning.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.2.5 standardise a score and interpret with the empirical rule"
+      },
+      {
+        "id": "4.2.5-q3",
+        "type": "extendedResponse",
+        "prompt": "Explain why the heights of adult men in a large population are well modelled by a normal distribution, and why test scores with very different means and standard deviations should be compared using z-scores rather than raw marks.",
+        "answer": [
+          "Height is the combined effect of many independent small factors (genetic, nutritional, environmental), and such combined measurements tend to produce a symmetric, bell-shaped distribution centred at the mean.",
+          "A normal distribution is symmetrical about μ with mean = median = mode, matching the observed pattern of heights.",
+          "Raw marks from different tests are not comparable because the tests have different means and spreads; z-scores express each score in standard deviations from its own mean, putting all tests on a common scale."
+        ],
+        "explanation": "Marking guidance: 2 marks for the many-independent-factors explanation of the bell shape; 1 mark for the symmetry/mean-median-mode feature; 2 marks for explaining why standardisation enables comparison. Total 5 marks.",
+        "marks": 5,
+        "difficulty": "hard",
+        "scsaFocus": "4.2.5 contexts for normal models and the purpose of standardising"
+      }
+    ],
+    "animations": [
+      {
+        "type": "normal",
+        "title": "The bell-shaped normal curve",
+        "description": "The normal distribution is a symmetric bell curve centred at the mean μ, highest at the centre; a score's position relative to the centre is measured in standard deviations (z-scores).",
+        "config": {
+          "concept": "normal curve symmetric about mu, bell-shaped"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "93pwFxoXEg8",
+      "status": "available",
+      "keyTerms": [
+        "normal distribution",
+        "bell curve",
+        "symmetry",
+        "z-score",
+        "standardising",
+        "empirical rule"
+      ]
+    }
+  },
+  "4.2.6": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The video introduces the normal distribution as the pattern of measured data with some randomness: a symmetrical bell curve whose mean, mode and median coincide, in contrast to skewed shapes. This lesson develops the features of the pdf graph with mean μ and standard deviation σ, and the use of the standard normal distribution, from the syllabus dot point.",
+      "sections": [
+        {
+          "heading": "Features of the normal pdf graph",
+          "body": "The pdf of N(μ, σ²) is f(x) = (1/(σ√(2π))) e^(−(x−μ)²/(2σ²)). Its graph is a symmetrical bell curve centred at x = μ, asymptotic to the x-axis, with mean = median = mode = μ.",
+          "bullets": [
+            "Maximum at x = μ, where f(μ) = 1/(σ√(2π)).",
+            "Inflection points at x = μ ± σ.",
+            "Tails approach the x-axis but never reach it (asymptotic)."
+          ]
+        },
+        {
+          "heading": "The role of σ",
+          "body": "Because the total area under the pdf is always 1, increasing σ makes the curve wider and lower (the peak 1/(σ√(2π)) decreases); decreasing σ makes it taller and narrower. σ controls the spread of the distribution.",
+          "bullets": [
+            "Larger σ: wider, flatter curve, more spread.",
+            "Smaller σ: narrower, taller curve, less spread.",
+            "Total area remains 1 for every σ."
+          ]
+        },
+        {
+          "heading": "The standard normal distribution",
+          "body": "Any normal random variable X can be standardised: Z = (X − μ)/σ has mean 0 and standard deviation 1, so Z ~ N(0, 1). Probabilities and quantiles for every normal distribution can then be obtained from the single standard normal curve.",
+          "bullets": [
+            "Z = (X − μ)/σ ~ N(0, 1).",
+            "P(X < a) = P(Z < (a − μ)/σ).",
+            "The standard normal pdf is f(z) = (1/√(2π)) e^(−z²/2)."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Features of N(50, 100)",
+      "statement": "For a normal distribution with μ = 50 and σ = 10: state the centre and peak height of the pdf, the inflection points, and the z-score of x = 65.",
+      "steps": [
+        "Centre (mean = median = mode): x = 50.",
+        "Peak height: f(50) = 1/(10√(2π)) ≈ 0.0399.",
+        "Inflection points at μ ± σ = 40 and 60.",
+        "z-score of 65: z = (65 − 50)/10 = 1.5."
+      ],
+      "answer": "Centre 50; peak height ≈ 0.0399; inflection points at 40 and 60; z = 1.5",
+      "explanation": "The mean fixes the centre and the peak location; σ fixes both the spread (inflection points at μ ± σ) and the peak height, since the total area must remain 1."
+    },
+    "questions": [
+      {
+        "id": "4.2.6-q1",
+        "type": "multipleChoice",
+        "prompt": "For the normal pdf with mean μ and standard deviation σ, the maximum value of the pdf occurs at:",
+        "options": [
+          "x = μ",
+          "x = 0",
+          "x = μ + σ",
+          "x = μ − σ"
+        ],
+        "answer": 0,
+        "explanation": "The bell curve is symmetric about and highest at x = μ, where the mean, median and mode all coincide.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.2.6 location of the maximum of the normal pdf"
+      },
+      {
+        "id": "4.2.6-q2",
+        "type": "shortAnswer",
+        "prompt": "With μ fixed, how does increasing σ affect the graph of the normal pdf?",
+        "answer": [
+          "The curve becomes wider and flatter: the peak height 1/(σ√(2π)) decreases.",
+          "The total area under the curve remains 1, so a wider curve must be lower."
+        ],
+        "explanation": "Increasing σ spreads the distribution out; because the area is fixed at 1, the peak drops. Award 1 mark for the wider/flatter description and 1 for the peak-height or area reasoning.",
+        "marks": 2,
+        "difficulty": "medium",
+        "scsaFocus": "4.2.6 effect of σ on the shape of the normal pdf",
+        "desmos": {
+          "title": "Normal distribution explorer",
+          "expressions": [
+            {
+              "id": "mu",
+              "latex": "mu=0",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "sigma",
+              "latex": "sigma=1",
+              "sliderBounds": {
+                "min": 0.1,
+                "max": 3,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "normal",
+              "latex": "y=1/(sigma*sqrt(2*pi))*exp(-(x-mu)^2/(2*sigma^2))",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": -10,
+            "right": 10,
+            "bottom": -0.1,
+            "top": 4.5
+          }
+        }
+      },
+      {
+        "id": "4.2.6-q3",
+        "type": "extendedResponse",
+        "prompt": "Describe the features of the graph of the pdf of N(μ, σ²): symmetry, centre, peak, tails and inflection points. Then explain the role of the standard normal distribution Z ~ N(0, 1) and how z = (x − μ)/σ uses it.",
+        "answer": [
+          "The graph is a symmetrical bell curve about x = μ; mean = median = mode = μ; the peak is at x = μ with height 1/(σ√(2π)); the tails are asymptotic to the x-axis; inflection points at μ ± σ.",
+          "The standard normal distribution has μ = 0 and σ = 1, so probabilities and quantiles for any normal distribution can be read from this single curve.",
+          "Standardising z = (x − μ)/σ converts any normal variable to the standard normal: P(X < a) = P(Z < (a − μ)/σ)."
+        ],
+        "explanation": "Marking guidance: 3 marks for the graph features (symmetry/centre, peak, tails, inflection points); 1 mark for the role of the standard normal; 2 marks for explaining standardisation. Total 6 marks.",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.2.6 graph features of the normal pdf and the standard normal distribution"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Symmetric bell curve of the normal pdf",
+        "description": "The normal pdf is symmetric about μ with its peak at the centre and asymptotic tails; probabilities are areas under the curve.",
+        "config": {
+          "concept": "normal pdf symmetric about mu, area = probability"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "mHTp7azBhGs",
+      "status": "available",
+      "keyTerms": [
+        "probability density function",
+        "normal distribution",
+        "mean",
+        "standard deviation",
+        "standard normal distribution",
+        "symmetry"
+      ]
+    }
+  },
+  "4.2.7": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The video calculates normal probabilities with technology: standardise the value, then evaluate the area under the standard normal curve using Desmos's numerical integral (with −100 standing in for −∞), the trapezoidal rule or a table of values.",
+      "sections": [
+        {
+          "heading": "Standardising before using technology",
+          "body": "To find P(X < a) for X ~ N(μ, σ²), first compute z = (a − μ)/σ. The required probability is the area to the left of z under the standard normal curve.",
+          "bullets": [
+            "z = (a − μ)/σ.",
+            "P(X < a) = P(Z < z) = area left of z.",
+            "Because the curve is asymptotic, the conceptual lower bound is −∞; technology approximates it with a sufficiently distant value such as −100."
+          ]
+        },
+        {
+          "heading": "Technology methods",
+          "body": "Three strategies are identified: evaluate the integral directly with technology (the video uses Desmos Miscellaneous → Integral), approximate with the trapezoidal rule, or use a table of values.",
+          "bullets": [
+            "Desmos: Miscellaneous → Integral, enter bounds and the integrand (1/√(2π))e^(−z²/2).",
+            "CAS calculators have normal probability functions.",
+            "Tables of values give cumulative areas for standard z-scores."
+          ]
+        },
+        {
+          "heading": "Practical problems and quantiles",
+          "body": "The video's example: maze times for rats are N(46, 8²) seconds; P(X < 40) requires z = (40 − 46)/8 = −0.75 and gives an area of about 0.2266, or 22.7%. Quantiles run the process backwards: given a probability, find the value.",
+          "bullets": [
+            "Probabilities: standardise, then find the area with technology.",
+            "Quantiles: find the z for the given probability, then convert back x = μ + zσ."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Normal probabilities with technology",
+      "statement": "Times for a task are modelled by N(46, 8²) seconds. Find P(X < 40) and P(X > 54).",
+      "steps": [
+        "Standardise 40: z = (40 − 46)/8 = −0.75.",
+        "P(X < 40) = P(Z < −0.75) = area left of −0.75 ≈ 0.2266 (about 22.7%) using technology.",
+        "Standardise 54: z = (54 − 46)/8 = 1.",
+        "P(X > 54) = P(Z > 1) = 1 − P(Z < 1) ≈ 1 − 0.8413 = 0.1587 (about 15.9%)."
+      ],
+      "answer": "P(X < 40) ≈ 0.2266 (22.7%); P(X > 54) ≈ 0.1587 (15.9%)",
+      "explanation": "Standardise each value, then use technology (Desmos integral, CAS, or tables) to find the required area under the standard normal curve. Sense-check: the left tail below z = −0.75 should be a little less than a quarter of the total area.",
+      "desmos": {
+        "title": "Explore the standard normal density",
+        "expressions": [
+          {
+            "id": "z",
+            "latex": "z=0",
+            "sliderBounds": {
+              "min": -4,
+              "max": 4,
+              "step": 0.1
+            }
+          },
+          {
+            "id": "normal",
+            "latex": "y=1/sqrt(2*pi)*exp(-x^2/2)",
+            "color": "#0f62fe"
+          },
+          {
+            "id": "marker",
+            "latex": "x=z",
+            "color": "#da1e28"
+          }
+        ],
+        "bounds": {
+          "left": -5,
+          "right": 5,
+          "bottom": -0.1,
+          "top": 0.5
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "4.2.7-q1",
+        "type": "multipleChoice",
+        "prompt": "For X ~ N(μ, σ²), P(X < a) is found by standardising a to z = (a − μ)/σ and then finding:",
+        "options": [
+          "the area to the left of z under the standard normal curve",
+          "the height of the curve at z",
+          "the area to the right of z",
+          "the z-score itself"
+        ],
+        "answer": 0,
+        "explanation": "P(X < a) = P(Z < z) is the area to the left of z under the standard normal curve — not the height of the curve at z, nor the area to the right.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.2.7 probability as a standard normal area"
+      },
+      {
+        "id": "4.2.7-q2",
+        "type": "shortAnswer",
+        "prompt": "For Z ~ N(0, 1), use technology to find P(Z < −1) and P(Z > 2).",
+        "answer": [
+          "P(Z < −1) ≈ 0.1587",
+          "P(Z > 2) = 1 − P(Z < 2) ≈ 1 − 0.9772 = 0.0228"
+        ],
+        "explanation": "Using technology or tables: Φ(−1) ≈ 0.1587 and Φ(2) ≈ 0.9772, so P(Z > 2) ≈ 0.0228. Award 1 mark for each probability and 1 for correct use of the complement in the second part.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.2.7 standard normal probabilities with technology"
+      },
+      {
+        "id": "4.2.7-q3",
+        "type": "extendedResponse",
+        "prompt": "The time X (in minutes) for a delivery is modelled by N(30, 5²). (a) Find P(X < 25). (b) Find the time below which 10% of deliveries fall (the 10th percentile). (c) Interpret both answers in context.",
+        "answer": [
+          "(a) z = (25 − 30)/5 = −1, so P(X < 25) = P(Z < −1) ≈ 0.1587.",
+          "(b) The 10th percentile has z ≈ −1.28 (from technology), so x = 30 + (−1.28)(5) ≈ 23.6 minutes.",
+          "(c) About 15.9% of deliveries take less than 25 minutes; 10% of deliveries take less than about 23.6 minutes."
+        ],
+        "explanation": "Marking guidance: 2 marks for (a) including standardisation; 3 marks for (b) — finding z ≈ −1.28 and converting back with x = μ + zσ; 1 mark for the interpretations in (c). Total 6 marks.",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.2.7 normal probabilities and quantiles in a practical context"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Normal probabilities as areas",
+        "description": "After standardising, a probability is the area under the standard normal curve to the left (or right) of the z-value, found using technology.",
+        "config": {
+          "concept": "P(X < a) = area left of z = (a-mu)/sigma"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "afusinDRvc0",
+      "status": "available",
+      "keyTerms": [
+        "standard normal distribution",
+        "z-score",
+        "probability",
+        "quantile",
+        "numerical integration"
+      ]
+    }
+  },
+  "4.3.1": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "A sample is a small cross-section of a population from which we hope to generalise. The video uses a prism analogy — every cross-section of a prism is identical — but warns that populations are not prisms: a sample is only useful if it adequately reflects its population. Sampling is cheaper and faster than a census.",
+      "sections": [
+        {
+          "heading": "Populations, samples and representativeness",
+          "body": "A sample should reflect the population it comes from. The video's school example shows why one Year 12 mathematics class misrepresents a whole school: all its members share a year level and subject, and its boy/girl distribution may not match the school's.",
+          "bullets": [
+            "Population: the whole group of interest.",
+            "Sample: the subset actually surveyed or measured.",
+            "A census surveys everyone but is often impractical (time, money, population size)."
+          ]
+        },
+        {
+          "heading": "Systematic and stratified samples",
+          "body": "A systematic sample selects individuals at regular intervals — every 20th person entering a restaurant, every 20th light bulb from a factory. A stratified sample identifies layers (strata) within the population and selects from each group in proportion to its size: if Year 7 students are 18% of the school, a sample of 100 should include 18 Year 7 students.",
+          "bullets": [
+            "Systematic: every kth individual; practical for continuous flows.",
+            "Stratified: proportional representation of each stratum.",
+            "Random sampling is the third major type, covered in later lessons."
+          ]
+        },
+        {
+          "heading": "Why sampling beats a census",
+          "body": "For populations of millions or billions, collecting and processing all the data could take so long that the results are no longer useful when ready. Sampling trades completeness for speed and cost.",
+          "bullets": [
+            "Sampling is cheaper and faster than a census.",
+            "But the sample must be chosen carefully to represent the population."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Stratified sampling in proportion",
+      "statement": "A school has 18% Year 7 students. For a stratified sample of 250 students, how many should be Year 7? If the school has 1200 students altogether, how many Year 7 students are there?",
+      "steps": [
+        "Year 7 share of the population: 18%.",
+        "Stratified sample of 250: 18% × 250 = 0.18 × 250 = 45 Year 7 students.",
+        "Whole school of 1200: 18% × 1200 = 216 Year 7 students.",
+        "Apply the same proportional method to every other year group, then combine."
+      ],
+      "answer": "45 Year 7 students in the sample; 216 Year 7 students in the school",
+      "explanation": "Stratified sampling selects from each stratum in proportion to its share of the population, so the sample mirrors the population's composition."
+    },
+    "questions": [
+      {
+        "id": "4.3.1-q1",
+        "type": "multipleChoice",
+        "prompt": "A random sample is best described as:",
+        "options": [
+          "a cross-section of the population selected so that every member has an equal chance of selection",
+          "any convenient group of people",
+          "a sample chosen to match the researcher's opinion",
+          "a census of a small town"
+        ],
+        "answer": 0,
+        "explanation": "A random sample gives every member of the population an equal chance of selection, making it more likely to represent the population. Convenient or opinion-matched groups do not.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.1 concept of a random sample"
+      },
+      {
+        "id": "4.3.1-q2",
+        "type": "shortAnswer",
+        "prompt": "Explain why surveying one Year 12 mathematics class would not give an accurate picture of a whole school, and describe how a stratified sample could fix this.",
+        "answer": [
+          "The class shares a year level and subject, so it under-represents other year levels and may misrepresent characteristics such as gender distribution.",
+          "A stratified sample identifies strata (year levels) and selects from each in proportion to its population share — for example, if Year 7s are 18% of the school, include 18 Year 7s in every 100 sampled."
+        ],
+        "explanation": "Award 2 marks for the representativeness problem and 2 for the proportional stratified fix.",
+        "marks": 4,
+        "difficulty": "medium",
+        "scsaFocus": "4.3.1 representativeness and stratified sampling"
+      },
+      {
+        "id": "4.3.1-q3",
+        "type": "extendedResponse",
+        "prompt": "A researcher wants to estimate the proportion of students at a large school who own a car. Compare (a) a census, (b) a systematic sample of every 50th student entering the school, and (c) a stratified random sample by year level, discussing practicality and potential bias in each.",
+        "answer": [
+          "(a) A census would be accurate but is impractical for a large school: collecting and processing everyone's data takes too much time and money.",
+          "(b) A systematic sample is easy to conduct, but it can be biased if car ownership relates to the pattern of entry (for example, year level or time of arrival).",
+          "(c) A stratified random sample ensures each year level is represented in proportion to its size and randomness reduces selection bias, at some additional cost of organisation."
+        ],
+        "explanation": "Marking guidance: 2 marks for each method discussed accurately (census, systematic sample, stratified random sample), covering both practicality and potential bias — 6 marks total.",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.3.1 compare sampling methods for practicality and bias"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Samples vary from population to sample",
+        "description": "Different samples drawn from the same population give different results; a good sample design keeps each sample representative of the population.",
+        "config": {
+          "concept": "sample represents population"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "Ia_L0Nnjn6g",
+      "status": "available",
+      "keyTerms": [
+        "population",
+        "sample",
+        "census",
+        "random sample",
+        "systematic sample",
+        "stratified sample",
+        "strata"
+      ]
+    }
+  },
+  "4.3.2": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The video compares random, stratified and systematic sampling and stresses justifying the choice of method for a scenario. This lesson focuses on the dot point: sources of bias in samples, and the procedures that ensure randomness.",
+      "sections": [
+        {
+          "heading": "Sources of bias",
+          "body": "Bias arises when some members of the population are systematically more likely to be included than others. Convenience samples — people at a bus stop, people at home at 10 am on a Monday — repeatedly capture similar people and give unequal representation of the target population.",
+          "bullets": [
+            "Convenience sampling introduces selection bias.",
+            "Volunteer/self-selection samples over-represent those willing to respond.",
+            "Bias pushes estimates systematically in one direction."
+          ]
+        },
+        {
+          "heading": "Procedures to ensure randomness",
+          "body": "The video's procedure for a random sample: randomly assign numbers to everyone in the target population, then use random numbers to select the sample. A spreadsheet can generate these with =RANDBETWEEN(low, high). Samples are drawn without replacement: each population member can be selected at most once, so any repeated number is redrawn.",
+          "bullets": [
+            "Assign a number to every population member.",
+            "Use a random number generator or random number table to select.",
+            "Every member then has an equal chance of selection.",
+            "Sample without replacement — each member at most once; redraw repeated numbers."
+          ]
+        },
+        {
+          "heading": "Choosing and justifying a method",
+          "body": "Random, stratified and systematic samples suit different circumstances — like different tools for fastening objects. There may be more than one suitable method; the important thing is to justify the choice and explain why it suits the scenario.",
+          "bullets": [
+            "Random: needs a complete list of the population.",
+            "Systematic: useful for continuous flows (people passing a point, products on a line).",
+            "Stratified: preserves the proportions of subgroups."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Ensuring a random sample",
+      "statement": "A teacher has 30 students numbered 1–30 and wants a random sample of 6. Describe a spreadsheet procedure, and explain why choosing the first 6 students who raise their hands would be biased.",
+      "steps": [
+        "In a spreadsheet cell enter =RANDBETWEEN(1,30) and copy it down six times (or use a random number table).",
+        "The students whose numbers are generated form the random sample; sample without replacement, so if a number repeats, redraw it.",
+        "Hand-raising depends on willingness to volunteer, so volunteers differ systematically from non-volunteers (self-selection bias).",
+        "Not every student had an equal chance of selection, so the sample is not random."
+      ],
+      "answer": "Use =RANDBETWEEN(1,30) copied six times to select students; hand-raising is biased because it selects volunteers rather than giving everyone an equal chance.",
+      "explanation": "Random number selection gives every population member an equal chance of being chosen; convenience or volunteer samples introduce bias because participation depends on characteristics related to the survey topic."
+    },
+    "questions": [
+      {
+        "id": "4.3.2-q1",
+        "type": "multipleChoice",
+        "prompt": "Which procedure best ensures a random sample from a list of 500 people?",
+        "options": [
+          "Ask the first 50 people who volunteer",
+          "Assign each person a number and use a random number generator to select 50",
+          "Select every 10th person on the list",
+          "Choose 50 friends of the researcher"
+        ],
+        "answer": 1,
+        "explanation": "Assigning each person a number and using a random number generator to select 50 gives everyone an equal chance. Volunteering, every-10th selection and choosing friends all introduce bias or systematic patterns.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.2 procedure for a random sample"
+      },
+      {
+        "id": "4.3.2-q2",
+        "type": "shortAnswer",
+        "prompt": "Identify two sources of bias in the following survey: interviewing people leaving a gym about their exercise habits.",
+        "answer": [
+          "Only current gym users are sampled, excluding non-members and former members, so exercise enthusiasts are over-represented.",
+          "People leaving at a particular time may differ systematically (for example, time of day or type of workout), a convenience-sample bias."
+        ],
+        "explanation": "Award 1 mark per correctly identified bias source with explanation (2 marks), plus 1 mark for recognising the convenience-sample nature of the survey.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.3.2 identify sources of sampling bias"
+      },
+      {
+        "id": "4.3.2-q3",
+        "type": "extendedResponse",
+        "prompt": "Compare random, systematic and stratified sampling. For each, describe the procedure, one situation where it is appropriate, and how it can reduce or introduce bias.",
+        "answer": [
+          "Random: number everyone in the population and select using random numbers; appropriate when a complete list exists; reduces selection bias because everyone has an equal chance.",
+          "Systematic: select every kth item; appropriate for continuous flows such as products on a production line or people entering a venue; can be biased if a periodic pattern in the population matches the interval k.",
+          "Stratified: divide the population into strata and sample within each in proportion to its size; appropriate when subgroups differ significantly; reduces bias by guaranteeing representation of each subgroup."
+        ],
+        "explanation": "Marking guidance: 2 marks per sampling method — procedure, appropriate situation, and bias effect (6 marks total).",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.3.2 compare sampling methods and their bias properties"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Random selection gives equal chance",
+        "description": "Randomly assigning numbers and selecting with a random generator gives every population member an equal chance of appearing in the sample.",
+        "config": {
+          "concept": "equal chance of selection"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "4xQfcwkDr9M",
+      "status": "available",
+      "keyTerms": [
+        "bias",
+        "random sample",
+        "random number",
+        "systematic sample",
+        "stratified sample",
+        "equal chance"
+      ]
+    }
+  },
+  "4.3.3": {
+    "contentStatus": "pending_review",
+    "explanation": {
+      "intro": "Status: pending review — the mapped video (Sampling 2 of 5: Introduction to Random Samples) is available but explains random selection procedures and bias rather than graphical displays of simulated data, so this draft is based on the syllabus dot point only and awaits review. Simulation lets us watch the variability of random samples empirically.",
+      "sections": [
+        {
+          "heading": "Simulating repeated random samples",
+          "body": "Choose a population distribution (uniform, normal or Bernoulli), repeatedly draw random samples of a fixed size, compute a statistic for each sample (a mean or a proportion), and plot a histogram or dot plot of those statistics.",
+          "bullets": [
+            "Each simulated sample is an independent random draw.",
+            "The graph of the statistics shows their sampling variability.",
+            "Spreadsheets can generate the random values automatically."
+          ]
+        },
+        {
+          "heading": "What to expect from different distributions",
+          "body": "For a uniform population the sample means spread according to the uniform spread; for a normal population the sample means are exactly normally distributed for every sample size (a special property of the normal distribution); for a Bernoulli population the sample proportions follow a binomial-like pattern that becomes approximately normal for large samples by the central limit theorem.",
+          "bullets": [
+            "Uniform: rectangular population; sample means approximately normal for large n (central limit theorem).",
+            "Normal: sample means exactly normally distributed for every n.",
+            "Bernoulli: sample proportions binomial-like; approximately normal for large n (central limit theorem)."
+          ]
+        },
+        {
+          "heading": "Effect of sample size",
+          "body": "As the sample size n increases, the variability of the sample statistic decreases — the histogram of statistics becomes narrower and more bell-shaped, while remaining centred on the population value.",
+          "bullets": [
+            "Larger n → less sample-to-sample variability.",
+            "Larger n → the distribution of the statistic approaches normal (central limit theorem for non-normal populations).",
+            "The centre stays at the population parameter."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Simulating sample proportions",
+      "statement": "A Bernoulli population has P(success) = 0.5. In a simulation, 1000 samples of size n = 10 are drawn and the sample proportion p̂ recorded for each. Describe the histogram of the 1000 p̂ values, and how it changes when n = 100.",
+      "steps": [
+        "Each p̂ is centred around the population proportion p = 0.5.",
+        "For n = 10 the standard deviation of p̂ is √(p(1−p)/n) = √(0.25/10) ≈ 0.158, so the histogram is fairly wide.",
+        "For n = 100 the standard deviation is √(0.25/100) = 0.05, so the histogram is much narrower.",
+        "The n = 100 histogram is also more bell-shaped (approximately normal)."
+      ],
+      "answer": "Histogram centred at 0.5; spread ≈ 0.158 for n = 10 versus ≈ 0.05 for n = 100; larger n gives a narrower, more normal-shaped distribution.",
+      "explanation": "Simulation displays sampling variability directly: the spread of p̂ is √(p(1−p)/n), which shrinks as n grows, and the shape becomes approximately normal for large samples."
+    },
+    "questions": [
+      {
+        "id": "4.3.3-q1",
+        "type": "multipleChoice",
+        "prompt": "In a simulation of repeated random samples of size n from a population, increasing n will generally:",
+        "options": [
+          "increase the variability of the sample statistic",
+          "decrease the variability of the sample statistic",
+          "change the population mean",
+          "make the sample biased"
+        ],
+        "answer": 1,
+        "explanation": "Larger samples produce statistics that vary less from sample to sample — the histogram of the statistic becomes narrower — while staying centred on the population value.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.3 effect of sample size on variability"
+      },
+      {
+        "id": "4.3.3-q2",
+        "type": "shortAnswer",
+        "prompt": "Describe how you would use a spreadsheet to simulate 200 random samples of size 5 from a Bernoulli population with p = 0.3, and what graph you would draw to investigate variability.",
+        "answer": [
+          "Generate Bernoulli trials with a formula such as =IF(RAND()<0.3,1,0), arranged in groups of 5; sum each group to get the number of successes X, then compute p̂ = X/5 for each of the 200 samples.",
+          "Draw a histogram or dot plot of the 200 p̂ values to investigate their variability."
+        ],
+        "explanation": "Award 2 marks for a workable spreadsheet simulation design and 2 for the correct graphical display of the sample proportions.",
+        "marks": 4,
+        "difficulty": "medium",
+        "scsaFocus": "4.3.3 design a simulation and display the results"
+      },
+      {
+        "id": "4.3.3-q3",
+        "type": "extendedResponse",
+        "prompt": "Explain how graphical displays of simulated data can be used to investigate the variability of random samples from (a) a uniform distribution, (b) a normal distribution and (c) a Bernoulli distribution, and what you would expect to observe as the sample size increases.",
+        "answer": [
+          "Simulate many random samples from each distribution, compute a statistic (mean or proportion) for each sample, and plot a histogram or dot plot of those statistics.",
+          "Uniform: sample means spread according to the uniform spread around the centre. Normal: sample means are themselves normally distributed. Bernoulli: sample proportions vary in a binomial-like pattern.",
+          "As the sample size increases, the spread of the statistic decreases and its distribution becomes more bell-shaped, while remaining centred on the population parameter."
+        ],
+        "explanation": "Marking guidance: 1 mark for the general simulate-and-plot method; 1 mark per distribution (a, b, c) for the expected pattern; 2 marks for the effect of increasing sample size. Total 6 marks.",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.3.3 use simulated graphs to investigate sampling variability"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Histograms of simulated samples",
+        "description": "Repeated random samples produce a spread of statistics; the histogram of those statistics shows their variability and shape.",
+        "config": {
+          "concept": "sampling variability displayed as a histogram"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "5ZCXfxCMnZs",
+      "status": "available",
+      "keyTerms": [
+        "simulation",
+        "random sample",
+        "variability",
+        "histogram",
+        "uniform",
+        "normal",
+        "Bernoulli"
+      ]
+    }
+  },
+  "4.3.4": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The video explores sample proportions with Scrabble tiles: each sample of tiles gives a different proportion of vowels, and averaging many sample proportions approaches the true population proportion (the class average was about 37% against an actual 40%). This lesson examines p̂ as a random variable and its mean and standard deviation.",
+      "sections": [
+        {
+          "heading": "The sample proportion as a random variable",
+          "body": "For a sample of size N with X successes (for example, vowels in a handful of tiles), the sample proportion is p̂ = X/N. Because X changes from sample to sample, p̂ is itself a random variable whose value varies between samples.",
+          "bullets": [
+            "p̂ = X/N, where X is the number of successes.",
+            "Different samples from the same population give different p̂ values.",
+            "p (lowercase) denotes the true population proportion."
+          ]
+        },
+        {
+          "heading": "Mean of the sample proportion",
+          "body": "The mean (expected value) of all the sample proportions is the population proportion p. In the video's tile activity, the average of the class's sample proportions (about 37%) came close to the actual population proportion of 40% (90 vowels in 225 tiles).",
+          "bullets": [
+            "E(p̂) = p.",
+            "Averaging many sample proportions estimates the population proportion.",
+            "In real life we cannot enumerate every sample, but the theory still holds."
+          ]
+        },
+        {
+          "heading": "Standard deviation of the sample proportion",
+          "body": "From the syllabus dot point, the standard deviation of p̂ for samples of size n is √(p(1−p)/n). It shrinks as n grows, so larger samples give more consistent estimates; it is largest when p = 0.5.",
+          "bullets": [
+            "σ(p̂) = √(p(1−p)/n).",
+            "Larger n → smaller standard deviation → less variability.",
+            "Maximum spread when p = 0.5, since p(1−p) is largest there."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Sample proportion calculations",
+      "statement": "In a sample of n = 100, 35 successes are observed. Find p̂. If the true population proportion is p = 0.4, find the mean and standard deviation of p̂ for samples of size 100.",
+      "steps": [
+        "Sample proportion: p̂ = X/N = 35/100 = 0.35.",
+        "Mean of p̂ over all samples of size 100: E(p̂) = p = 0.4.",
+        "Standard deviation: σ(p̂) = √(p(1−p)/n) = √(0.4 × 0.6/100) = √0.0024 ≈ 0.049."
+      ],
+      "answer": "p̂ = 0.35; mean of p̂ = 0.4; standard deviation ≈ 0.049",
+      "explanation": "The observed p̂ (0.35) is one random draw; across many samples of size 100 the proportions average to p = 0.4 and typically vary by about ±0.049.",
+      "desmos": {
+        "title": "Approximate sampling distribution of a proportion",
+        "expressions": [
+          {
+            "id": "p",
+            "latex": "p=0.5",
+            "sliderBounds": {
+              "min": 0.05,
+              "max": 0.95,
+              "step": 0.05
+            }
+          },
+          {
+            "id": "n",
+            "latex": "n=100",
+            "sliderBounds": {
+              "min": 10,
+              "max": 500,
+              "step": 10
+            }
+          },
+          {
+            "id": "mean",
+            "latex": "mu=p"
+          },
+          {
+            "id": "standard-deviation",
+            "latex": "sigma=sqrt(p*(1-p)/n)"
+          },
+          {
+            "id": "normal",
+            "latex": "y=1/(sigma*sqrt(2*pi))*exp(-(x-mu)^2/(2*sigma^2))",
+            "color": "#0f62fe"
+          }
+        ],
+        "bounds": {
+          "left": -0.2,
+          "right": 1.2,
+          "bottom": 0,
+          "top": 15
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "4.3.4-q1",
+        "type": "multipleChoice",
+        "prompt": "In a sample of 100 with 40 successes, p̂ equals:",
+        "options": [
+          "0.4",
+          "40",
+          "0.6",
+          "0.04"
+        ],
+        "answer": 0,
+        "explanation": "p̂ = successes ÷ sample size = 40/100 = 0.4. Options B and D confuse the count with the proportion; C is the complementary proportion.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.4 calculate a sample proportion"
+      },
+      {
+        "id": "4.3.4-q2",
+        "type": "shortAnswer",
+        "prompt": "For samples of size n = 400 from a population with p = 0.25, find the mean and standard deviation of p̂.",
+        "answer": [
+          "Mean of p̂ = p = 0.25.",
+          "Standard deviation = √(p(1−p)/n) = √(0.25 × 0.75/400) = √0.00046875 ≈ 0.0217."
+        ],
+        "explanation": "E(p̂) = p; σ(p̂) = √(p(1−p)/n). Award 1 mark for the mean and 2 marks for the standard deviation with correct working.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.3.4 mean and standard deviation of the sample proportion"
+      },
+      {
+        "id": "4.3.4-q3",
+        "type": "extendedResponse",
+        "prompt": "Explain why the sample proportion p̂ is called a random variable, what its mean is, and how its standard deviation changes as the sample size n increases (with p fixed). Refer to the idea of repeated samples from the same bag of tiles.",
+        "answer": [
+          "p̂ = X/N changes from sample to sample because the number of successes X is random, so p̂ is a random variable.",
+          "The mean of p̂ over all possible samples is the population proportion p.",
+          "Its standard deviation √(p(1−p)/n) decreases as n increases (proportional to 1/√n), so larger samples give more consistent estimates.",
+          "In the tile activity, repeated handfuls from the same bag gave different vowel proportions, and their average approached the true proportion."
+        ],
+        "explanation": "Marking guidance: 1 mark for the random-variable explanation; 1 for the mean being p; 2 for the standard deviation formula and its behaviour as n grows; 1 for linking to the repeated-sampling tile idea. Total 5 marks.",
+        "marks": 5,
+        "difficulty": "hard",
+        "scsaFocus": "4.3.4 p-hat as a random variable: mean and spread"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Sample proportions vary between samples",
+        "description": "Each random sample gives a different p̂; the distribution of p̂ is centred at p with standard deviation √(p(1−p)/n).",
+        "config": {
+          "concept": "p-hat varies between samples, mean p"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "ueXB7XUVNUs",
+      "status": "available",
+      "keyTerms": [
+        "sample proportion",
+        "p-hat",
+        "population proportion",
+        "Bernoulli trial",
+        "success",
+        "expected value"
+      ]
+    }
+  },
+  "4.3.5": {
+    "contentStatus": "transcript_based",
+    "explanation": {
+      "intro": "The video uses a survey of 2,000 voters with population proportion p = 1/3 to approximate P(|p̂ − 1/3| ≤ 0.01) using a normal distribution. For large samples, the sample proportion p̂ is approximately normal with mean p and standard deviation √(p(1−p)/n).",
+      "sections": [
+        {
+          "heading": "Sample proportion and its spread",
+          "body": "If X is the number of voters with the characteristic of interest in a random sample of size n, then p̂ = X/n. Its mean is p and its variance is p(1−p)/n, so its standard deviation is √(p(1−p)/n).",
+          "bullets": [
+            "p̂ = X/n",
+            "E(p̂) = p",
+            "Var(p̂) = p(1−p)/n",
+            "σ(p̂) = √(p(1−p)/n)"
+          ]
+        },
+        {
+          "heading": "Standardising the video example",
+          "body": "For n = 2,000 and p = 1/3, the standard deviation is √(1/9000) ≈ 0.01054. Standardising converts the sample-proportion boundaries into z-scores: z = (p̂ − p)/σ(p̂).",
+          "bullets": [
+            "σ(p̂) = √((1/3)(2/3)/2000) = √(1/9000) ≈ 0.01054",
+            "z = (p̂ − 1/3)/σ(p̂)",
+            "p − 0.01 = 0.323333… and p + 0.01 = 0.343333… correspond to z ≈ −0.949 and z ≈ +0.949"
+          ]
+        },
+        {
+          "heading": "Reading the normal curve",
+          "body": "The video uses the normal table value Φ(0.95) ≈ 0.8289. The required probability is the central area between the two z-scores, not the cumulative area up to one boundary.",
+          "bullets": [
+            "P(|p̂ − 1/3| ≤ 0.01) ≈ Φ(0.949) − Φ(−0.949)",
+            "By symmetry, this is 2Φ(0.949) − 1",
+            "Using the rounded table value gives 2(0.8289) − 1 ≈ 0.6578, or about 66%"
+          ]
+        },
+        {
+          "heading": "Effect of sample size",
+          "body": "For a fixed margin around p, increasing n decreases the standard deviation of p̂. The same margin therefore covers more standard deviations and the probability of falling within it increases. This calculation is a normal-approximation probability, not by itself a confidence-interval formula.",
+          "bullets": [
+            "Larger n → smaller σ(p̂)",
+            "Fixed margin → more standard deviations covered",
+            "Do not confuse this probability calculation with a confidence interval"
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Normal approximation for a voter sample proportion",
+      "statement": "A random sample of n = 2,000 voters has population proportion p = 1/3. Use the normal approximation to find P(|p̂ − 1/3| ≤ 0.01).",
+      "steps": [
+        "The sample proportion has mean p = 1/3 and standard deviation √(p(1−p)/n).",
+        "σ(p̂) = √((1/3)(2/3)/2000) = √(1/9000) ≈ 0.01054.",
+        "For the exact boundaries p ± 0.01, standardise: z_lower = −0.01/σ(p̂) ≈ −0.949 and z_upper = 0.01/σ(p̂) ≈ +0.949.",
+        "Using the normal table with z ≈ 0.95 gives Φ(0.95) ≈ 0.8289.",
+        "By symmetry, P(|p̂ − 1/3| ≤ 0.01) ≈ 0.8289 − (1 − 0.8289) = 2(0.8289) − 1 ≈ 0.6578."
+      ],
+      "answer": "p̂ is approximately normal with mean 1/3 and standard deviation about 0.01054; P(|p̂ − 1/3| ≤ 0.01) ≈ 0.658 (about 66%).",
+      "explanation": "The video standardises both boundaries and uses the symmetry of the normal curve to find the central area. The calculation uses the large-sample normal approximation; no continuity correction is used in the video example. The exact boundaries p ± 0.01 are used; rounded endpoints such as 0.32 and 0.34 are not exactly symmetric about 1/3."
+    },
+    "questions": [
+      {
+        "id": "4.3.5-q1",
+        "type": "multipleChoice",
+        "prompt": "In the video’s sample of n = 2,000 with p = 1/3, what are the mean and standard deviation of p̂?",
+        "options": [
+          "Mean 1/3 and standard deviation √(1/9000) ≈ 0.01054",
+          "Mean 1/3 and standard deviation 1/3",
+          "Mean 0.34 and standard deviation 0.01",
+          "Mean 2/3 and standard deviation √(1/9000)"
+        ],
+        "answer": 0,
+        "explanation": "The mean of a sample proportion is p = 1/3. Its standard deviation is √(p(1−p)/n) = √((1/3)(2/3)/2000) = √(1/9000) ≈ 0.01054.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.5 mean and standard deviation of a sample proportion"
+      },
+      {
+        "id": "4.3.5-q2",
+        "type": "shortAnswer",
+        "prompt": "For the video’s sample, standardise the upper boundary p̂ = p + 0.01. Give z = (p̂ − p)/σ(p̂) to three decimal places.",
+        "answer": [
+          "z = 0.01/√(1/9000) ≈ 0.949."
+        ],
+        "explanation": "First calculate σ(p̂) = √(1/9000) ≈ 0.01054. The upper boundary is 0.01 above the mean, so z = 0.01/0.01054 ≈ 0.949.",
+        "marks": 2,
+        "difficulty": "medium",
+        "scsaFocus": "4.3.5 standardising a sample proportion"
+      },
+      {
+        "id": "4.3.5-q3",
+        "type": "extendedResponse",
+        "prompt": "Using the video’s normal table value Φ(0.95) ≈ 0.8289, explain how to calculate P(|p̂ − 1/3| ≤ 0.01), and explain why increasing the sample size makes the probability within a fixed margin around p larger.",
+        "answer": [
+          "Calculate σ(p̂) = √(1/9000) ≈ 0.01054 and standardise the exact boundaries p ± 0.01 to approximately z = ±0.949.",
+          "The required probability is the central normal area Φ(0.949) − Φ(−0.949) = 2Φ(0.949) − 1.",
+          "Using Φ(0.95) ≈ 0.8289 gives approximately 2(0.8289) − 1 = 0.6578, or about 66%.",
+          "Increasing n decreases σ(p̂), so a fixed margin around p covers more standard deviations and the probability increases."
+        ],
+        "explanation": "Marking guidance: 1 mark for the standard deviation; 1 mark for both standardised boundaries; 1 mark for the central-area formula; 1 mark for the numerical probability about 0.658; 1 mark for explaining the effect of increasing n. Total 5 marks.",
+        "marks": 5,
+        "difficulty": "hard",
+        "scsaFocus": "4.3.5 normal approximation, central probability and sample size"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Normal approximation for a sample proportion",
+        "description": "For large samples, p̂ is approximately normal with mean p and standard deviation √(p(1−p)/n); the video standardises a voter-sample interval.",
+        "config": {
+          "concept": "p-hat normal approximation",
+          "videoExample": "n = 2000, p = 1/3"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "rTPoXiQHI6M",
+      "status": "available",
+      "keyTerms": [
+        "sample proportion",
+        "normal approximation",
+        "standard deviation",
+        "z score",
+        "large samples"
+      ]
+    }
+  },
+  "4.3.6": {
+    "contentStatus": "pending_review",
+    "explanation": {
+      "intro": "Status: pending review — the mapped video (Introduction to Sampling & Populations 1 of 4: Graphing) is available but graphs distributions of sample means rather than simulating p̂ for varying p and n, so this draft is based on the syllabus dot point only and awaits review. Simulation shows how the distribution of p̂ — and its standardised form — depends on both n and p.",
+      "sections": [
+        {
+          "heading": "Designing the simulation",
+          "body": "Choose a value of p and a sample size n. Repeatedly generate n Bernoulli trials with success probability p, count the successes X, and compute p̂ = X/n. Repeat many times and plot a histogram of the p̂ values.",
+          "bullets": [
+            "Generate trials with a random function (for example RAND() < p).",
+            "For each sample compute p̂ = X/n.",
+            "Plot the distribution of p̂ over many repetitions."
+          ]
+        },
+        {
+          "heading": "Distribution of p̂",
+          "body": "The histogram of p̂ is centred at p with spread √(p(1−p)/n). Varying n changes the spread: quadrupling n halves the standard deviation. Varying p changes both the centre and the spread (widest when p = 0.5).",
+          "bullets": [
+            "Centre: p.",
+            "Spread: √(p(1−p)/n) — decreases as n grows.",
+            "Shape: more bell-like as n grows."
+          ]
+        },
+        {
+          "heading": "Approximate standard normality",
+          "body": "The standardised statistic (p̂ − p)/√(p(1−p)/n) is approximately standard normal for large samples. Its histogram should resemble the standard normal curve, with the closeness of the approximation depending on both n and p.",
+          "bullets": [
+            "Standardise each simulated p̂: z = (p̂ − p)/√(p(1−p)/n).",
+            "Plot the histogram of z values and compare with N(0, 1).",
+            "Approximation improves for large n and p not too close to 0 or 1."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Designing a simulation for p̂",
+      "statement": "Describe a simulation to investigate the distribution of p̂ for p = 0.2 with sample sizes n = 20 and n = 200, using 500 repetitions each. What do you expect to see?",
+      "steps": [
+        "For each repetition, generate n random Bernoulli(0.2) trials (for example RAND() < 0.2), count successes X, and compute p̂ = X/n.",
+        "Repeat 500 times for n = 20 and 500 times for n = 200; plot a histogram of p̂ for each sample size.",
+        "Both histograms are centred at 0.2.",
+        "Expected spreads: √(0.2 × 0.8/20) = √0.008 ≈ 0.089 for n = 20, and √(0.16/200) = √0.0008 ≈ 0.028 for n = 200.",
+        "The n = 200 histogram is much narrower and more bell-shaped."
+      ],
+      "answer": "Histograms centred at 0.2; spread ≈ 0.089 (n = 20) versus ≈ 0.028 (n = 200); larger n gives a narrower, more normal-looking distribution.",
+      "explanation": "Simulation makes the sampling distribution of p̂ visible: its centre is p and its spread √(p(1−p)/n) shrinks as n grows, while the shape approaches normality."
+    },
+    "questions": [
+      {
+        "id": "4.3.6-q1",
+        "type": "multipleChoice",
+        "prompt": "In a simulation of p̂ with fixed p, increasing the sample size n will:",
+        "options": [
+          "make the histogram of p̂ wider",
+          "make the histogram of p̂ narrower and more bell-shaped",
+          "shift the centre away from p",
+          "remove variability entirely"
+        ],
+        "answer": 1,
+        "explanation": "Larger n narrows the histogram of p̂ (smaller standard deviation √(p(1−p)/n)) and makes its shape more bell-like, while the centre stays at p.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.6 effect of sample size in a simulation of p-hat"
+      },
+      {
+        "id": "4.3.6-q2",
+        "type": "shortAnswer",
+        "prompt": "For p = 0.5, compare the standard deviation of p̂ for n = 25 and n = 100.",
+        "answer": [
+          "n = 25: √(0.25/25) = 0.1.",
+          "n = 100: √(0.25/100) = 0.05 — quadrupling n halves the standard deviation."
+        ],
+        "explanation": "σ(p̂) = √(p(1−p)/n). With p = 0.5: 0.1 for n = 25 and 0.05 for n = 100. Award 1 mark for each value and 1 for noting the 1/√n relationship.",
+        "marks": 3,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.6 standard deviation of p-hat for different n"
+      },
+      {
+        "id": "4.3.6-q3",
+        "type": "extendedResponse",
+        "prompt": "Explain how simulation can be used to show that (p̂ − p)/√(p(1−p)/n) is approximately standard normal for large samples, and why the closeness of the approximation depends on both n and p.",
+        "answer": [
+          "Simulate many samples for a chosen p and n; for each sample compute the standardised statistic z = (p̂ − p)/√(p(1−p)/n).",
+          "Plot a histogram of the z values and compare it with the standard normal curve.",
+          "For large n and p not too close to 0 or 1 the histogram closely matches N(0, 1); for small n or extreme p the distribution of p̂ is discrete or skewed, so the approximation is poor.",
+          "Hence the closeness depends on both the sample size n and the value of p."
+        ],
+        "explanation": "Marking guidance: 2 marks for the simulation procedure including standardisation; 1 mark for comparing with the standard normal curve; 2 marks for explaining the roles of n and p. Total 5 marks.",
+        "marks": 5,
+        "difficulty": "hard",
+        "scsaFocus": "4.3.6 simulation evidence for approximate standard normality"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Simulated distribution of p-hat",
+        "description": "Repeated simulation of samples of size n produces a histogram of p̂ centred at p; increasing n narrows it towards a normal shape.",
+        "config": {
+          "concept": "simulate p-hat distribution for varying n and p"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "70JM-26dJfQ",
+      "status": "available",
+      "keyTerms": [
+        "simulation",
+        "sampling distribution",
+        "standard normality",
+        "sample size",
+        "sample proportion"
+      ]
+    }
+  },
+  "4.3.7": {
+    "contentStatus": "pending_review",
+    "explanation": {
+      "intro": "Status: pending review — the mapped video (Statistical Proportions 2 of 2: Basic example) is available but estimates a population proportion from sample proportions rather than examining interval estimates, so this draft is based on the syllabus dot point only and awaits review. An interval estimate gives a range of values considered plausible for a parameter, rather than a single point estimate.",
+      "sections": [
+        {
+          "heading": "Point estimates versus interval estimates",
+          "body": "A point estimate is a single best guess of a parameter — for a population proportion, the sample proportion p̂. Because p̂ varies between samples, a single value hides the uncertainty; an interval estimate gives a range around p̂.",
+          "bullets": [
+            "Point estimate: p̂ (one number).",
+            "Interval estimate: a range such as p̂ ± E.",
+            "The parameter (for example the true proportion p) is fixed; the estimate varies between samples."
+          ]
+        },
+        {
+          "heading": "Confidence levels",
+          "body": "An interval estimate comes with a confidence level: the proportion of intervals, constructed the same way from repeated samples, that would contain the true parameter. A 95% confidence level means about 95% of such intervals capture p.",
+          "bullets": [
+            "Confidence level = long-run success rate of the method.",
+            "It is not the probability that this particular interval contains p — p is fixed.",
+            "Higher confidence requires a wider interval (or a larger sample)."
+          ]
+        },
+        {
+          "heading": "Why intervals are more informative",
+          "body": "Sampling variability means different samples give different p̂ values. An interval estimate communicates that uncertainty honestly, whereas a bare point estimate suggests more precision than we have.",
+          "bullets": [
+            "Intervals reflect sampling variability.",
+            "Most intervals contain p, but not all — about 5% miss at a 95% confidence level."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Point estimate versus interval estimate",
+      "statement": "A poll of n = 100 people finds p̂ = 0.45 for the proportion supporting a policy. Explain the difference between the point estimate and an interval estimate for the true proportion p, and construct the simple interval p̂ ± 0.08, taken to be a 95% confidence interval.",
+      "steps": [
+        "The point estimate is the single value p̂ = 0.45.",
+        "An interval estimate gives a range of plausible values for p, reflecting sampling variability.",
+        "Construct the interval: 0.45 − 0.08 = 0.37 and 0.45 + 0.08 = 0.53.",
+        "Interpretation: at a 95% confidence level, we are confident that the true p lies between 0.37 and 0.53."
+      ],
+      "answer": "Point estimate 0.45; 95% confidence interval estimate (0.37, 0.53)",
+      "explanation": "A point estimate is one number; an interval estimate is a range that acknowledges sampling variability. The interval p̂ ± E is the basic form later refined with a standard-normal quantile."
+    },
+    "questions": [
+      {
+        "id": "4.3.7-q1",
+        "type": "multipleChoice",
+        "prompt": "An interval estimate for a population parameter is:",
+        "options": [
+          "a single best guess of the parameter",
+          "a range of values considered plausible for the parameter",
+          "the exact value of the parameter",
+          "the sample size"
+        ],
+        "answer": 1,
+        "explanation": "An interval estimate is a range of values considered plausible for the parameter, as opposed to a single point estimate.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.7 concept of an interval estimate"
+      },
+      {
+        "id": "4.3.7-q2",
+        "type": "shortAnswer",
+        "prompt": "A sample gives p̂ = 0.3. Construct the 95% interval estimate p̂ ± 0.05 and interpret it in one sentence.",
+        "answer": [
+          "Interval: (0.25, 0.35).",
+          "At a 95% confidence level, we are confident that the true population proportion p lies between 0.25 and 0.35."
+        ],
+        "explanation": "Compute 0.3 − 0.05 = 0.25 and 0.3 + 0.05 = 0.35, then interpret the range as plausible values for the fixed parameter p. Award 1 mark for the interval and 1 for the interpretation.",
+        "marks": 2,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.7 construct and interpret a simple interval estimate"
+      },
+      {
+        "id": "4.3.7-q3",
+        "type": "extendedResponse",
+        "prompt": "Distinguish between a point estimate and an interval estimate for a population proportion p, explain why sampling variability makes an interval estimate more informative than p̂ alone, and describe what a 95% confidence level means.",
+        "answer": [
+          "A point estimate is the single value p̂; an interval estimate is a range p̂ ± E of plausible values for p.",
+          "Because p̂ varies from sample to sample, a range reflects that sampling variability honestly, whereas p̂ alone suggests more precision than we have.",
+          "A 95% confidence level means that if the sampling and interval construction were repeated many times, about 95% of the intervals produced would contain the true p — it is a long-run property of the method, not a probability about this one interval."
+        ],
+        "explanation": "Marking guidance: 1 mark for distinguishing point and interval estimates; 2 marks for explaining the role of sampling variability; 2 marks for correctly describing the long-run meaning of a 95% confidence level. Total 5 marks.",
+        "marks": 5,
+        "difficulty": "hard",
+        "scsaFocus": "4.3.7 point vs interval estimates and confidence levels"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Interval estimates capture a fixed parameter",
+        "description": "Different samples produce different intervals; most contain the true parameter p, but some miss — confidence is a long-run proportion.",
+        "config": {
+          "concept": "interval estimate for a fixed parameter"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "nb-yAvL3wSQ",
+      "status": "available",
+      "keyTerms": [
+        "interval estimate",
+        "parameter",
+        "point estimate",
+        "confidence level",
+        "population proportion"
+      ]
+    }
+  },
+  "4.3.8": {
+    "contentStatus": "pending_review",
+    "explanation": {
+      "intro": "Status: pending review — the mapped video (Statistical Proportions 2 of 2: Basic example) is available but does not present the confidence interval formula, so this draft is based on the syllabus dot point only and awaits review. The approximate confidence interval for a proportion is p̂ ± z√(p̂(1−p̂)/n), where z is the standard normal quantile for the chosen confidence level.",
+      "sections": [
+        {
+          "heading": "The approximate confidence interval",
+          "body": "For large samples, an approximate confidence interval for the population proportion p is (p̂ − z√(p̂(1−p̂)/n), p̂ + z√(p̂(1−p̂)/n)). Here √(p̂(1−p̂)/n) is the estimated standard error and z is the standard normal quantile for the confidence level.",
+          "bullets": [
+            "Interval: p̂ ± z√(p̂(1−p̂)/n).",
+            "z = 1.96 for 95% confidence, 1.645 for 90%, 2.576 for 99% (given on the reference sheet).",
+            "The interval is symmetric around p̂."
+          ]
+        },
+        {
+          "heading": "Constructing an interval",
+          "body": "Calculate p̂ from the sample, estimate the standard error with p̂ in place of p, multiply by the appropriate z, and add and subtract to get the interval endpoints.",
+          "bullets": [
+            "Step 1: p̂ = X/n.",
+            "Step 2: SE = √(p̂(1−p̂)/n).",
+            "Step 3: E = z × SE; interval = (p̂ − E, p̂ + E)."
+          ]
+        },
+        {
+          "heading": "Interpretation",
+          "body": "We are (confidence level)% confident that the true population proportion p lies within the calculated interval. Because the method is approximate, it relies on the approximate normality of p̂ for large samples.",
+          "bullets": [
+            "Interpret the interval as plausible values for the fixed parameter p.",
+            "Check the large-sample conditions before using the approximation."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "A 95% confidence interval for a proportion",
+      "statement": "In a random sample of n = 100, 40 successes are observed. Construct a 95% approximate confidence interval for p.",
+      "steps": [
+        "Sample proportion: p̂ = 40/100 = 0.4.",
+        "Estimated standard error: SE = √(p̂(1−p̂)/n) = √(0.4 × 0.6/100) = √0.0024 ≈ 0.0490.",
+        "For 95% confidence, z = 1.96.",
+        "Margin of error: E = 1.96 × 0.0490 ≈ 0.096.",
+        "Interval: (0.4 − 0.096, 0.4 + 0.096) = (0.304, 0.496)."
+      ],
+      "answer": "95% confidence interval: (0.304, 0.496), i.e. about (30.4%, 49.6%)",
+      "explanation": "The interval p̂ ± z√(p̂(1−p̂)/n) estimates the true proportion with 95% confidence. We are 95% confident the true p lies between about 30.4% and 49.6%.",
+      "desmos": {
+        "title": "95% confidence interval: p̂ = 0.4, n = 100 (SE ≈ 0.049)",
+        "expressions": [
+          {
+            "id": "normal",
+            "latex": "y=1/(sqrt(0.4*0.6/100)*sqrt(2*pi))*exp(-(x-0.4)^2/(2*(0.4*0.6/100)))",
+            "color": "#0f62fe"
+          },
+          {
+            "id": "lower-endpoint",
+            "latex": "x=0.304",
+            "color": "#da1e28"
+          },
+          {
+            "id": "centre",
+            "latex": "x=0.4",
+            "color": "#6f42c1"
+          },
+          {
+            "id": "upper-endpoint",
+            "latex": "x=0.496",
+            "color": "#da1e28"
+          }
+        ],
+        "bounds": {
+          "left": 0.1,
+          "right": 0.7,
+          "bottom": 0,
+          "top": 9
+        }
+      }
+    },
+    "questions": [
+      {
+        "id": "4.3.8-q1",
+        "type": "multipleChoice",
+        "prompt": "The approximate 95% confidence interval for a proportion uses z equal to:",
+        "options": [
+          "1.96",
+          "1.645",
+          "2.576",
+          "0.95"
+        ],
+        "answer": 0,
+        "explanation": "z = 1.96 is the standard normal quantile with 95% of the area in the centre (2.5% in each tail). 1.645 corresponds to 90% and 2.576 to 99% confidence.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.8 z-quantile for a 95% confidence interval"
+      },
+      {
+        "id": "4.3.8-q2",
+        "type": "shortAnswer",
+        "prompt": "For p̂ = 0.5 and n = 400, calculate the margin of error E for a 95% confidence interval (z = 1.96).",
+        "answer": [
+          "SE = √(0.5 × 0.5/400) = √0.000625 = 0.025.",
+          "E = 1.96 × 0.025 = 0.049."
+        ],
+        "explanation": "E = z√(p̂(1−p̂)/n) = 1.96 × 0.025 = 0.049. Award 1 mark for the standard error and 2 for the margin of error with working.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.3.8 calculate a margin of error"
+      },
+      {
+        "id": "4.3.8-q3",
+        "type": "extendedResponse",
+        "prompt": "A random sample of n = 200 finds p̂ = 0.35. (a) Construct a 95% approximate confidence interval for p (z = 1.96). (b) Interpret the interval. (c) Explain how the interval would change if the sample size were larger, with p̂ unchanged.",
+        "answer": [
+          "(a) SE = √(0.35 × 0.65/200) = √0.0011375 ≈ 0.0337; E = 1.96 × 0.0337 ≈ 0.066; interval = (0.284, 0.416).",
+          "(b) We are 95% confident that the true population proportion p lies between about 28.4% and 41.6%.",
+          "(c) A larger n gives a smaller standard error, so the interval becomes narrower — a more precise estimate — while remaining centred at p̂."
+        ],
+        "explanation": "Marking guidance: 3 marks for (a) with correct SE, E and endpoints; 1 mark for the interpretation in (b); 2 marks for the effect of larger n in (c). Total 6 marks.",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.3.8 construct, interpret and compare confidence intervals"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Confidence interval around p-hat",
+        "description": "The interval p̂ ± z√(p̂(1−p̂)/n) is centred on the sample proportion and widens with the z-quantile for higher confidence.",
+        "config": {
+          "concept": "CI = p-hat +/- z * SE"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "nb-yAvL3wSQ",
+      "status": "available",
+      "keyTerms": [
+        "confidence interval",
+        "margin of error",
+        "standard error",
+        "z quantile",
+        "sample proportion"
+      ]
+    }
+  },
+  "4.3.9": {
+    "contentStatus": "pending_review",
+    "explanation": {
+      "intro": "Status: pending review — the mapped video (Statistical Proportions 2 of 2: Basic example) is available but does not define the margin of error or the confidence–precision trade-off, so this draft is based on the syllabus dot point only and awaits review. The approximate margin of error is E = z√(p̂(1−p̂)/n).",
+      "sections": [
+        {
+          "heading": "The margin of error",
+          "body": "The margin of error E = z√(p̂(1−p̂)/n) is the half-width of the confidence interval: the interval is p̂ ± E. It combines the confidence level (through z) with the precision of the sample (through n and p̂).",
+          "bullets": [
+            "E = z√(p̂(1−p̂)/n).",
+            "Confidence interval: (p̂ − E, p̂ + E).",
+            "E is largest when p̂ = 0.5, because p̂(1−p̂) is maximised there."
+          ]
+        },
+        {
+          "heading": "The trade-off between confidence and margin of error",
+          "body": "For a fixed sample size, requiring higher confidence means a larger z and therefore a larger margin of error — a wider, less precise interval. To achieve high confidence with a small margin of error, the sample size must increase.",
+          "bullets": [
+            "Higher confidence → larger z → larger E (wider interval).",
+            "Larger n → smaller E (narrower interval), since E is proportional to 1/√n.",
+            "p̂ near 0.5 gives the largest E for a given n."
+          ]
+        },
+        {
+          "heading": "Practical consequences",
+          "body": "Pollsters quote margins of error like '±3%' because they reflect the sample size and confidence level. A researcher who needs both high confidence and high precision must collect more data, not just choose a higher confidence level.",
+          "bullets": [
+            "Margin of error communicates precision honestly.",
+            "Quadrupling n halves E."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Margin of error and the confidence trade-off",
+      "statement": "For p̂ = 0.4 and n = 100, find the margin of error E for 90% confidence (z = 1.645) and for 99% confidence (z = 2.576), and comment on the trade-off.",
+      "steps": [
+        "Standard error: SE = √(0.4 × 0.6/100) = √0.0024 ≈ 0.0490.",
+        "90% confidence: E = 1.645 × 0.0490 ≈ 0.0806.",
+        "99% confidence: E = 2.576 × 0.0490 ≈ 0.1262.",
+        "The 99% interval is wider: higher confidence costs precision unless the sample size is increased."
+      ],
+      "answer": "E ≈ 0.081 for 90% confidence versus E ≈ 0.126 for 99% confidence; higher confidence means a larger margin of error for the same n",
+      "explanation": "E = z√(p̂(1−p̂)/n) grows with z. For a fixed n, demanding higher confidence widens the interval; keeping E small while raising confidence requires a larger sample."
+    },
+    "questions": [
+      {
+        "id": "4.3.9-q1",
+        "type": "multipleChoice",
+        "prompt": "The margin of error E = z√(p̂(1−p̂)/n) increases when:",
+        "options": [
+          "the sample size increases",
+          "the confidence level increases",
+          "p̂ moves closer to 0 or 1",
+          "the population size increases"
+        ],
+        "answer": 1,
+        "explanation": "E is directly proportional to z, so a higher confidence level (larger z) increases E. Increasing n decreases E, and moving p̂ away from 0.5 also decreases E.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.9 factors that increase the margin of error"
+      },
+      {
+        "id": "4.3.9-q2",
+        "type": "shortAnswer",
+        "prompt": "For p̂ = 0.5 and n = 100, find E for 95% confidence (z = 1.96), and state how E changes if n is increased to 400.",
+        "answer": [
+          "n = 100: SE = √(0.25/100) = 0.05, so E = 1.96 × 0.05 = 0.098.",
+          "n = 400: SE = 0.025, so E = 0.049 — E is halved, since E is proportional to 1/√n."
+        ],
+        "explanation": "Award 2 marks for E = 0.098 with working and 1 mark each for the new value 0.049 and the halving relationship.",
+        "marks": 4,
+        "difficulty": "medium",
+        "scsaFocus": "4.3.9 margin of error and its dependence on sample size"
+      },
+      {
+        "id": "4.3.9-q3",
+        "type": "extendedResponse",
+        "prompt": "Explain the trade-off between margin of error and level of confidence in interval estimation for a proportion, including the roles of z, n and p̂. Suggest how a researcher could achieve both high confidence and a small margin of error.",
+        "answer": [
+          "E = z√(p̂(1−p̂)/n): higher confidence requires a larger z, which increases E (a wider, less precise interval) for a fixed n.",
+          "The sample size n reduces E (E ∝ 1/√n), and p̂(1−p̂) is largest at p̂ = 0.5, so the margin of error is biggest there.",
+          "To achieve both high confidence and a small margin of error, the researcher must increase the sample size — a larger n offsets the larger z."
+        ],
+        "explanation": "Marking guidance: 2 marks for the trade-off explanation involving z; 1 mark for the role of n; 1 mark for the role of p̂; 1 mark for the recommendation to increase the sample size. Total 5 marks.",
+        "marks": 5,
+        "difficulty": "hard",
+        "scsaFocus": "4.3.9 confidence versus margin of error trade-off"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Margin of error widens with confidence",
+        "description": "The half-width E = z√(p̂(1−p̂)/n) of the confidence interval grows with the z-quantile and shrinks as the sample size grows.",
+        "config": {
+          "concept": "E = z * sqrt(p̂(1−p̂)/n)"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "nb-yAvL3wSQ",
+      "status": "available",
+      "keyTerms": [
+        "margin of error",
+        "confidence level",
+        "z",
+        "sample size",
+        "trade-off"
+      ]
+    }
+  },
+  "4.3.10": {
+    "contentStatus": "pending_review",
+    "explanation": {
+      "intro": "Status: pending review — the mapped video (Introduction to Sampling & Populations 2 of 4) is available but graphs distributions of sample means and counts possible samples rather than simulating confidence intervals, so this draft is based on the syllabus dot point only and awaits review. Simulation shows that confidence intervals vary between samples, and that most — but not all — contain the true p.",
+      "sections": [
+        {
+          "heading": "Simulating confidence intervals",
+          "body": "Fix a true population proportion p and a sample size n. Repeatedly draw a random sample, compute p̂ and its confidence interval p̂ ± z√(p̂(1−p̂)/n), and plot all the intervals on one number line with p marked.",
+          "bullets": [
+            "Each repetition gives a different p̂, hence a different interval.",
+            "Both the centre (p̂) and the width (through p̂(1−p̂)) vary between samples.",
+            "Plot the intervals and mark the true p to see coverage."
+          ]
+        },
+        {
+          "heading": "Most, but not all, intervals contain p",
+          "body": "At a 95% confidence level, about 95% of the simulated intervals contain the true p and about 5% miss. This is exactly what the confidence level means: a long-run success rate of the method, not a guarantee for any single interval.",
+          "bullets": [
+            "About 95% coverage at the 95% confidence level.",
+            "Some intervals miss p — that does not mean the method failed.",
+            "The simulation makes the variability of intervals visible."
+          ]
+        },
+        {
+          "heading": "What the simulation illustrates",
+          "body": "Because p̂ varies between samples, confidence intervals vary too: different centres and slightly different widths. The simulation shows why a single interval should be interpreted with its confidence level in mind.",
+          "bullets": [
+            "Intervals differ between samples due to sampling variability.",
+            "Coverage approximates the confidence level over many repetitions.",
+            "Individual intervals may miss the true parameter."
+          ]
+        }
+      ]
+    },
+    "workedExample": {
+      "title": "Simulating confidence intervals",
+      "statement": "The true proportion is p = 0.5. In a simulation of 100 samples of size n = 100, describe how to construct and display a 95% confidence interval for each sample, and what proportion of intervals you would expect to contain p = 0.5.",
+      "steps": [
+        "For each sample, compute p̂ = X/100.",
+        "Compute the standard error SE = √(p̂(1−p̂)/100).",
+        "Construct the interval p̂ ± 1.96 × SE.",
+        "Plot all 100 intervals on one number line with p = 0.5 marked.",
+        "Expect about 95 of the 100 intervals to contain 0.5, and about 5 to miss it."
+      ],
+      "answer": "Construct p̂ ± 1.96√(p̂(1−p̂)/100) for each sample and plot them with p marked; expect about 95% of intervals to contain p = 0.5, but not all",
+      "explanation": "The simulation demonstrates that confidence intervals vary between samples and that a 95% confidence level means about 95% coverage over many repetitions — most intervals contain p, but some do not."
+    },
+    "questions": [
+      {
+        "id": "4.3.10-q1",
+        "type": "multipleChoice",
+        "prompt": "In a simulation of many 95% confidence intervals for the same true p, you should expect:",
+        "options": [
+          "all intervals to contain p",
+          "about 95% of intervals to contain p, with some missing",
+          "none to contain p",
+          "the intervals to all be identical"
+        ],
+        "answer": 1,
+        "explanation": "About 95% of the intervals contain p and about 5% miss — the confidence level is a long-run coverage rate, so 'all' and 'none' are both wrong.",
+        "marks": 1,
+        "difficulty": "easy",
+        "scsaFocus": "4.3.10 expected coverage of simulated confidence intervals"
+      },
+      {
+        "id": "4.3.10-q2",
+        "type": "shortAnswer",
+        "prompt": "Why do confidence intervals from different samples of the same population differ from each other?",
+        "answer": [
+          "Because p̂ varies between samples (different numbers of successes), so both the centre p̂ and the width (through p̂(1−p̂)) change.",
+          "This is sampling variability."
+        ],
+        "explanation": "Each sample gives a different p̂; the interval p̂ ± z√(p̂(1−p̂)/n) therefore shifts and changes width. Award 2 marks for identifying p̂ variability and 1 for the width effect or sampling variability.",
+        "marks": 3,
+        "difficulty": "medium",
+        "scsaFocus": "4.3.10 sampling variability of confidence intervals"
+      },
+      {
+        "id": "4.3.10-q3",
+        "type": "extendedResponse",
+        "prompt": "Describe a simulation study to show that most, but not all, 95% confidence intervals contain the true p. Include how you would choose p and n, construct each interval, display the results, and interpret what you would observe.",
+        "answer": [
+          "Fix a true p (for example 0.4) and a sample size n (for example 100).",
+          "Repeat many times: draw a random sample, compute p̂, the standard error √(p̂(1−p̂)/n), and the interval p̂ ± 1.96 × SE.",
+          "Plot all the intervals on one number line with the true p marked.",
+          "Observe that about 95% of the intervals contain p and a few miss it; this illustrates that the confidence level is a long-run success rate and that individual intervals can miss."
+        ],
+        "explanation": "Marking guidance: 1 mark for choosing p and n; 2 marks for constructing each interval correctly; 1 mark for the display with p marked; 2 marks for the interpretation of most-but-not-all coverage. Total 6 marks.",
+        "marks": 6,
+        "difficulty": "hard",
+        "scsaFocus": "4.3.10 simulate confidence intervals and interpret coverage"
+      }
+    ],
+    "animations": [
+      {
+        "type": "probability",
+        "title": "Confidence intervals vary and mostly cover p",
+        "description": "Repeated samples produce intervals with different centres and widths; about 95% contain the true p at a 95% confidence level, but some miss.",
+        "config": {
+          "concept": "simulated confidence interval coverage"
+        }
+      }
+    ],
+    "transcript": {
+      "videoId": "TEOW-9vEnXQ",
+      "status": "available",
+      "keyTerms": [
+        "confidence interval",
+        "simulation",
+        "coverage",
+        "sampling variability",
+        "true proportion"
+      ]
+    }
+  }
+}

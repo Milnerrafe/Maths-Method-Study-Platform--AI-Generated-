@@ -13,12 +13,19 @@
 | Tag | Commit | Subject |
 | --- | --- | --- |
 | `v1.3.43` | `9617a54` | Harden secret ignores and deploy the next media batch |
+| `v1.4.44` | `e2273f8` | Record the verified 1.4.43 user release |
+| `v1.4.45` | `2f63308` | Register the completed Downey media batch |
+| `v1.5.45` | `2f63308` | Register the completed Downey media batch and prepare the 1.5.45 user release |
+| `v1.5.46` | `TBD` | Add reviewed rich lesson content, transcript metadata, animations, and semantic-search indexing |
 
 ## 1.x user deployments
 
 | Tag | Deployed commit | Note |
 | --- | --- | --- |
 | `v1.4.43` | `9617a54` | Security ignore rules, versioning update, and two additional local-video lesson links; verified on the public hostname |
+| `v1.4.45` | `2f63308` | Completed Downey media batch and local-video catalog update; verified on the public hostname |
+| `v1.5.45` | `2f63308` | Media catalog deployment with the 1.5.45 frontend version; verified on the public hostname |
+| `v1.6.46` | `TBD` | Reviewed rich lesson content, transcript-grounded notes, animations, Desmos corrections, and rebuilt semantic search; verification pending |
 
 ## Historical commit releases (v0.x scheme)
 

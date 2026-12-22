@@ -41,7 +41,12 @@ CREATE TABLE IF NOT EXISTS lessons (
     video_json TEXT NOT NULL,
     interactive_json TEXT NOT NULL,
     worked_example_json TEXT NOT NULL,
-    questions_json TEXT NOT NULL
+    questions_json TEXT NOT NULL,
+    explanation_json TEXT,
+    animations_json TEXT,
+    content_status TEXT,
+    transcript_json TEXT,
+    content_note TEXT
 );
 CREATE TABLE IF NOT EXISTS progress (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -106,27 +111,40 @@ def create_app(test_config: dict | None = None) -> Flask:
         user_columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
         if "playback_rate" not in user_columns:
             db.execute("ALTER TABLE users ADD COLUMN playback_rate REAL NOT NULL DEFAULT 1.0")
+        lesson_columns = {row["name"] for row in db.execute("PRAGMA table_info(lessons)")}
+        for column in ("explanation_json", "animations_json", "content_status", "transcript_json", "content_note"):
+            if column not in lesson_columns:
+                db.execute(f"ALTER TABLE lessons ADD COLUMN {column} TEXT")
         catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
         for lesson in catalog["lessons"]:
             db.execute(
                 """
                 INSERT INTO lessons (
                     code, year, unit, topic, topic_title, title, description, position, hours, summary,
-                    video_json, interactive_json, worked_example_json, questions_json
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    video_json, interactive_json, worked_example_json, questions_json,
+                    explanation_json, animations_json, content_status, transcript_json, content_note
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(code) DO UPDATE SET
                     year=excluded.year, unit=excluded.unit, topic=excluded.topic,
                     topic_title=excluded.topic_title, title=excluded.title,
                     description=excluded.description, position=excluded.position, hours=excluded.hours,
                     summary=excluded.summary, video_json=excluded.video_json,
                     interactive_json=excluded.interactive_json,
-                    worked_example_json=excluded.worked_example_json, questions_json=excluded.questions_json
+                    worked_example_json=excluded.worked_example_json, questions_json=excluded.questions_json,
+                    explanation_json=excluded.explanation_json, animations_json=excluded.animations_json,
+                    content_status=excluded.content_status, transcript_json=excluded.transcript_json,
+                    content_note=excluded.content_note
                 """,
                 (
                     lesson["code"], lesson["year"], lesson["unit"], lesson["topic"], lesson["topicTitle"],
                     lesson["title"], lesson["description"], lesson["position"], lesson["hours"], lesson["summary"],
                     json.dumps(lesson["video"], ensure_ascii=False), json.dumps(lesson["interactive"], ensure_ascii=False),
                     json.dumps(lesson["workedExample"], ensure_ascii=False), json.dumps(lesson["questions"], ensure_ascii=False),
+                    json.dumps(lesson.get("explanation", {}), ensure_ascii=False),
+                    json.dumps(lesson.get("animations", []), ensure_ascii=False),
+                    lesson.get("contentStatus"),
+                    json.dumps(lesson.get("transcript", {}), ensure_ascii=False),
+                    lesson.get("contentNote"),
                 ),
             )
         db.commit()
@@ -172,6 +190,11 @@ def create_app(test_config: dict | None = None) -> Flask:
                 "interactive": json.loads(row["interactive_json"]),
                 "workedExample": json.loads(row["worked_example_json"]),
                 "questions": json.loads(row["questions_json"]),
+                "explanation": json.loads(row["explanation_json"] or "{}"),
+                "animations": json.loads(row["animations_json"] or "[]"),
+                "contentStatus": row["content_status"],
+                "transcript": json.loads(row["transcript_json"] or "{}"),
+                "contentNote": row["content_note"],
             })
         if progress_row is not None:
             item["progress"] = {

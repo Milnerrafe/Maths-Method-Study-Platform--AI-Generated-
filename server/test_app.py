@@ -40,6 +40,28 @@ class StudyMathsApiTest(unittest.TestCase):
         self.assertEqual(lessons[-1]['code'], '4.3.10')
         self.assertTrue(all(lesson['video']['channel'] == 'Eddie Woo' for lesson in lessons))
 
+    def test_rich_lesson_content_schema(self):
+        summaries = self.client.get('/api/lessons').get_json()['lessons']
+        for summary in summaries:
+            lesson = self.client.get(f"/api/lessons/{summary['code']}").get_json()['lesson']
+            with self.subTest(lesson=lesson['code']):
+                self.assertIn(lesson.get('contentStatus'), {'transcript_based', 'pending_transcript', 'pending_review'})
+                self.assertTrue(lesson['explanation']['intro'])
+                self.assertTrue(lesson['explanation']['sections'])
+                self.assertEqual(len(lesson['animations']), 1)
+                self.assertGreaterEqual(len(lesson['questions']), 3)
+                self.assertLessEqual(sum(q.get('type') == 'multipleChoice' for q in lesson['questions']), 1)
+                self.assertGreaterEqual(sum(q.get('type') != 'multipleChoice' for q in lesson['questions']), 2)
+                for question in lesson['questions']:
+                    self.assertTrue(question['prompt'])
+                    self.assertTrue(question['explanation'])
+                    self.assertGreater(question['marks'], 0)
+                    self.assertTrue(question['scsaFocus'])
+                    if question['type'] == 'multipleChoice':
+                        self.assertIn(question['answer'], range(len(question['options'])))
+                    else:
+                        self.assertTrue(question['answer'])
+
     def test_account_validation_and_login(self):
         invalid = self.client.post('/api/auth/register', json={'email': 'bad', 'password': 'short'})
         self.assertEqual(invalid.status_code, 400)
@@ -85,7 +107,7 @@ class StudyMathsApiTest(unittest.TestCase):
         lesson = self.client.get('/api/lessons/2.3.9').get_json()['lesson']
         self.assertEqual(lesson['interactive']['desmos']['title'], 'Move the tangent point on y = x²')
         question_lesson = self.client.get('/api/lessons/2.3.6').get_json()['lesson']
-        self.assertIn('desmos', question_lesson['questions'][1])
+        self.assertTrue(any(question.get('desmos') for question in question_lesson['questions']))
 
     def test_widget_endpoints(self):
         for path in ('/api/widgets/progress', '/api/widgets/quick-actions'):

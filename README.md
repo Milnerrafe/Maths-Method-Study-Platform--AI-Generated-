@@ -53,6 +53,10 @@ The browser smoke test creates a temporary account, answers a lesson, verifies s
 - The manifest includes the `edge_side_panel` compatibility setting, but Microsoft has deprecated the Edge side panel. It is not a universally supported PWA feature.
 - Right-clicking a lesson or curriculum link opens a Carbon web context menu with Open, Open in new tab, and Copy link actions. This is a web menu, not a native Windows context menu.
 
+## Rich lesson content
+
+Lessons can include transcript-grounded notes, original SCSA-inspired questions, full model explanations, SVG animations, and Desmos calculators. See [docs/CONTENT.md](docs/CONTENT.md) for the transcript index, authoring schema, merge process, and validation commands. Full video transcripts remain in the ignored `server/transcripts/` directory.
+
 ## Curriculum maintenance
 
 The checked-in `server/curriculum.json` is the runtime source of truth. To regenerate it from the supplied PDFs:

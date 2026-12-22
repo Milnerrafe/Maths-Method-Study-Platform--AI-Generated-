@@ -1,12 +1,57 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Button, InlineNotification, Tag } from '@carbon/react';
+import { Button, InlineNotification, Tag, Tile } from '@carbon/react';
 import { ArrowLeft, ArrowRight } from '@carbon/icons-react';
 import { api, jsonOptions } from '../api';
 import { useAuth } from '../AuthContext';
 import VideoPlayer from '../components/VideoPlayer';
 import MathText from '../components/MathText';
+import SvgMathAnimation from '../components/SvgMathAnimation';
 import { InteractiveExample, NextUp, PracticeQuestions, WorkedExample } from '../components/LearningBlocks';
+
+function ExplanationSections({ explanation, lessonCode }) {
+  if (!explanation) return null;
+  const { intro, sections = [] } = explanation;
+  return (
+    <section className="learning-block explanation-section" aria-labelledby={`explanation-${lessonCode}`}>
+      <h2 id={`explanation-${lessonCode}`}>Lesson notes</h2>
+      {intro && <p className="explanation-intro"><MathText text={intro} /></p>}
+      <div className="explanation-sections">
+        {sections.map((section, index) => (
+          <Tile className="explanation-card" key={index}>
+            {section.heading && <h3><MathText text={section.heading} /></h3>}
+            {section.body && <p><MathText text={section.body} /></p>}
+            {section.bullets && section.bullets.length > 0 && (
+              <ul className="explanation-bullets">
+                {section.bullets.map((bullet, bulletIndex) => (
+                  <li key={bulletIndex}><MathText text={bullet} /></li>
+                ))}
+              </ul>
+            )}
+          </Tile>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function LessonAnimations({ animations, lessonCode }) {
+  if (!animations || animations.length === 0) return null;
+  return (
+    <section className="learning-block animations-section" aria-labelledby={`animations-${lessonCode}`}>
+      <h2 id={`animations-${lessonCode}`}>Visualisations</h2>
+      <div className="animations-grid">
+        {animations.map((animation, index) => (
+          <SvgMathAnimation
+            key={animation.title || index}
+            animation={animation}
+            lessonCode={`${lessonCode}-anim-${index}`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function LessonPage() {
   const { code } = useParams();
@@ -113,12 +158,24 @@ export default function LessonPage() {
             <p className="dot-point-label">Syllabus dot point {lesson.code}</p>
             <p className="dot-point-text"><MathText text={lesson.description} /></p>
           </header>
+          {lesson.contentStatus && lesson.contentStatus !== 'transcript_based' && (
+            <InlineNotification
+              kind="info"
+              title="Draft lesson"
+              subtitle={lesson.transcript?.status === 'pending'
+                ? 'The video transcript is still downloading. This draft is syllabus-based and will be reviewed when the transcript is available.'
+                : 'The video is available, but its coverage of this dot point needs review. This draft has not been marked as transcript-based.'}
+              lowContrast
+            />
+          )}
           {saveMessage && <InlineNotification kind="info" title="Progress" subtitle={saveMessage} lowContrast onClose={() => setSaveMessage('')} />}
           <VideoPlayer
             lesson={lesson}
             onProgress={(seconds) => saveProgress('in_progress', { lastPositionSeconds: seconds })}
             onComplete={() => saveProgress('in_progress')}
           />
+          <ExplanationSections explanation={lesson.explanation} lessonCode={lesson.code} />
+          <LessonAnimations animations={lesson.animations} lessonCode={lesson.code} />
           <InteractiveExample example={lesson.interactive} lessonCode={lesson.code} />
           <WorkedExample example={lesson.workedExample} lessonCode={lesson.code} />
           <PracticeQuestions

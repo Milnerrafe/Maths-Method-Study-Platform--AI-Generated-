@@ -213,7 +213,7 @@ LESSON_VIDEO_IDS = {
     '4.3.2': '4xQfcwkDr9M',
     '4.3.3': '5ZCXfxCMnZs',
     '4.3.4': 'ueXB7XUVNUs',
-    '4.3.5': 'nb-yAvL3wSQ',
+    '4.3.5': 'rTPoXiQHI6M',
     '4.3.6': '70JM-26dJfQ',
     '4.3.7': 'nb-yAvL3wSQ',
     '4.3.8': 'nb-yAvL3wSQ',

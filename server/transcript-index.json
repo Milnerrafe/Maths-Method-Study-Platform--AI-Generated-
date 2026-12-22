@@ -1,0 +1,2435 @@
+{
+  "version": 1,
+  "sourcePolicy": "Full transcripts are local ignored files; the curriculum stores original paraphrased content only.",
+  "youtubeApiUsed": false,
+  "entries": [
+    {
+      "videoId": "0GA7gMFNrj8",
+      "title": "Primitive Functions (1 of 2: What is anti-differentiation?)",
+      "lessons": [
+        "3.2.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Primitive Functions (1 of 2- What is anti-differentiation?).srt",
+        "captions": 272,
+        "words": 1628
+      },
+      "transcript": "transcripts/0GA7gMFNrj8.txt"
+    },
+    {
+      "videoId": "0jlrgJrlt_w",
+      "title": "Graphing Straight Lines (1 of 2: Interpreting equations as graphs)",
+      "lessons": [
+        "1.2.2",
+        "1.3.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Straight Lines (1 of 2- Interpreting equations as graphs).srt",
+        "captions": 165,
+        "words": 979
+      },
+      "transcript": "transcripts/0jlrgJrlt_w.txt"
+    },
+    {
+      "videoId": "1-XmMhOIgaA",
+      "title": "Frequency (2 of 2: Finding the Cumulative Frequency and Relative Frequency from Frequency tables)",
+      "lessons": [
+        "3.3.2",
+        "4.2.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Frequency (2 of 2- Finding the Cumulative Frequency and Relative Frequency from Frequency tables).srt",
+        "captions": 111,
+        "words": 716
+      },
+      "transcript": "transcripts/1-XmMhOIgaA.txt"
+    },
+    {
+      "videoId": "16H9vgX0_Mo",
+      "title": "Review of Logarithm Laws",
+      "lessons": [
+        "4.1.2"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Review of Logarithm Laws.srt",
+        "captions": 321,
+        "words": 1985
+      },
+      "transcript": "transcripts/16H9vgX0_Mo.txt"
+    },
+    {
+      "videoId": "1LBXrqQyWE0",
+      "title": "Modifications of Trigonometric Graphs (4 of 5: Horizontal Shift)",
+      "lessons": [
+        "1.3.12"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Modifications of Trigonometric Graphs (4 of 5- Horizontal Shift).srt",
+        "captions": 200,
+        "words": 1409
+      },
+      "transcript": "transcripts/1LBXrqQyWE0.txt"
+    },
+    {
+      "videoId": "1a8d3rWQPhg",
+      "title": "Indefinite Integrals (1 of 3: Simple polynomial examples)",
+      "lessons": [
+        "3.2.2"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Indefinite Integrals (1 of 3- Simple polynomial examples).srt",
+        "captions": 325,
+        "words": 2295
+      },
+      "transcript": "transcripts/1a8d3rWQPhg.txt"
+    },
+    {
+      "videoId": "1aWgEUiGDDU",
+      "title": "Modifications of Trigonometric Graphs (2 of 5: Amplitude)",
+      "lessons": [
+        "1.3.10"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Modifications of Trigonometric Graphs (2 of 5- Amplitude).srt",
+        "captions": 125,
+        "words": 958
+      },
+      "transcript": "transcripts/1aWgEUiGDDU.txt"
+    },
+    {
+      "videoId": "2IiDyfoeD3k",
+      "title": "Conditional Probability & Dot Diagrams",
+      "lessons": [
+        "1.1.15"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Conditional Probability & Dot Diagrams.srt",
+        "captions": 63,
+        "words": 469
+      },
+      "transcript": "transcripts/2IiDyfoeD3k.txt"
+    },
+    {
+      "videoId": "2V5h5gMMVGo",
+      "title": "Introduction to Logarithms (1 of 2: Rethinking Exponentials)",
+      "lessons": [
+        "4.1.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Logarithms (1 of 2- Rethinking Exponentials).srt",
+        "captions": 207,
+        "words": 1512
+      },
+      "transcript": "transcripts/2V5h5gMMVGo.txt"
+    },
+    {
+      "videoId": "2z248Y6Cvbc",
+      "title": "Intro to Geometric Progressions (2 of 3: Algebraic derivation of sum formula)",
+      "lessons": [
+        "2.2.8"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Intro to Geometric Progressions (2 of 3- Algebraic derivation of sum formula).srt",
+        "captions": 233,
+        "words": 1633
+      },
+      "transcript": "transcripts/2z248Y6Cvbc.txt"
+    },
+    {
+      "videoId": "3DOrApDak-Q",
+      "title": "Logarithmic Arithmetic (3 of 3: Using Logs to solve Exponential Equations)",
+      "lessons": [
+        "2.1.7",
+        "4.1.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Logarithmic Arithmetic (3 of 3- Using Logs to solve Exponential Equations).srt",
+        "captions": 150,
+        "words": 1005
+      },
+      "transcript": "transcripts/3DOrApDak-Q.txt"
+    },
+    {
+      "videoId": "3dSta0NHomY",
+      "title": "Modifications of Trigonometric Graphs (1 of 5: Frequency/Period)",
+      "lessons": [
+        "1.3.11"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Modifications of Trigonometric Graphs (1 of 5- Frequency-Period).srt",
+        "captions": 250,
+        "words": 1880
+      },
+      "transcript": "transcripts/3dSta0NHomY.txt"
+    },
+    {
+      "videoId": "3tbjtsmexpQ",
+      "title": "Calculus of Logarithmic Functions (1 of 4: Introduction)",
+      "lessons": [
+        "4.1.9"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Calculus of Logarithmic Functions (1 of 4- Introduction).srt",
+        "captions": 178,
+        "words": 1168
+      },
+      "transcript": "transcripts/3tbjtsmexpQ.txt"
+    },
+    {
+      "videoId": "4_viqcSyc5c",
+      "title": "The Ferris Wheel - Trigonometric Function Model (2 of 3: Adjusting the period)",
+      "lessons": [
+        "1.3.15"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "The Ferris Wheel - Trigonometric Function Model (2 of 3- Adjusting the period).srt",
+        "captions": 272,
+        "words": 1808
+      },
+      "transcript": "transcripts/4_viqcSyc5c.txt"
+    },
+    {
+      "videoId": "4xQfcwkDr9M",
+      "title": "Sample Types (How to pick sampling techniques for particular problems)",
+      "lessons": [
+        "4.3.2"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Sample Types (How to pick sampling techniques for particular problems).srt",
+        "captions": 107,
+        "words": 671
+      },
+      "transcript": "transcripts/4xQfcwkDr9M.txt"
+    },
+    {
+      "videoId": "593arm_0W6g",
+      "title": "Leibniz's Derivative Notation (2 of 3: Finding equation of a tangent)",
+      "lessons": [
+        "2.3.7"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Leibniz's Derivative Notation (2 of 3- Finding equation of a tangent).srt",
+        "captions": 279,
+        "words": 1857
+      },
+      "transcript": "transcripts/593arm_0W6g.txt"
+    },
+    {
+      "videoId": "5Hfz6Y12SvM",
+      "title": "Graphing Techniques Q&A (2 of 3: Vertical transformation example)",
+      "lessons": [
+        "1.2.23"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Techniques Q&A (2 of 3- Vertical transformation example).srt",
+        "captions": 335,
+        "words": 2009
+      },
+      "transcript": "transcripts/5Hfz6Y12SvM.txt"
+    },
+    {
+      "videoId": "5V8V-Q47tPs",
+      "title": "Fractional Indices (1 of 2: Deriving definitions from index laws)",
+      "lessons": [
+        "2.1.2"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Fractional Indices (1 of 2- Deriving definitions from index laws).srt",
+        "captions": 154,
+        "words": 895
+      },
+      "transcript": "transcripts/5V8V-Q47tPs.txt"
+    },
+    {
+      "videoId": "5ZCXfxCMnZs",
+      "title": "Sampling (2 of 5: Introduction to Random Samples and Spreadsheets)",
+      "lessons": [
+        "4.3.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Sampling (2 of 5- Introduction to Random Samples and Spreadsheets).srt",
+        "captions": 222,
+        "words": 1456
+      },
+      "transcript": "transcripts/5ZCXfxCMnZs.txt"
+    },
+    {
+      "videoId": "5a15xwS7rW8",
+      "title": "Introduction to Radians (1 of 3: Comparing measurement systems)",
+      "lessons": [
+        "1.3.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Radians (1 of 3- Comparing measurement systems).srt",
+        "captions": 215,
+        "words": 1414
+      },
+      "transcript": "transcripts/5a15xwS7rW8.txt"
+    },
+    {
+      "videoId": "70JM-26dJfQ",
+      "title": "Introduction to Sampling & Populations (1 of 4: Graphing the sample means)",
+      "lessons": [
+        "4.3.6"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Sampling & Populations (1 of 4- Graphing the sample means).srt",
+        "captions": 111,
+        "words": 730
+      },
+      "transcript": "transcripts/70JM-26dJfQ.txt"
+    },
+    {
+      "videoId": "7OstCuWfV9A",
+      "title": "Graphing Exponentials & Logs (1 of 5: Fundamental graphs)",
+      "lessons": [
+        "2.1.5",
+        "2.1.6"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Exponentials & Logs (1 of 5- Fundamental graphs).srt",
+        "captions": 354,
+        "words": 2458
+      },
+      "transcript": "transcripts/7OstCuWfV9A.txt"
+    },
+    {
+      "videoId": "7fJeIzy6FRU",
+      "title": "Prologue to Calculus (5 of 5: Gradient of the tangent)",
+      "lessons": [
+        "2.3.9"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Prologue to Calculus (5 of 5- Gradient of the tangent).srt",
+        "captions": 347,
+        "words": 2194
+      },
+      "transcript": "transcripts/7fJeIzy6FRU.txt"
+    },
+    {
+      "videoId": "7nTaMJoV2NI",
+      "title": "Calculus of Trigonometric Functions (1 of 2: Using First Principles to find d/dx of sinx)",
+      "lessons": [
+        "3.1.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Calculus of Trigonometric Functions (1 of 2- Using First Principles to find d-dx of sinx).srt",
+        "captions": 343,
+        "words": 2216
+      },
+      "transcript": "transcripts/7nTaMJoV2NI.txt"
+    },
+    {
+      "videoId": "7v_Eu9TXerE",
+      "title": "Expected Value (1 of 2: The $10 Bet)",
+      "lessons": [
+        "3.3.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Expected Value (1 of 2- The $10 Bet).srt",
+        "captions": 411,
+        "words": 2551
+      },
+      "transcript": "transcripts/7v_Eu9TXerE.txt"
+    },
+    {
+      "videoId": "8oSSNUGcM24",
+      "title": "Prologue to Calculus (3 of 5: The difference quotient)",
+      "lessons": [
+        "2.3.1",
+        "2.3.3",
+        "2.3.6",
+        "2.3.10"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Prologue to Calculus (3 of 5- The difference quotient).srt",
+        "captions": 257,
+        "words": 1702
+      },
+      "transcript": "transcripts/8oSSNUGcM24.txt"
+    },
+    {
+      "videoId": "8qatxhYCTew",
+      "title": "Introducing Calculus of Exponential Functions (4 of 6: Simple chain rule examples)",
+      "lessons": [
+        "3.1.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introducing Calculus of Exponential Functions (4 of 6- Simple chain rule examples).srt",
+        "captions": 195,
+        "words": 1214
+      },
+      "transcript": "transcripts/8qatxhYCTew.txt"
+    },
+    {
+      "videoId": "93pwFxoXEg8",
+      "title": "What is the Normal Distribution?",
+      "lessons": [
+        "4.2.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "What is the Normal Distribution?.srt",
+        "captions": 423,
+        "words": 2700
+      },
+      "transcript": "transcripts/93pwFxoXEg8.txt"
+    },
+    {
+      "videoId": "9D8xcMnXKHg",
+      "title": "f(x) = x²(x-1) (4 of 4: Equation of a tangent)",
+      "lessons": [
+        "2.3.17"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "f(x) = x²(x-1) (4 of 4- Equation of a tangent).srt",
+        "captions": 170,
+        "words": 1105
+      },
+      "transcript": "transcripts/9D8xcMnXKHg.txt"
+    },
+    {
+      "videoId": "A4BQ5Ji0w7k",
+      "title": "Binomial Probability (1 of 2: What defines a Binomial Probability question)",
+      "lessons": [
+        "3.3.9",
+        "3.3.10",
+        "3.3.13"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Binomial Probability (1 of 2- What defines a Binomial Probability question).srt",
+        "captions": 159,
+        "words": 1186
+      },
+      "transcript": "transcripts/A4BQ5Ji0w7k.txt"
+    },
+    {
+      "videoId": "AOW3L-QWkHI",
+      "title": "Trigonometric Ratios of Complementary Angles (3 of 3: Constructing a helpful triangle)",
+      "lessons": [
+        "1.3.13"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Trigonometric Ratios of Complementary Angles (3 of 3- Constructing a helpful triangle).srt",
+        "captions": 218,
+        "words": 1261
+      },
+      "transcript": "transcripts/AOW3L-QWkHI.txt"
+    },
+    {
+      "videoId": "AXP_tTlEyUk",
+      "title": "Differentiating Trigonometric Functions (4 of 5: Chain rule examples)",
+      "lessons": [
+        "3.1.9"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Differentiating Trigonometric Functions (4 of 5- Chain rule examples).srt",
+        "captions": 119,
+        "words": 846
+      },
+      "transcript": "transcripts/AXP_tTlEyUk.txt"
+    },
+    {
+      "videoId": "BBwaOmq1osM",
+      "title": "Probability (Outlining the Formula for calculating the probability of an event occuring)",
+      "lessons": [
+        "1.1.8"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Probability (Outlining the Formula for calculating the probability of an event occuring).srt",
+        "captions": 218,
+        "words": 1604
+      },
+      "transcript": "transcripts/BBwaOmq1osM.txt"
+    },
+    {
+      "videoId": "CRM-714YSdc",
+      "title": "Probability Overview (summary of concepts & tools)",
+      "lessons": [
+        "1.1.7"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Probability Overview (summary of concepts & tools).srt",
+        "captions": 170,
+        "words": 1235
+      },
+      "transcript": "transcripts/CRM-714YSdc.txt"
+    },
+    {
+      "videoId": "DEapEOdZJbQ",
+      "title": "Trigonometry in Right Triangles (1 of 5: Reviewing the ratios)",
+      "lessons": [
+        "1.3.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Trigonometry in Right Triangles (1 of 5- Reviewing the ratios).srt",
+        "captions": 366,
+        "words": 2272
+      },
+      "transcript": "transcripts/DEapEOdZJbQ.txt"
+    },
+    {
+      "videoId": "DUt0v_BZpFc",
+      "title": "Modifying Statistical Scale & Origin (1 of 2: Summary)",
+      "lessons": [
+        "3.3.7",
+        "4.2.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Modifying Statistical Scale & Origin (1 of 2- Summary).srt",
+        "captions": 221,
+        "words": 1305
+      },
+      "transcript": "transcripts/DUt0v_BZpFc.txt"
+    },
+    {
+      "videoId": "ELVIeTjlW-A",
+      "title": "Introduction to Arithmetic Progressions (1 of 2: Pattern & Formula)",
+      "lessons": [
+        "2.2.2"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Arithmetic Progressions (1 of 2- Pattern & Formula).srt",
+        "captions": 198,
+        "words": 1479
+      },
+      "transcript": "transcripts/ELVIeTjlW-A.txt"
+    },
+    {
+      "videoId": "Eat4P1mFxfs",
+      "title": "Introduction to Variance (3 of 3: Defining the formula)",
+      "lessons": [
+        "3.3.6"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Variance (3 of 3- Defining the formula).srt",
+        "captions": 323,
+        "words": 2387
+      },
+      "transcript": "transcripts/Eat4P1mFxfs.txt"
+    },
+    {
+      "videoId": "EwZcwr_OPxA",
+      "title": "Domain and Range (1 of 2: Introduction)",
+      "lessons": [
+        "1.2.20"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Domain and Range (1 of 2- Introduction).srt",
+        "captions": 284,
+        "words": 1880
+      },
+      "transcript": "transcripts/EwZcwr_OPxA.txt"
+    },
+    {
+      "videoId": "FRQNRr4BfnI",
+      "title": "Trigonometry on the Unit Circle (2 of 3: Full redefinition)",
+      "lessons": [
+        "1.3.7"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Trigonometry on the Unit Circle (2 of 3- Full redefinition).srt",
+        "captions": 258,
+        "words": 1363
+      },
+      "transcript": "transcripts/FRQNRr4BfnI.txt"
+    },
+    {
+      "videoId": "Gp5EDpCrUAM",
+      "title": "Leibniz's Derivative Notation (1 of 3: Overview)",
+      "lessons": [
+        "3.1.10"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Leibniz's Derivative Notation (1 of 3- Overview).srt",
+        "captions": 371,
+        "words": 2372
+      },
+      "transcript": "transcripts/Gp5EDpCrUAM.txt"
+    },
+    {
+      "videoId": "HZoHarCLnao",
+      "title": "What are Continuous Random Variables? (1 of 3: Relation to discrete data)",
+      "lessons": [
+        "4.2.2"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "What are Continuous Random Variables? (1 of 3- Relation to discrete data).srt",
+        "captions": 319,
+        "words": 2176
+      },
+      "transcript": "transcripts/HZoHarCLnao.txt"
+    },
+    {
+      "videoId": "I0iT3WUNMp4",
+      "title": "Solving Trigonometric Equations with the Unit Circle",
+      "lessons": [
+        "1.3.16"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Solving Trigonometric Equations with the Unit Circle.srt",
+        "captions": 140,
+        "words": 786
+      },
+      "transcript": "transcripts/I0iT3WUNMp4.txt"
+    },
+    {
+      "videoId": "I0qxOtGUjmA",
+      "title": "Calculus of Logarithmic Functions (2 of 4: Establishing the derivative of ln x)",
+      "lessons": [
+        "4.1.10",
+        "4.1.11"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Calculus of Logarithmic Functions (2 of 4- Establishing the derivative of ln x).srt",
+        "captions": 202,
+        "words": 1315
+      },
+      "transcript": "transcripts/I0qxOtGUjmA.txt"
+    },
+    {
+      "videoId": "ILRrqghJzdE",
+      "title": "Trigonometry on the Unit Circle (1 of 3: Introduction)",
+      "lessons": [
+        "1.3.2"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Trigonometry on the Unit Circle (1 of 3- Introduction).srt",
+        "captions": 287,
+        "words": 1671
+      },
+      "transcript": "transcripts/ILRrqghJzdE.txt"
+    },
+    {
+      "videoId": "Ia_L0Nnjn6g",
+      "title": "Introduction to Sampling & Populations (1 of 4: Why samples?)",
+      "lessons": [
+        "4.3.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Sampling & Populations (1 of 4- Why samples?).srt",
+        "captions": 221,
+        "words": 1566
+      },
+      "transcript": "transcripts/Ia_L0Nnjn6g.txt"
+    },
+    {
+      "videoId": "JB8DJOfMEMs",
+      "title": "Prologue to Calculus (2 of 5: How can we measure more accurately?)",
+      "lessons": [
+        "2.3.2"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Prologue to Calculus (2 of 5- How can we measure more accurately?).srt",
+        "captions": 296,
+        "words": 1931
+      },
+      "transcript": "transcripts/JB8DJOfMEMs.txt"
+    },
+    {
+      "videoId": "JVLLFfNmX6E",
+      "title": "Integrals & Logarithmic Functions (1 of 2: Deriving the results)",
+      "lessons": [
+        "4.1.12"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Integrals & Logarithmic Functions (1 of 2- Deriving the results).srt",
+        "captions": 265,
+        "words": 1601
+      },
+      "transcript": "transcripts/JVLLFfNmX6E.txt"
+    },
+    {
+      "videoId": "JkHrXvco36I",
+      "title": "Index Laws / \"Shortcuts\" (1 of 3: Multiplication & Division)",
+      "lessons": [
+        "2.1.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Index Laws - \"Shortcuts\" (1 of 3- Multiplication & Division).srt",
+        "captions": 150,
+        "words": 1091
+      },
+      "transcript": "transcripts/JkHrXvco36I.txt"
+    },
+    {
+      "videoId": "KFrmwThf2Vk",
+      "title": "Binomial Probability (2 of 2: Further Example & General Case)",
+      "lessons": [
+        "3.3.11",
+        "3.3.15"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Binomial Probability (2 of 2- Further Example & General Case).srt",
+        "captions": 186,
+        "words": 1353
+      },
+      "transcript": "transcripts/KFrmwThf2Vk.txt"
+    },
+    {
+      "videoId": "KK0okXH4XDE",
+      "title": "Graphing Quadratics Equations (2 of 6: Summary of basic features)",
+      "lessons": [
+        "1.2.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Quadratics Equations (2 of 6- Summary of basic features).srt",
+        "captions": 264,
+        "words": 1690
+      },
+      "transcript": "transcripts/KK0okXH4XDE.txt"
+    },
+    {
+      "videoId": "Kf6vht0-Boc",
+      "title": "Conditional Probability (1 of 4: Establishing foundations)",
+      "lessons": [
+        "1.1.11"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Conditional Probability (1 of 4- Establishing foundations).srt",
+        "captions": 255,
+        "words": 1838
+      },
+      "transcript": "transcripts/Kf6vht0-Boc.txt"
+    },
+    {
+      "videoId": "Kk_xbdffrkM",
+      "title": "Anti-Differentiation: Polynomial Functions",
+      "lessons": [
+        "2.3.22",
+        "3.2.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Anti-Differentiation- Polynomial Functions.srt",
+        "captions": 292,
+        "words": 1677
+      },
+      "transcript": "transcripts/Kk_xbdffrkM.txt"
+    },
+    {
+      "videoId": "KtQwEHZaiO4",
+      "title": "Differentiating Exponential Functions (1 of 2: Reviewing simple derivatives)",
+      "lessons": [
+        "3.1.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Differentiating Exponential Functions (1 of 2- Reviewing simple derivatives).srt",
+        "captions": 344,
+        "words": 2168
+      },
+      "transcript": "transcripts/KtQwEHZaiO4.txt"
+    },
+    {
+      "videoId": "LZXM6nSCFA4",
+      "title": "Integrating Trigonometric Functions (2 of 4: Establishing basic results)",
+      "lessons": [
+        "3.2.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Integrating Trigonometric Functions (2 of 4- Establishing basic results).srt",
+        "captions": 295,
+        "words": 1768
+      },
+      "transcript": "transcripts/LZXM6nSCFA4.txt"
+    },
+    {
+      "videoId": "Lkom2Q13SaQ",
+      "title": "Discrete Random Variables (1 of 3: Introduction)",
+      "lessons": [
+        "3.3.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Discrete Random Variables (1 of 3- Introduction).srt",
+        "captions": 309,
+        "words": 2163
+      },
+      "transcript": "transcripts/Lkom2Q13SaQ.txt"
+    },
+    {
+      "videoId": "MBF4ImobQzE",
+      "title": "Binomial Probability: Defective shirts in a box",
+      "lessons": [
+        "3.3.14"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Binomial Probability- Defective shirts in a box.srt",
+        "captions": 228,
+        "words": 1369
+      },
+      "transcript": "transcripts/MBF4ImobQzE.txt"
+    },
+    {
+      "videoId": "MEAwyRUsX2o",
+      "title": "Introduction to Logarithms (2 of 2: Numerical examples)",
+      "lessons": [
+        "4.1.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Logarithms (2 of 2- Numerical examples).srt",
+        "captions": 85,
+        "words": 606
+      },
+      "transcript": "transcripts/MEAwyRUsX2o.txt"
+    },
+    {
+      "videoId": "Ma8v8fiAgDg",
+      "title": "Calculus of Exponential Functions (2 of 4: The importance of 2.718...)",
+      "lessons": [
+        "3.1.2"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Calculus of Exponential Functions (2 of 4- The importance of 2.718...).srt",
+        "captions": 255,
+        "words": 1613
+      },
+      "transcript": "transcripts/Ma8v8fiAgDg.txt"
+    },
+    {
+      "videoId": "MnZfIhVBys8",
+      "title": "Power Rule for Differentiation (1 of 4: Conjecture)",
+      "lessons": [
+        "2.3.13"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Power Rule for Differentiation (1 of 4- Conjecture).srt",
+        "captions": 274,
+        "words": 1804
+      },
+      "transcript": "transcripts/MnZfIhVBys8.txt"
+    },
+    {
+      "videoId": "NFv6-1oI5LE",
+      "title": "The Hyperbola (2 of 2: Understanding the graph & its behaviour)",
+      "lessons": [
+        "1.2.10"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "The Hyperbola (2 of 2- Understanding the graph & its behaviour).srt",
+        "captions": 362,
+        "words": 2163
+      },
+      "transcript": "transcripts/NFv6-1oI5LE.txt"
+    },
+    {
+      "videoId": "NRSmIE5MMBQ",
+      "title": "Prologue to Calculus (1 of 5: How fast did Usain Bolt run?)",
+      "lessons": [
+        "2.3.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Prologue to Calculus (1 of 5- How fast did Usain Bolt run?).srt",
+        "captions": 189,
+        "words": 1257
+      },
+      "transcript": "transcripts/NRSmIE5MMBQ.txt"
+    },
+    {
+      "videoId": "Nhi3KciPGO8",
+      "title": "Independent Events (2 of 2: Overlapping situations)",
+      "lessons": [
+        "1.1.14"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Independent Events (2 of 2- Overlapping situations).srt",
+        "captions": 342,
+        "words": 2152
+      },
+      "transcript": "transcripts/Nhi3KciPGO8.txt"
+    },
+    {
+      "videoId": "OJEwU7YnAE8",
+      "title": "Circular Measure: Arc Length, Sector & Segment Area Formulas",
+      "lessons": [
+        "1.3.6"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Circular Measure- Arc Length, Sector & Segment Area Formulas.srt",
+        "captions": 345,
+        "words": 2257
+      },
+      "transcript": "transcripts/OJEwU7YnAE8.txt"
+    },
+    {
+      "videoId": "Of1lkx9IXu4",
+      "title": "Graphing Stationary Points (1 of 3: Using the first derivative)",
+      "lessons": [
+        "3.1.15"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Stationary Points (1 of 3- Using the first derivative).srt",
+        "captions": 249,
+        "words": 1702
+      },
+      "transcript": "transcripts/Of1lkx9IXu4.txt"
+    },
+    {
+      "videoId": "OwXDlwFpwhw",
+      "title": "Introduction to Functions (1 of 2: Unpacking the definition)",
+      "lessons": [
+        "1.2.19"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Functions (1 of 2- Unpacking the definition).srt",
+        "captions": 154,
+        "words": 985
+      },
+      "transcript": "transcripts/OwXDlwFpwhw.txt"
+    },
+    {
+      "videoId": "P8bzkynq9oY",
+      "title": "Estimating Quantities from Relative Frequency",
+      "lessons": [
+        "1.1.10"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Estimating Quantities from Relative Frequency.srt",
+        "captions": 366,
+        "words": 2211
+      },
+      "transcript": "transcripts/P8bzkynq9oY.txt"
+    },
+    {
+      "videoId": "PghX8aiFZZY",
+      "title": "Graphing a Logarithmic Function - example test question",
+      "lessons": [
+        "4.1.14"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing a Logarithmic Function - example test question.srt",
+        "captions": 182,
+        "words": 1233
+      },
+      "transcript": "transcripts/PghX8aiFZZY.txt"
+    },
+    {
+      "videoId": "QAS2VRMmmA4",
+      "title": "Probability (Introduction to Probability and Defining Probability's 'language')",
+      "lessons": [
+        "1.1.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Probability (Introduction to Probability and Defining Probability's 'language').srt",
+        "captions": 174,
+        "words": 1208
+      },
+      "transcript": "transcripts/QAS2VRMmmA4.txt"
+    },
+    {
+      "videoId": "QVhrqwmPXxw",
+      "title": "Introduction to Binomial Theorem (1 of 3: Coefficients & Pascal's Triangle)",
+      "lessons": [
+        "1.1.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Binomial Theorem (1 of 3- Coefficients & Pascal's Triangle).srt",
+        "captions": 262,
+        "words": 1888
+      },
+      "transcript": "transcripts/QVhrqwmPXxw.txt"
+    },
+    {
+      "videoId": "QsWz8eC5G90",
+      "title": "Graphing Parabolas (working with general quadratic equations)",
+      "lessons": [
+        "1.2.8"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Parabolas (working with general quadratic equations).srt",
+        "captions": 262,
+        "words": 1543
+      },
+      "transcript": "transcripts/QsWz8eC5G90.txt"
+    },
+    {
+      "videoId": "RA9hcWcwzk4",
+      "title": "Primitive Functions (1 of 4: Introduction and rules of Anti-Differentiation)",
+      "lessons": [
+        "3.2.6"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Primitive Functions (1 of 4- Introduction and rules of Anti-Differentiation).srt",
+        "captions": 301,
+        "words": 2150
+      },
+      "transcript": "transcripts/RA9hcWcwzk4.txt"
+    },
+    {
+      "videoId": "Rmf0kgtNsxA",
+      "title": "The Second Derivative (1 of 3: Investigating a pandemic curve)",
+      "lessons": [
+        "3.1.11"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "The Second Derivative (1 of 3- Investigating a pandemic curve).srt",
+        "captions": 166,
+        "words": 1090
+      },
+      "transcript": "transcripts/Rmf0kgtNsxA.txt"
+    },
+    {
+      "videoId": "SNg4t5a7VOc",
+      "title": "Differentiating Logarithmic Functions (4 of 4: Further examples)",
+      "lessons": [
+        "4.1.13"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Differentiating Logarithmic Functions (4 of 4- Further examples).srt",
+        "captions": 382,
+        "words": 2474
+      },
+      "transcript": "transcripts/SNg4t5a7VOc.txt"
+    },
+    {
+      "videoId": "SRjLMIbV7fk",
+      "title": "Conditional Probability (4 of 7: Using formal condition notation)",
+      "lessons": [
+        "1.1.12"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Conditional Probability (4 of 7- Using formal condition notation).srt",
+        "captions": 209,
+        "words": 1545
+      },
+      "transcript": "transcripts/SRjLMIbV7fk.txt"
+    },
+    {
+      "videoId": "SaJpsnvXJgk",
+      "title": "Fundamental Theorem of Calculus (3 of 5: Relating derivatives & integrals)",
+      "lessons": [
+        "3.2.16"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Fundamental Theorem of Calculus (3 of 5- Relating derivatives & integrals).srt",
+        "captions": 207,
+        "words": 1388
+      },
+      "transcript": "transcripts/SaJpsnvXJgk.txt"
+    },
+    {
+      "videoId": "TEOW-9vEnXQ",
+      "title": "Introduction to Sampling & Populations (2 of 4: Distribution of Sample Means)",
+      "lessons": [
+        "4.3.10"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Sampling & Populations (2 of 4- Distribution of Sample Means).srt",
+        "captions": 342,
+        "words": 2105
+      },
+      "transcript": "transcripts/TEOW-9vEnXQ.txt"
+    },
+    {
+      "videoId": "TGI74Tg9hYc",
+      "title": "Graphing Quadratics Equations (6 of 6: Locating the vertex)",
+      "lessons": [
+        "1.2.7"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Quadratics Equations (6 of 6- Locating the vertex).srt",
+        "captions": 223,
+        "words": 1374
+      },
+      "transcript": "transcripts/TGI74Tg9hYc.txt"
+    },
+    {
+      "videoId": "TiFKXbs5bEo",
+      "title": "Discrete Random Variables (3 of 3: Example question)",
+      "lessons": [
+        "3.3.8"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Discrete Random Variables (3 of 3- Example question).srt",
+        "captions": 267,
+        "words": 1779
+      },
+      "transcript": "transcripts/TiFKXbs5bEo.txt"
+    },
+    {
+      "videoId": "U_gpNS8bsLc",
+      "title": "Introducing Calculus of Exponential Functions (3 of 6: Using the uniqueness of e)",
+      "lessons": [
+        "3.1.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introducing Calculus of Exponential Functions (3 of 6- Using the uniqueness of e).srt",
+        "captions": 230,
+        "words": 1503
+      },
+      "transcript": "transcripts/U_gpNS8bsLc.txt"
+    },
+    {
+      "videoId": "Ul4nl1S968E",
+      "title": "Introduction to Combinations (Unordered Selections)",
+      "lessons": [
+        "1.1.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Combinations (Unordered Selections).srt",
+        "captions": 205,
+        "words": 1481
+      },
+      "transcript": "transcripts/Ul4nl1S968E.txt"
+    },
+    {
+      "videoId": "UmWIZQkTp9k",
+      "title": "Integration by Substitution (1 of 2: Indefinite integrals)",
+      "lessons": [
+        "3.2.7"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Integration by Substitution (1 of 2- Indefinite integrals).srt",
+        "captions": 203,
+        "words": 1509
+      },
+      "transcript": "transcripts/UmWIZQkTp9k.txt"
+    },
+    {
+      "videoId": "UyM3qudctYs",
+      "title": "Areas by Integration (3 of 6: Curve enclosing multiple regions)",
+      "lessons": [
+        "3.2.20"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Areas by Integration (3 of 6- Curve enclosing multiple regions).srt",
+        "captions": 332,
+        "words": 2322
+      },
+      "transcript": "transcripts/UyM3qudctYs.txt"
+    },
+    {
+      "videoId": "VSl6kIxQmlM",
+      "title": "Fundamental Theorem of Calculus (4 of 5: Basic examples)",
+      "lessons": [
+        "3.2.17"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Fundamental Theorem of Calculus (4 of 5- Basic examples).srt",
+        "captions": 255,
+        "words": 1775
+      },
+      "transcript": "transcripts/VSl6kIxQmlM.txt"
+    },
+    {
+      "videoId": "VmfPVNoQgEE",
+      "title": "Indices, Exponents & Powers",
+      "lessons": [
+        "2.1.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Indices, Exponents & Powers.srt",
+        "captions": 65,
+        "words": 415
+      },
+      "transcript": "transcripts/VmfPVNoQgEE.txt"
+    },
+    {
+      "videoId": "Vq4U8E0pXvo",
+      "title": "Derivatives of Motion (1 of 3: What does each derivative signify?)",
+      "lessons": [
+        "2.3.8",
+        "2.3.16",
+        "2.3.19"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Derivatives of Motion (1 of 3- What does each derivative signify?).srt",
+        "captions": 386,
+        "words": 2445
+      },
+      "transcript": "transcripts/Vq4U8E0pXvo.txt"
+    },
+    {
+      "videoId": "W5An0dfd7gM",
+      "title": "Fundamental Theorem of Calculus (2 of 5: Areas under curves)",
+      "lessons": [
+        "3.2.11",
+        "3.2.15"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Fundamental Theorem of Calculus (2 of 5- Areas under curves).srt",
+        "captions": 314,
+        "words": 2129
+      },
+      "transcript": "transcripts/W5An0dfd7gM.txt"
+    },
+    {
+      "videoId": "WEVLoks9j_o",
+      "title": "Graphing Cubic Functions (4 of 4: Geometric features)",
+      "lessons": [
+        "1.2.14"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Cubic Functions (4 of 4- Geometric features).srt",
+        "captions": 294,
+        "words": 1881
+      },
+      "transcript": "transcripts/WEVLoks9j_o.txt"
+    },
+    {
+      "videoId": "WhIoGlTKwb0",
+      "title": "Sequences & Series Overview (2 of 4: Arithmetic progressions)",
+      "lessons": [
+        "2.2.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Sequences & Series Overview (2 of 4- Arithmetic progressions).srt",
+        "captions": 292,
+        "words": 1889
+      },
+      "transcript": "transcripts/WhIoGlTKwb0.txt"
+    },
+    {
+      "videoId": "X61JFyyDvG4",
+      "title": "Trigonometric Equation with Compound Angle (1 of 2: Using identities)",
+      "lessons": [
+        "1.3.14"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Trigonometric Equation with Compound Angle (1 of 2- Using identities).srt",
+        "captions": 381,
+        "words": 2624
+      },
+      "transcript": "transcripts/X61JFyyDvG4.txt"
+    },
+    {
+      "videoId": "X_2qm7n76lw",
+      "title": "Graphing Quadratics Equations (3 of 6: x & y-intercepts)",
+      "lessons": [
+        "1.2.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Quadratics Equations (3 of 6- x & y-intercepts).srt",
+        "captions": 232,
+        "words": 1530
+      },
+      "transcript": "transcripts/X_2qm7n76lw.txt"
+    },
+    {
+      "videoId": "XlemAkVfGeI",
+      "title": "Present & Future Value (1 of 3: Establishing the geometric series)",
+      "lessons": [
+        "2.2.9"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Present & Future Value (1 of 3- Establishing the geometric series).srt",
+        "captions": 332,
+        "words": 2162
+      },
+      "transcript": "transcripts/XlemAkVfGeI.txt"
+    },
+    {
+      "videoId": "YEUKESyfcLk",
+      "title": "Completing the Square (2 of 2: The Quadratic Formula)",
+      "lessons": [
+        "1.2.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Completing the Square (2 of 2- The Quadratic Formula).srt",
+        "captions": 172,
+        "words": 1112
+      },
+      "transcript": "transcripts/YEUKESyfcLk.txt"
+    },
+    {
+      "videoId": "YFWoj_JrwnM",
+      "title": "Scientific Notation (2 of 3): Review of Significant Figures",
+      "lessons": [
+        "2.1.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Scientific Notation (2 of 3)- Review of Significant Figures.srt",
+        "captions": 177,
+        "words": 1007
+      },
+      "transcript": "transcripts/YFWoj_JrwnM.txt"
+    },
+    {
+      "videoId": "YN5qlkbsGg0",
+      "title": "Exact Values (3 of 4: Using the unit circle for trigonometry)",
+      "lessons": [
+        "1.3.8"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Exact Values (3 of 4- Using the unit circle for trigonometry).srt",
+        "captions": 208,
+        "words": 1329
+      },
+      "transcript": "transcripts/YN5qlkbsGg0.txt"
+    },
+    {
+      "videoId": "Z4tXgDDgOII",
+      "title": "The Sine Rule (1 of 2: Introduction through example)",
+      "lessons": [
+        "1.3.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "The Sine Rule (1 of 2- Introduction through example).srt",
+        "captions": 172,
+        "words": 995
+      },
+      "transcript": "transcripts/Z4tXgDDgOII.txt"
+    },
+    {
+      "videoId": "ZZaUO_35hdk",
+      "title": "Sum of an Arithmetic Progression (1 of 5: Visual derivation of formula)",
+      "lessons": [
+        "2.2.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Sum of an Arithmetic Progression (1 of 5- Visual derivation of formula).srt",
+        "captions": 201,
+        "words": 1365
+      },
+      "transcript": "transcripts/ZZaUO_35hdk.txt"
+    },
+    {
+      "videoId": "Zgu6uZysGO0",
+      "title": "Integrating Exponential Functions (Basics)",
+      "lessons": [
+        "3.2.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Integrating Exponential Functions (Basics).srt",
+        "captions": 257,
+        "words": 1652
+      },
+      "transcript": "transcripts/Zgu6uZysGO0.txt"
+    },
+    {
+      "videoId": "_4JCnX5zbr0",
+      "title": "Graphing Cubic Functions (1 of 4: Considering y = x³)",
+      "lessons": [
+        "1.2.12"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Cubic Functions (1 of 4- Considering y = x³).srt",
+        "captions": 367,
+        "words": 2390
+      },
+      "transcript": "transcripts/_4JCnX5zbr0.txt"
+    },
+    {
+      "videoId": "aCvtSuFQYnY",
+      "title": "Probability Fundamentals (2 of 2: The Addition Rule, Complements)",
+      "lessons": [
+        "1.1.9"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Probability Fundamentals (2 of 2- The Addition Rule, Complements).srt",
+        "captions": 126,
+        "words": 854
+      },
+      "transcript": "transcripts/aCvtSuFQYnY.txt"
+    },
+    {
+      "videoId": "aYN_aZ2fTc4",
+      "title": "Circle Equations (1 of 3: Starter questions)",
+      "lessons": [
+        "1.2.17"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Circle Equations (1 of 3- Starter questions).srt",
+        "captions": 255,
+        "words": 1659
+      },
+      "transcript": "transcripts/aYN_aZ2fTc4.txt"
+    },
+    {
+      "videoId": "adZAMXaLC5A",
+      "title": "Geometry of the Derivatives (4 of 6: Determining max/min with second derivative)",
+      "lessons": [
+        "3.1.14"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Geometry of the Derivatives (4 of 6- Determining max-min with second derivative).srt",
+        "captions": 189,
+        "words": 1153
+      },
+      "transcript": "transcripts/adZAMXaLC5A.txt"
+    },
+    {
+      "videoId": "afusinDRvc0",
+      "title": "Integrating Normal Distribution with Technology (1 of 2: One-sided inequality)",
+      "lessons": [
+        "4.2.7"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Integrating Normal Distribution with Technology (1 of 2- One-sided inequality).srt",
+        "captions": 315,
+        "words": 2244
+      },
+      "transcript": "transcripts/afusinDRvc0.txt"
+    },
+    {
+      "videoId": "c8W9_iaERnU",
+      "title": "Areas by Integration (1 of 6: Basic area under curve)",
+      "lessons": [
+        "3.2.10",
+        "3.2.12",
+        "3.2.19"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Areas by Integration (1 of 6- Basic area under curve).srt",
+        "captions": 335,
+        "words": 2321
+      },
+      "transcript": "transcripts/c8W9_iaERnU.txt"
+    },
+    {
+      "videoId": "c9URwvkvcC0",
+      "title": "Inverse Variation (1 of 4: Quick questions)",
+      "lessons": [
+        "1.2.9"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Inverse Variation (1 of 4- Quick questions).srt",
+        "captions": 141,
+        "words": 932
+      },
+      "transcript": "transcripts/c9URwvkvcC0.txt"
+    },
+    {
+      "videoId": "cCUk5kLBXVc",
+      "title": "Leibniz's Derivative Notation (3 of 3: Introducing the chain rule)",
+      "lessons": [
+        "3.1.8"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Leibniz's Derivative Notation (3 of 3- Introducing the chain rule).srt",
+        "captions": 320,
+        "words": 2012
+      },
+      "transcript": "transcripts/cCUk5kLBXVc.txt"
+    },
+    {
+      "videoId": "dmOVijQv5OE",
+      "title": "Functions & Relations (2 of 2: Vertical Line Test)",
+      "lessons": [
+        "1.2.24"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Functions & Relations (2 of 2- Vertical Line Test).srt",
+        "captions": 194,
+        "words": 1128
+      },
+      "transcript": "transcripts/dmOVijQv5OE.txt"
+    },
+    {
+      "videoId": "e5tF_17rjqs",
+      "title": "Understanding Integration (2 of 2: Signed area)",
+      "lessons": [
+        "3.2.13"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Understanding Integration (2 of 2- Signed area).srt",
+        "captions": 332,
+        "words": 2044
+      },
+      "transcript": "transcripts/e5tF_17rjqs.txt"
+    },
+    {
+      "videoId": "eDhdho01QWc",
+      "title": "Graphing Powers of Functions (1 of 4: Understanding square root behaviour)",
+      "lessons": [
+        "1.2.11"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Powers of Functions (1 of 4- Understanding square root behaviour).srt",
+        "captions": 254,
+        "words": 1811
+      },
+      "transcript": "transcripts/eDhdho01QWc.txt"
+    },
+    {
+      "videoId": "eJWdGwoXwzc",
+      "title": "Sign of the Derivative (6 of 7: Locating stationary points)",
+      "lessons": [
+        "2.3.20"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Sign of the Derivative (6 of 7- Locating stationary points).srt",
+        "captions": 203,
+        "words": 1347
+      },
+      "transcript": "transcripts/eJWdGwoXwzc.txt"
+    },
+    {
+      "videoId": "fLixH0ulQNE",
+      "title": "Derivatives of Motion (2 of 3: Graphs for displacement, velocity & acceleration)",
+      "lessons": [
+        "2.3.18",
+        "3.1.12"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Derivatives of Motion (2 of 3- Graphs for displacement, velocity & acceleration).srt",
+        "captions": 316,
+        "words": 2006
+      },
+      "transcript": "transcripts/fLixH0ulQNE.txt"
+    },
+    {
+      "videoId": "fQ50T0yvmmw",
+      "title": "Solving Simple Logarithmic Equations",
+      "lessons": [
+        "4.1.7"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Solving Simple Logarithmic Equations.srt",
+        "captions": 77,
+        "words": 500
+      },
+      "transcript": "transcripts/fQ50T0yvmmw.txt"
+    },
+    {
+      "videoId": "gAFSnrEFYHc",
+      "title": "Properties of Definite Integrals (3 of 4: Addition)",
+      "lessons": [
+        "3.2.14"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Properties of Definite Integrals (3 of 4- Addition).srt",
+        "captions": 284,
+        "words": 1752
+      },
+      "transcript": "transcripts/gAFSnrEFYHc.txt"
+    },
+    {
+      "videoId": "gAi27KJGvHI",
+      "title": "Worked Probability Questions (1 of 3: Venn diagram)",
+      "lessons": [
+        "1.1.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Worked Probability Questions (1 of 3- Venn diagram).srt",
+        "captions": 212,
+        "words": 1457
+      },
+      "transcript": "transcripts/gAi27KJGvHI.txt"
+    },
+    {
+      "videoId": "hGeoqx7mLmA",
+      "title": "Power Rule for Differentiation (3 of 4: Derivation of rule)",
+      "lessons": [
+        "2.3.12",
+        "2.3.15"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Power Rule for Differentiation (3 of 4- Derivation of rule).srt",
+        "captions": 303,
+        "words": 2012
+      },
+      "transcript": "transcripts/hGeoqx7mLmA.txt"
+    },
+    {
+      "videoId": "hm_G0_NkM8w",
+      "title": "Two ways to integrate acceleration into velocity",
+      "lessons": [
+        "3.2.18",
+        "3.2.21",
+        "3.2.22"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Two ways to integrate acceleration into velocity.srt",
+        "captions": 263,
+        "words": 1822
+      },
+      "transcript": "transcripts/hm_G0_NkM8w.txt"
+    },
+    {
+      "videoId": "hqvh7T7Y51w",
+      "title": "Expected Value (2 of 2: Non-uniform probability distributions)",
+      "lessons": [
+        "3.3.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Expected Value (2 of 2- Non-uniform probability distributions).srt",
+        "captions": 287,
+        "words": 2094
+      },
+      "transcript": "transcripts/hqvh7T7Y51w.txt"
+    },
+    {
+      "videoId": "i4g1krYYIFE",
+      "title": "Introduction to Functions",
+      "lessons": [
+        "1.2.21"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Functions.srt",
+        "captions": 344,
+        "words": 2672
+      },
+      "transcript": "transcripts/i4g1krYYIFE.txt"
+    },
+    {
+      "videoId": "iETWPV2ui4Y",
+      "title": "Binomial Probability (2 of 2: Some Examples of Binomial Probability Questions)",
+      "lessons": [
+        "3.3.12",
+        "3.3.16"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Binomial Probability (2 of 2- Some Examples of Binomial Probability Questions).srt",
+        "captions": 311,
+        "words": 1898
+      },
+      "transcript": "transcripts/iETWPV2ui4Y.txt"
+    },
+    {
+      "videoId": "iEuE-x7B4zE",
+      "title": "What is Optimisation? (6 of 6: Finding the minimum)",
+      "lessons": [
+        "3.1.16"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "What is Optimisation? (6 of 6- Finding the minimum).srt",
+        "captions": 169,
+        "words": 1104
+      },
+      "transcript": "transcripts/iEuE-x7B4zE.txt"
+    },
+    {
+      "videoId": "intYIosyC7k",
+      "title": "Primitive Functions (2 of 4: Importance of the Constant Term in Anti-Differentiation)",
+      "lessons": [
+        "3.2.8"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Primitive Functions (2 of 4- Importance of the Constant Term in Anti-Differentiation).srt",
+        "captions": 248,
+        "words": 1840
+      },
+      "transcript": "transcripts/intYIosyC7k.txt"
+    },
+    {
+      "videoId": "jGb5qtdbuc4",
+      "title": "Series & Sequences Introduction (2 of 3: Ways to define a sequence)",
+      "lessons": [
+        "2.2.6"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Series & Sequences Introduction (2 of 3- Ways to define a sequence).srt",
+        "captions": 309,
+        "words": 2041
+      },
+      "transcript": "transcripts/jGb5qtdbuc4.txt"
+    },
+    {
+      "videoId": "jiY5jInyrfo",
+      "title": "Cubic Curve Sketching (2 of 2: Using Regions outlined by the Factor Lines to assist with Graphing)",
+      "lessons": [
+        "1.2.15",
+        "1.2.16"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Cubic Curve Sketching (2 of 2- Using Regions outlined by the Factor Lines to assist with Graphing).srt",
+        "captions": 311,
+        "words": 1961
+      },
+      "transcript": "transcripts/jiY5jInyrfo.txt"
+    },
+    {
+      "videoId": "jv3pW32krDI",
+      "title": "Sketching Linear Graphs (1 of 2: Understanding the Variables)",
+      "lessons": [
+        "1.2.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Sketching Linear Graphs (1 of 2- Understanding the Variables).srt",
+        "captions": 228,
+        "words": 1542
+      },
+      "transcript": "transcripts/jv3pW32krDI.txt"
+    },
+    {
+      "videoId": "kFOL5PtUxY0",
+      "title": "Discrete Random Variables (2 of 3: Considering similar distributions)",
+      "lessons": [
+        "3.3.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Discrete Random Variables (2 of 3- Considering similar distributions).srt",
+        "captions": 234,
+        "words": 1494
+      },
+      "transcript": "transcripts/kFOL5PtUxY0.txt"
+    },
+    {
+      "videoId": "kJVw8D86_2g",
+      "title": "Graphing Square Root Functions (2 of 3: Quadratic example)",
+      "lessons": [
+        "1.2.18"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Square Root Functions (2 of 3- Quadratic example).srt",
+        "captions": 246,
+        "words": 1604
+      },
+      "transcript": "transcripts/kJVw8D86_2g.txt"
+    },
+    {
+      "videoId": "kpldb45NqPc",
+      "title": "What is Optimisation? (3 of 6: Example derivative)",
+      "lessons": [
+        "2.3.21"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "What is Optimisation? (3 of 6- Example derivative).srt",
+        "captions": 187,
+        "words": 1182
+      },
+      "transcript": "transcripts/kpldb45NqPc.txt"
+    },
+    {
+      "videoId": "mHTp7azBhGs",
+      "title": "The Normal Distribution (1 of 3: Introductory definition)",
+      "lessons": [
+        "4.2.6"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "The Normal Distribution (1 of 3- Introductory definition).srt",
+        "captions": 195,
+        "words": 1406
+      },
+      "transcript": "transcripts/mHTp7azBhGs.txt"
+    },
+    {
+      "videoId": "n2elzauaDjQ",
+      "title": "Graphs of Basic Trigonometric Functions (1 of 3: Investigating the unit circle with spaghetti)",
+      "lessons": [
+        "1.3.9"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphs of Basic Trigonometric Functions (1 of 3- Investigating the unit circle with spaghetti).srt",
+        "captions": 269,
+        "words": 1785
+      },
+      "transcript": "transcripts/n2elzauaDjQ.txt"
+    },
+    {
+      "videoId": "nb-yAvL3wSQ",
+      "title": "Statistical Proportions (2 of 2: Basic example)",
+      "lessons": [
+        "4.3.7",
+        "4.3.8",
+        "4.3.9"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Statistical Proportions (2 of 2- Basic example).srt",
+        "captions": 143,
+        "words": 928
+      },
+      "transcript": "transcripts/nb-yAvL3wSQ.txt"
+    },
+    {
+      "videoId": "nbedyaUrJXM",
+      "title": "Primitive Functions: Evaluating the Constant",
+      "lessons": [
+        "3.2.9"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Primitive Functions- Evaluating the Constant.srt",
+        "captions": 177,
+        "words": 1101
+      },
+      "transcript": "transcripts/nbedyaUrJXM.txt"
+    },
+    {
+      "videoId": "nhLVnAi1roM",
+      "title": "Graphing Parabolas via Transformation (1 of 2: Rearranging algebraically)",
+      "lessons": [
+        "1.2.6"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Parabolas via Transformation (1 of 2- Rearranging algebraically).srt",
+        "captions": 221,
+        "words": 1676
+      },
+      "transcript": "transcripts/nhLVnAi1roM.txt"
+    },
+    {
+      "videoId": "ntBWrcbAhaY",
+      "title": "Introduction to Logarithms (1 of 2: Definition)",
+      "lessons": [
+        "4.1.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Logarithms (1 of 2- Definition).srt",
+        "captions": 209,
+        "words": 1148
+      },
+      "transcript": "transcripts/ntBWrcbAhaY.txt"
+    },
+    {
+      "videoId": "ooP63a03l7Q",
+      "title": "Venn Diagrams for Probability (1 of 3: Comparing visual tools)",
+      "lessons": [
+        "1.1.6"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Venn Diagrams for Probability (1 of 3- Comparing visual tools).srt",
+        "captions": 242,
+        "words": 1604
+      },
+      "transcript": "transcripts/ooP63a03l7Q.txt"
+    },
+    {
+      "videoId": "qLxGgi9YhPs",
+      "title": "Expected Value of a Continuous Distribution (2 of 2: Worked example)",
+      "lessons": [
+        "4.2.3"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Expected Value of a Continuous Distribution (2 of 2- Worked example).srt",
+        "captions": 189,
+        "words": 1266
+      },
+      "transcript": "transcripts/qLxGgi9YhPs.txt"
+    },
+    {
+      "videoId": "qZI17YQxv-A",
+      "title": "Applications of Differentiating Trigonometric Functions (example question)",
+      "lessons": [
+        "3.1.6"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Applications of Differentiating Trigonometric Functions (example question).srt",
+        "captions": 415,
+        "words": 2477
+      },
+      "transcript": "transcripts/qZI17YQxv-A.txt"
+    },
+    {
+      "videoId": "rTPoXiQHI6M",
+      "title": "Normal Approximation to Binomial Distribution (example question)",
+      "lessons": [
+        "4.3.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Normal Approximation to Binomial Distribution (example question).srt",
+        "captions": 398,
+        "words": 2413
+      },
+      "transcript": "transcripts/rTPoXiQHI6M.txt"
+    },
+    {
+      "videoId": "rcuqWUCa-FQ",
+      "title": "Graphing Logarithmic Functions (1 of 2: Overview)",
+      "lessons": [
+        "4.1.6",
+        "4.1.8"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Logarithmic Functions (1 of 2- Overview).srt",
+        "captions": 279,
+        "words": 1733
+      },
+      "transcript": "transcripts/rcuqWUCa-FQ.txt"
+    },
+    {
+      "videoId": "tIyXhqRNZcs",
+      "title": "Geometry of the Derivatives (3 of 6: Points of inflexion)",
+      "lessons": [
+        "3.1.13"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Geometry of the Derivatives (3 of 6- Points of inflexion).srt",
+        "captions": 159,
+        "words": 1007
+      },
+      "transcript": "transcripts/tIyXhqRNZcs.txt"
+    },
+    {
+      "videoId": "u3na7Avih0Q",
+      "title": "Power Rule for Differentiation (2 of 4: Background knowledge)",
+      "lessons": [
+        "2.3.14"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Power Rule for Differentiation (2 of 4- Background knowledge).srt",
+        "captions": 375,
+        "words": 2545
+      },
+      "transcript": "transcripts/u3na7Avih0Q.txt"
+    },
+    {
+      "videoId": "uOJ08FcJ2VM",
+      "title": "Introduction to Arithmetic Progressions (2 of 2: Recursive Definition & Test)",
+      "lessons": [
+        "2.2.1"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Introduction to Arithmetic Progressions (2 of 2- Recursive Definition & Test).srt",
+        "captions": 177,
+        "words": 1195
+      },
+      "transcript": "transcripts/uOJ08FcJ2VM.txt"
+    },
+    {
+      "videoId": "uTdMans65jc",
+      "title": "Independent Events (1 of 2: Thinking symbolically)",
+      "lessons": [
+        "1.1.13"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Independent Events (1 of 2- Thinking symbolically).srt",
+        "captions": 276,
+        "words": 1898
+      },
+      "transcript": "transcripts/uTdMans65jc.txt"
+    },
+    {
+      "videoId": "u_cU4vE1raQ",
+      "title": "Sequences & Series Overview (4 of 4: Geometric progressions)",
+      "lessons": [
+        "2.2.7"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Sequences & Series Overview (4 of 4- Geometric progressions).srt",
+        "captions": 281,
+        "words": 1749
+      },
+      "transcript": "transcripts/u_cU4vE1raQ.txt"
+    },
+    {
+      "videoId": "ueXB7XUVNUs",
+      "title": "Statistical Proportions (1 of 2: What are they?)",
+      "lessons": [
+        "4.3.4"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Statistical Proportions (1 of 2- What are they?).srt",
+        "captions": 334,
+        "words": 1978
+      },
+      "transcript": "transcripts/ueXB7XUVNUs.txt"
+    },
+    {
+      "videoId": "vnzjMYg2s9Q",
+      "title": "Product Rule (1 of 2: Derivation)",
+      "lessons": [
+        "3.1.7"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Product Rule (1 of 2- Derivation).srt",
+        "captions": 349,
+        "words": 2062
+      },
+      "transcript": "transcripts/vnzjMYg2s9Q.txt"
+    },
+    {
+      "videoId": "wzelvGiFOSA",
+      "title": "Prologue to Calculus (4 of 5: Exploring a parabola)",
+      "lessons": [
+        "2.3.4",
+        "2.3.11"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Prologue to Calculus (4 of 5- Exploring a parabola).srt",
+        "captions": 258,
+        "words": 1623
+      },
+      "transcript": "transcripts/wzelvGiFOSA.txt"
+    },
+    {
+      "videoId": "x4NkROT90-k",
+      "title": "Graphing Cubic Functions (3 of 4: Factored form)",
+      "lessons": [
+        "1.2.13"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Cubic Functions (3 of 4- Factored form).srt",
+        "captions": 302,
+        "words": 1855
+      },
+      "transcript": "transcripts/x4NkROT90-k.txt"
+    },
+    {
+      "videoId": "yfc1ZSKKMt0",
+      "title": "Graphing Techniques Q&A (1 of 3: Horizontal transformation example)",
+      "lessons": [
+        "1.2.22"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Graphing Techniques Q&A (1 of 3- Horizontal transformation example).srt",
+        "captions": 507,
+        "words": 3273
+      },
+      "transcript": "transcripts/yfc1ZSKKMt0.txt"
+    },
+    {
+      "videoId": "yo2DtZDYzKY",
+      "title": "Intro to Geometric Progressions (1 of 3: Definitions)",
+      "lessons": [
+        "2.2.5"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Intro to Geometric Progressions (1 of 3- Definitions).srt",
+        "captions": 236,
+        "words": 1541
+      },
+      "transcript": "transcripts/yo2DtZDYzKY.txt"
+    },
+    {
+      "videoId": "z4ykeFZSpwg",
+      "title": "Permutations and Combinations (1 of 2: Outline of the various expressions)",
+      "lessons": [
+        "1.1.2"
+      ],
+      "status": "available",
+      "reason": null,
+      "source": {
+        "type": "Downey SRT",
+        "file": "Permutations and Combinations (1 of 2- Outline of the various expressions).srt",
+        "captions": 198,
+        "words": 1278
+      },
+      "transcript": "transcripts/z4ykeFZSpwg.txt"
+    }
+  ]
+}
