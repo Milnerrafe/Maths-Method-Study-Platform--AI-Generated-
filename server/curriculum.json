@@ -13981,7 +13981,7 @@
         "embedUrl": "https://www.youtube.com/embed/I0qxOtGUjmA",
         "watchUrl": "https://www.youtube.com/watch?v=I0qxOtGUjmA",
         "thumbnailUrl": "https://i.ytimg.com/vi/I0qxOtGUjmA/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/I0qxOtGUjmA.mp4"
       },
       "interactive": {
         "prompt": "If 2³ = 8, what is log₂ 8?",
@@ -14059,7 +14059,7 @@
         "embedUrl": "https://www.youtube.com/embed/I0qxOtGUjmA",
         "watchUrl": "https://www.youtube.com/watch?v=I0qxOtGUjmA",
         "thumbnailUrl": "https://i.ytimg.com/vi/I0qxOtGUjmA/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/I0qxOtGUjmA.mp4"
       },
       "interactive": {
         "prompt": "If 2³ = 8, what is log₂ 8?",
