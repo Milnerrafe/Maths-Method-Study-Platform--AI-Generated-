@@ -5,7 +5,7 @@
 - **Public URL:** https://studymaths.intelligencesystems.org/
 - **LAN URL:** http://192.168.20.3:8000/
 - **Health:** `/api/health` returns `{"status":"ok","lessons":178,"database":"sqlite"}`.
-- **Release:** user release `1.7.48`, deployed commit `2d1ace4`; commit tag `v1.6.48` and user-release tag `v1.7.48` are local tags.
+- **Release:** user release `1.8.50`, deployed commit `cdc2cb9`; commit tag `v1.7.50` and user-release tag `v1.8.50` are local tags.
 - **Install location:** `/opt/study-maths`
 - **Service:** `study-maths.service` is enabled and active under systemd.
 - **Listener:** Gunicorn on `0.0.0.0:8000`.
@@ -19,17 +19,20 @@
 - The remaining review lessons are `3.2.11`, `3.2.15`, `4.1.4`, `4.1.8`, `4.3.3`, and `4.3.6`–`4.3.10`.
 - The transcript index contains 150 available Downey SRT transcripts. Full cleaned transcripts remain in the ignored `server/transcripts/` directory.
 - All 178 lessons reference local encoded MP4s, covering 150 unique videos. Every encoded duration matches its full source duration, and all 150 remote files match the local size manifest.
-- Lesson video playback does not use YouTube iframes. YouTube thumbnail image requests can still occur on pages that display lesson artwork.
+- Lesson video playback does not use YouTube iframes. All 150 unique official YouTube thumbnails are stored locally and served from `/images/thumbnails/`; the public browser audit observed zero YouTube network requests.
+- The supplied hero artwork and four unit SVGs are deployed. Unit icons appear beside syllabus codes and on unit cards. The supplied app-icon sheet is deployed as SVG and 16, 32, 48, 180, 192, 512, and 1024 px PNGs, with PWA and Apple touch-icon references.
 - Semantic search is active with the `BAAI/bge-small-en-v1.5` model and the rebuilt 178-lesson index.
 
 ## Verification
 
 - Eleven Flask/SQLite tests pass.
-- The production frontend build passes at version `1.7.48`.
+- The production frontend build passes at version `1.8.50`.
 - Local and public browser smoke tests pass, including account creation, practice questions, progress persistence, Desmos, and local video playback preferences.
+- Local and public asset browser tests pass for all 150 local thumbnails, unit icons beside syllabus codes, hero artwork, PWA icons, and mobile layout.
 - Local and public PWA tests pass for manifest/widgets, offline video, and offline progress synchronization.
 - Local and public accessibility audits report zero violation types across all tested pages.
-- All 178 public lesson video-source endpoints return local mode, and the public browser audit confirmed playable local video in every lesson with no YouTube iframe.
+- All 178 public lesson video-source endpoints return local mode, and the public browser audit confirmed playable local video in every lesson with no YouTube iframe or YouTube network requests.
+- All 150 public thumbnail URLs and all 14 branding/static asset checks returned valid image or manifest responses.
 
 ## Public tunnel handoff
 
@@ -45,4 +48,4 @@ The current LAN deployment uses `SESSION_COOKIE_SECURE=0` so login works over pl
 
 ## Artwork
 
-The final SVG design brief is in `docs/ASSET_BRIEF.md`.
+The supplied unit SVGs, full hero artwork sheet, and full app-icon sheet are deployed unchanged. Official YouTube thumbnails are downloaded by `scripts/download_thumbnails.py` and stored in `frontend/public/images/thumbnails/`; see `README.md` for the refresh command.

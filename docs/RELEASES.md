@@ -18,6 +18,7 @@
 | `v1.5.45` | `2f63308` | Register the completed Downey media batch and prepare the 1.5.45 user release |
 | `v1.5.46` | `58dd99f` | Add reviewed rich lesson content, transcript metadata, animations, and semantic-search indexing |
 | `v1.6.48` | `2d1ace4` | Encode all curated lesson videos locally |
+| `v1.7.50` | `cdc2cb9` | Use local official YouTube thumbnails and supplied unit, hero, and app artwork |
 
 ## 1.x user deployments
 
@@ -28,6 +29,7 @@
 | `v1.5.45` | `2f63308` | Media catalog deployment with the 1.5.45 frontend version; verified on the public hostname |
 | `v1.6.46` | `58dd99f` | Reviewed rich lesson content, transcript-grounded notes, animations, Desmos corrections, new local media, and rebuilt semantic search; verified on the public hostname |
 | `v1.7.48` | `2d1ace4` | All 178 lessons use local encoded MP4s; 150 full-duration videos synced and the public browser audit passed |
+| `v1.8.50` | `cdc2cb9` | Local official thumbnails, unit icons beside syllabus codes, supplied hero/app artwork, and PWA icon sizes; verified on the public hostname |
 
 ## Historical commit releases (v0.x scheme)
 
