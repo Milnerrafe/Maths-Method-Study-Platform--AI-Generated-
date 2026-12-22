@@ -12399,7 +12399,7 @@
         "embedUrl": "https://www.youtube.com/embed/16H9vgX0_Mo",
         "watchUrl": "https://www.youtube.com/watch?v=16H9vgX0_Mo",
         "thumbnailUrl": "https://i.ytimg.com/vi/16H9vgX0_Mo/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/16H9vgX0_Mo.mp4"
       },
       "interactive": {
         "prompt": "If 2³ = 8, what is log₂ 8?",
