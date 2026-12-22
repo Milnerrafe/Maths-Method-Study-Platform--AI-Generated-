@@ -69,7 +69,7 @@ export default function Layout({ children }) {
     <div className="app-shell">
       <SkipToContent skipText="Skip to content" />
       <Header aria-label="Study Maths" className="app-header">
-        <HeaderName href="/" prefix="SCSA">Maths Methods</HeaderName>
+        <HeaderName href="/" prefix="">Maths Methods Study Guide</HeaderName>
         <nav className="app-nav" aria-label="Main navigation">
           <Link to="/curriculum">Lessons</Link>
           <Link to="/continue">Continue</Link>

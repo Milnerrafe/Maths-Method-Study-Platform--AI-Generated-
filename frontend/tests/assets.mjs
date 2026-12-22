@@ -31,6 +31,21 @@ try {
 
   await page.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
   await page.locator('.hero-art img').waitFor();
+  assert.equal((await page.locator('.hero-copy h1').textContent()).trim(), 'Maths Methods Study Guide');
+  assert.equal(await page.locator('.hero-copy .eyebrow').count(), 0);
+  assert.equal((await page.locator('.app-header .cds--header__name').textContent()).trim(), 'Maths Methods Study Guide');
+  assert.equal(await page.locator('.app-header .cds--header__name--prefix').count(), 0);
+  assert.equal(await page.locator('.app-header').getByText('SCSA', { exact: false }).count(), 0);
+  assert.equal(await page.getByRole('tab', { name: 'Unit view' }).count(), 0);
+  const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
+  assert.equal(ogImage, 'https://studymaths.intelligencesystems.org/images/og-study.png');
+  assert.equal(await page.locator('meta[property="og:image:width"]').getAttribute('content'), '1200');
+  assert.equal(await page.locator('meta[property="og:image:height"]').getAttribute('content'), '630');
+  assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute('content'), 'summary_large_image');
+  assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'), ogImage);
+  const ogResponse = await page.request.get(`${baseURL}/images/og-study.png`);
+  assert.equal(ogResponse.status(), 200);
+  assert.equal(ogResponse.headers()['content-type'], 'image/png');
   await page.waitForFunction(() => document.querySelector('.hero-art img')?.complete);
   assert.equal(await page.locator('.hero-art img').getAttribute('src'), '/images/hero-study.svg');
   assert.equal(await page.locator('.hero-art img').evaluate((image) => image.naturalWidth), 4000);

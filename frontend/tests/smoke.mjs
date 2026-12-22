@@ -149,8 +149,9 @@ try {
   assert.equal(await bottomNav.locator('[aria-current="page"]').textContent(), 'Search');
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${baseURL}/`);
-  await page.getByRole('tab', { name: 'List view' }).click();
-  assert.equal(await page.locator('.unit-grid.list-view').count(), 1);
+  assert.equal(await page.getByRole('tab', { name: 'Unit view' }).count(), 0);
+  assert.equal(await page.locator('.unit-grid').count(), 1);
+  assert.equal(await page.locator('.unit-grid.list-view').count(), 0);
   await page.locator('.header-search input').fill('derivative');
   await page.waitForURL(/\/search\?q=derivative/);
   await page.locator('.lesson-card').first().waitFor();

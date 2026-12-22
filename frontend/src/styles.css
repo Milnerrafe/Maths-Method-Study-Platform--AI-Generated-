@@ -266,13 +266,6 @@ h3 { font-size: 1.125rem; }
 .video-tile { padding: 0; overflow: hidden; }
 .video-tile .video-frame { border-radius: 0; }
 
-.unit-grid.list-view { grid-template-columns: 1fr; }
-.unit-grid.list-view .unit-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; min-height: 0; }
-.unit-grid.list-view .unit-card-label { grid-column: 1 / -1; justify-self: start; }
-.unit-grid.list-view .unit-card h3 { margin: .5rem 0 0; }
-.unit-grid.list-view .unit-card p { margin: 0; }
-.unit-grid.list-view .unit-card > span { grid-column: 2; grid-row: 2 / 4; align-self: center; margin: 0; }
-
 .lesson-grid.list-view { grid-template-columns: 1fr; }
 .lesson-grid.list-view .lesson-card-link { flex-direction: row; }
 .lesson-grid.list-view .lesson-card-image { width: 220px; height: auto; min-height: 150px; flex-shrink: 0; }
@@ -296,8 +289,6 @@ h3 { font-size: 1.125rem; }
   .header-search { width: 120px; margin-left: .25rem; }
   .header-search .cds--search-input { padding-left: 2rem; font-size: .75rem; }
   .page-heading-actions { width: 100%; justify-content: space-between; }
-  .unit-grid.list-view .unit-card { grid-template-columns: 1fr; }
-  .unit-grid.list-view .unit-card > span { grid-column: 1; grid-row: auto; margin-top: .5rem; }
   .lesson-grid.list-view .lesson-card-link { flex-direction: column; }
   .lesson-grid.list-view .lesson-card-image { width: 100%; height: 140px; min-height: 0; }
   .progress-strip { grid-template-columns: 1fr; }

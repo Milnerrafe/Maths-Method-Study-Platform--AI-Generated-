@@ -4,7 +4,6 @@ import { Button, ProgressBar, Tile } from '@carbon/react';
 import { ArrowRight, Play } from '@carbon/icons-react';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
-import ViewToggle from '../components/ViewToggle';
 import MathText from '../components/MathText';
 import { SyllabusCode, UnitIcon } from '../components/UnitIcon';
 import { artworkSource } from '../utils/browser';
@@ -22,7 +21,6 @@ export default function HomePage() {
   const [continueLesson, setContinueLesson] = useState(null);
   const [stats, setStats] = useState(null);
   const [lessons, setLessons] = useState([]);
-  const [unitView, setUnitView] = useState('card');
 
   useEffect(() => {
     api('/api/continue').then((data) => setContinueLesson(data.lesson)).catch(async () => {
@@ -46,8 +44,7 @@ export default function HomePage() {
     <div className="page home-page">
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">SCSA · 2026</p>
-          <h1>Maths Methods</h1>
+          <h1>Maths Methods Study Guide</h1>
           <p>Year 11 &amp; 12 · 178 dot points</p>
           <div className="hero-actions">
             <Button kind="primary" size="md" onClick={() => navigate(continueLesson ? `/lesson/${continueLesson.code}` : '/curriculum')} renderIcon={Play}>
@@ -76,9 +73,8 @@ export default function HomePage() {
       <section className="home-units" aria-labelledby="units-heading">
         <div className="section-heading-row">
           <h2 id="units-heading">Units</h2>
-          <ViewToggle view={unitView} onChange={setUnitView} label="Unit view" />
         </div>
-        <div className={`unit-grid ${unitView === 'list' ? 'list-view' : ''}`}>
+        <div className="unit-grid">
           {UNIT_DETAILS.map((unit) => (
             <Link to={`/curriculum?unit=${unit.id}`} className="unit-card" key={unit.id}>
               <div className="unit-card-label"><UnitIcon unit={unit.id} className="unit-card-icon" /><p className="unit-card-meta">Year {unit.year} · Unit {unit.id}</p></div>
