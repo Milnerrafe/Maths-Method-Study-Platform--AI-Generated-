@@ -46,14 +46,15 @@
 | `v0.0.33` | `a4fd8c4` | Wait for maths content in browser smoke tests |
 | `v0.0.34` | `f37a030` | Register unit-circle trigonometry encode |
 | `v0.0.35` | `4565d05` | Register logarithmic derivative encode |
+| `v0.0.36` | `69138da` | Document commit and deployment release versioning |
+| `v0.0.37` | `15f95ca` | Add dedicated Search and Continue navigation |
 
 ## Deployment releases
 
 | Tag | Deployed commit | Note |
 | --- | --- | --- |
 | `v0.1.0` | `4565d05` | Baseline current user deployment at scheme adoption |
-
-The next navigation deployment will be `v0.2.0`. Its commit will be tagged `v0.0.37`; the versioning documentation commit is `v0.0.36`.
+| `v0.2.0` | `15f95ca` | Dedicated Search and Continue navigation, verified on the public hostname |
 
 ## Release process
 
