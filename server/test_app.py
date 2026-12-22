@@ -79,6 +79,15 @@ class StudyMathsApiTest(unittest.TestCase):
         self.assertEqual(response.status_code, 401)
 
     def test_youtube_fallback_and_local_range_stream(self):
+        # Force the fallback branch even after this lesson has a real encode.
+        import sqlite3
+        connection = sqlite3.connect(self.app.config['DATABASE'])
+        row = connection.execute('SELECT video_json FROM lessons WHERE code = ?', ('1.1.1',)).fetchone()
+        video = json.loads(row[0])
+        video['localPath'] = None
+        connection.execute('UPDATE lessons SET video_json = ? WHERE code = ?', (json.dumps(video), '1.1.1'))
+        connection.commit()
+        connection.close()
         fallback = self.client.get('/api/lessons/1.1.1/video')
         self.assertEqual(fallback.status_code, 200)
         self.assertEqual(fallback.get_json()['mode'], 'youtube')
@@ -87,7 +96,6 @@ class StudyMathsApiTest(unittest.TestCase):
         video_path = self.video_dir / 'sample.mp4'
         video_path.write_bytes(b'0123456789')
         # Update the catalog row through SQLite so the test exercises the real resolver.
-        import sqlite3
         connection = sqlite3.connect(self.app.config['DATABASE'])
         row = connection.execute('SELECT video_json FROM lessons WHERE code = ?', ('1.1.1',)).fetchone()
         video = json.loads(row[0])

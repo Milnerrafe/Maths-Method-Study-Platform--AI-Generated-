@@ -22,6 +22,14 @@ try {
   await page.locator('form button[type="submit"]').click();
   await page.waitForURL(`${baseURL}/`);
 
+  await page.goto(`${baseURL}/lesson/1.1.5`);
+  const localVideo = page.getByTestId('local-video');
+  await localVideo.waitFor();
+  await page.waitForFunction(() => document.querySelector('[data-testid="local-video"]')?.readyState >= 1);
+  await page.getByLabel('Speed').selectOption('3');
+  assert.equal(await localVideo.evaluate((video) => video.playbackRate), 3);
+  assert.ok((await localVideo.evaluate((video) => video.currentSrc)).includes('/api/videos/1.1.5/stream'));
+
   await page.goto(`${baseURL}/lesson/2.3.6`);
   await page.getByRole('heading', { name: 'Practice questions' }).waitFor();
   const cards = page.locator('.question-card');
