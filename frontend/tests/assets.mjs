@@ -81,7 +81,7 @@ try {
   await page.locator('.lesson-card').first().waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth <= 1));
   assert.deepEqual(pageErrors, []);
-  console.log('Asset browser test passed: 150 local thumbnails, thumbnail unit/code badges, Carbon view/source toggles, hero, PWA icons, and mobile layout.');
+  console.log('Asset browser test passed: 150 local thumbnails, thumbnail unit/code badges, Carbon view/source controls, hero, PWA icons, and mobile layout.');
 } finally {
   await browser.close();
 }

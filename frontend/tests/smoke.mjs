@@ -114,6 +114,21 @@ try {
   assert.equal(saved.status, 'completed');
   assert.equal(saved.score, expectedScore);
   assert.equal(saved.totalQuestions, expectedTotal);
+
+  await page.goto(`${baseURL}/curriculum`);
+  await page.locator('.lesson-card').first().waitFor();
+  assert.equal(await page.locator('.lesson-card').count(), 178);
+  assert.equal(await page.locator('.view-toggle.cds--content-switcher--icon-only').count(), 1);
+  await page.selectOption('#progress-filter', 'completed');
+  await page.waitForFunction(() => document.querySelectorAll('.lesson-card').length === 1);
+  assert.equal((await page.locator('.lesson-card .thumbnail-syllabus-code').textContent()).trim(), '2.3.6');
+  await page.selectOption('#progress-filter', 'not_completed');
+  await page.waitForFunction(() => document.querySelectorAll('.lesson-card').length === 177);
+  assert.equal(await page.locator('.lesson-card').count(), 177);
+  await page.selectOption('#progress-filter', 'all');
+  await page.waitForFunction(() => document.querySelectorAll('.lesson-card').length === 178);
+  assert.equal(await page.locator('.lesson-card').count(), 178);
+
   const manifest = await page.evaluate(() => fetch('/manifest.webmanifest').then((response) => response.json()));
   assert.ok(manifest.icons.some((icon) => icon.sizes === '512x512'));
   await page.setViewportSize({ width: 390, height: 844 });
@@ -134,19 +149,20 @@ try {
   assert.equal(await bottomNav.locator('[aria-current="page"]').textContent(), 'Search');
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${baseURL}/`);
-  await page.locator('.view-toggle label').click();
+  await page.getByRole('tab', { name: 'List view' }).click();
   assert.equal(await page.locator('.unit-grid.list-view').count(), 1);
   await page.locator('.header-search input').fill('derivative');
   await page.waitForURL(/\/search\?q=derivative/);
   await page.locator('.lesson-card').first().waitFor();
   assert.ok(await page.locator('.lesson-card').count() > 0);
-  await page.locator('.view-toggle label').click();
+  await page.getByRole('tab', { name: 'List view' }).click();
   assert.equal(await page.locator('.lesson-grid.list-view').count(), 1);
 
   const guest = await browser.newPage();
   guest.on('pageerror', (error) => pageErrors.push(error.message));
   try {
     await guest.goto(`${baseURL}/lesson/1.1.5`);
+    assert.equal(await guest.getByRole('button', { name: 'Log in' }).locator('svg').count(), 1);
     const guestRateInput = guest.locator('input[type="number"][min="0.1"][max="3"]');
     await guestRateInput.fill('1.4');
     await guestRateInput.press('Enter');

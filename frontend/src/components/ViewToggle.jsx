@@ -1,24 +1,17 @@
-import { useId } from 'react';
-import { Toggle } from '@carbon/react';
+import { ContentSwitcher, IconSwitch } from '@carbon/react';
 import { Grid, List } from '@carbon/icons-react';
 
-function ToggleLabel({ icon: Icon, children }) {
-  return <span className="toggle-icon-label"><Icon size={16} />{children}</span>;
-}
-
 export default function ViewToggle({ view, onChange, label = 'View' }) {
-  const id = useId().replace(/:/g, '');
   const isList = view === 'list';
   return (
-    <Toggle
-      id={id}
+    <ContentSwitcher
       className="view-toggle"
-      size="sm"
-      labelText={label}
-      labelA={<ToggleLabel icon={Grid}>Grid</ToggleLabel>}
-      labelB={<ToggleLabel icon={List}>List</ToggleLabel>}
-      toggled={isList}
-      onToggle={(checked) => onChange(checked ? 'list' : 'card')}
-    />
+      selectedIndex={isList ? 1 : 0}
+      onChange={({ index }) => onChange(index === 1 ? 'list' : 'card')}
+      aria-label={label}
+    >
+      <IconSwitch text="Grid view" name="grid"><Grid size={16} /></IconSwitch>
+      <IconSwitch text="List view" name="list"><List size={16} /></IconSwitch>
+    </ContentSwitcher>
   );
 }

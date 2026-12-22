@@ -17,6 +17,8 @@ export default function CurriculumPage({ searchOnly = false }) {
   const [view, setView] = useState('card');
   const year = searchParams.get('year') || '';
   const unit = searchParams.get('unit') || '';
+  const progressParam = searchParams.get('progress');
+  const progressFilter = ['completed', 'not_completed'].includes(progressParam) ? progressParam : 'all';
   const urlQuery = searchParams.get('q') || '';
 
   useEffect(() => setQuery(urlQuery), [urlQuery]);
@@ -72,13 +74,19 @@ export default function CurriculumPage({ searchOnly = false }) {
     setSearchParams({});
   };
 
+  const visibleLessons = lessons.filter((lesson) => {
+    if (progressFilter === 'completed') return lesson.progress?.status === 'completed';
+    if (progressFilter === 'not_completed') return lesson.progress?.status !== 'completed';
+    return true;
+  });
+
   return (
     <div className="page curriculum-page" aria-busy={loading}>
       <div className="page-heading">
         <div><h1>{searchOnly ? 'Search' : 'Lessons'}</h1></div>
         <div className="page-heading-actions">
           {searchMode === 'semantic' && <span className="page-meta">Semantic search</span>}
-          <span className="page-meta">{lessons.length} lessons</span>
+          <span className="page-meta">{visibleLessons.length} lessons</span>
           <ViewToggle view={view} onChange={setView} label="Lesson view" />
         </div>
       </div>
@@ -104,6 +112,11 @@ export default function CurriculumPage({ searchOnly = false }) {
               <SelectItem value="" text="All units" />
               {[1, 2, 3, 4].map((value) => <SelectItem key={value} value={String(value)} text={`Unit ${value}`} />)}
             </Select>
+            <Select id="progress-filter" labelText="Progress" value={progressFilter} onChange={(event) => updateFilter('progress', event.target.value)}>
+              <SelectItem value="all" text="All lessons" />
+              <SelectItem value="completed" text="Completed" />
+              <SelectItem value="not_completed" text="Not completed" />
+            </Select>
             <Button kind="ghost" size="md" onClick={clearFilters}>Clear</Button>
           </>
         )}
@@ -111,7 +124,7 @@ export default function CurriculumPage({ searchOnly = false }) {
       {error && <InlineNotification kind="error" title="Could not load lessons" subtitle={error} lowContrast />}
       {loading ? <Loading description="Loading lessons" /> : (
         <div className={`lesson-grid ${view === 'list' ? 'list-view' : ''}`}>
-          {lessons.map((lesson) => (
+          {visibleLessons.map((lesson) => (
             <Tile className="lesson-card" key={lesson.code}>
               <Link to={`/lesson/${lesson.code}`} className="lesson-card-link">
                 <div className="lesson-card-image">
@@ -129,7 +142,7 @@ export default function CurriculumPage({ searchOnly = false }) {
           ))}
         </div>
       )}
-      {!loading && lessons.length === 0 && (
+      {!loading && visibleLessons.length === 0 && (
         <Tile className="empty-state">
           <h2>{searchOnly && !query ? 'Find a lesson' : 'No lessons found'}</h2>
           <p>{searchOnly && !query ? 'Search by topic, syllabus code, or an idea.' : 'Try another search or clear the filters.'}</p>

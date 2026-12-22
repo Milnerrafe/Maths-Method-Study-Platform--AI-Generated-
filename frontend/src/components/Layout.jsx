@@ -8,7 +8,7 @@ import {
   Button,
   Search,
 } from '@carbon/react';
-import { Download, Home, List, Login, Logout, Play, Search as SearchIcon, User, WifiOff } from '@carbon/icons-react';
+import { Download, Home, List, Logout, Play, Search as SearchIcon, User, WifiOff } from '@carbon/icons-react';
 import { useAuth } from '../AuthContext';
 import ContextMenu from './ContextMenu';
 import packageJson from '../../package.json';
@@ -95,7 +95,7 @@ export default function Layout({ children }) {
               <HeaderGlobalAction aria-label="Log out" onClick={signOut}><Logout /></HeaderGlobalAction>
             </>
           ) : (
-            <HeaderGlobalAction aria-label="Log in" onClick={() => navigate('/login')}><Login /></HeaderGlobalAction>
+            <HeaderGlobalAction aria-label="Log in" onClick={() => navigate('/login')}><User /></HeaderGlobalAction>
           )}
         </div>
       </Header>
