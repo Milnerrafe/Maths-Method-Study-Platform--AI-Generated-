@@ -5,7 +5,7 @@
 - **Public URL:** https://studymaths.intelligencesystems.org/
 - **LAN URL:** http://192.168.20.3:8000/
 - **Health:** `/api/health` returns `{"status":"ok","lessons":178,"database":"sqlite"}`.
-- **Release:** user release `1.6.46`, deployed commit `58dd99f`; commit tag `v1.5.46` and user-release tag `v1.6.46` are local tags.
+- **Release:** user release `1.7.48`, deployed commit `2d1ace4`; commit tag `v1.6.48` and user-release tag `v1.7.48` are local tags.
 - **Install location:** `/opt/study-maths`
 - **Service:** `study-maths.service` is enabled and active under systemd.
 - **Listener:** Gunicorn on `0.0.0.0:8000`.
@@ -18,16 +18,18 @@
 - The catalog contains 178 lessons: 168 `transcript_based` and 10 explicitly marked `pending_review` coverage gaps.
 - The remaining review lessons are `3.2.11`, `3.2.15`, `4.1.4`, `4.1.8`, `4.3.3`, and `4.3.6`–`4.3.10`.
 - The transcript index contains 150 available Downey SRT transcripts. Full cleaned transcripts remain in the ignored `server/transcripts/` directory.
-- The catalog references 85 unique encoded local videos. The new `rTPoXiQHI6M` sample-proportion video was encoded and its remote SHA-256 hash was verified.
+- All 178 lessons reference local encoded MP4s, covering 150 unique videos. Every encoded duration matches its full source duration, and all 150 remote files match the local size manifest.
+- Lesson video playback does not use YouTube iframes. YouTube thumbnail image requests can still occur on pages that display lesson artwork.
 - Semantic search is active with the `BAAI/bge-small-en-v1.5` model and the rebuilt 178-lesson index.
 
 ## Verification
 
 - Eleven Flask/SQLite tests pass.
-- The production frontend build passes at version `1.6.46`.
+- The production frontend build passes at version `1.7.48`.
 - Local and public browser smoke tests pass, including account creation, practice questions, progress persistence, Desmos, and local video playback preferences.
-- Local and public PWA tests pass for manifest/widgets, offline video, and offline progress synchronization. The public PWA test passed on rerun after an initial timing failure.
+- Local and public PWA tests pass for manifest/widgets, offline video, and offline progress synchronization.
 - Local and public accessibility audits report zero violation types across all tested pages.
+- All 178 public lesson video-source endpoints return local mode, and the public browser audit confirmed playable local video in every lesson with no YouTube iframe.
 
 ## Public tunnel handoff
 
