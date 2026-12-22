@@ -36,7 +36,7 @@ def downey(tool: str, arguments: dict) -> dict:
     token = os.environ.get('DOWNIE_MCP_TOKEN')
     if not token:
         raise RuntimeError('Set DOWNIE_MCP_TOKEN in .env')
-    connection = http.client.HTTPConnection('127.0.0.1', 43872, timeout=60)
+    connection = http.client.HTTPConnection('127.0.0.1', 43872, timeout=120)
     headers = {
         'Content-Type': 'application/json',
         'Accept': 'application/json, text/event-stream',
@@ -111,9 +111,9 @@ def process_finished() -> int:
         identifier = video_id(item.get('url', ''))
         if identifier not in SELECTED:
             continue
-        detail = downey('get_download', {'download_id': item['download_id']}).get('download', {})
-        identifier = video_id(detail.get('url', item.get('url', '')))
-        source = Path(detail.get('file_path', ''))
+        # list_downloads already includes the URL and completed file path;
+        # avoid one MCP request per finished item as the queue grows.
+        source = Path(item.get('file_path', ''))
         if encode(identifier, source):
             completed += 1
     return completed
