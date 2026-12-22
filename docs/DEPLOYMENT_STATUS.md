@@ -2,33 +2,44 @@
 
 ## Fedora application
 
-- **URL:** http://192.168.20.3:8000/
-- **Health:** http://192.168.20.3:8000/api/health returns `{"status":"ok","lessons":178,"database":"sqlite"}`.
+- **Public URL:** https://studymaths.intelligencesystems.org/
+- **LAN URL:** http://192.168.20.3:8000/
+- **Health:** `/api/health` returns `{"status":"ok","lessons":178,"database":"sqlite"}`.
+- **Release:** user release `1.6.46`, deployed commit `58dd99f`; commit tag `v1.5.46` and user-release tag `v1.6.46` are local tags.
 - **Install location:** `/opt/study-maths`
 - **Service:** `study-maths.service` is enabled and active under systemd.
 - **Listener:** Gunicorn on `0.0.0.0:8000`.
 - **Firewall:** rich rules allow TCP `8000` only from `192.168.20.0/24` and `192.168.86.0/24`.
 - **Cockpit:** port `9090` was not changed.
-- **Database:** `/opt/study-maths/server/data/study_maths.sqlite3`; temporary smoke-test accounts were removed.
+- **Database:** `/opt/study-maths/server/data/study_maths.sqlite3`.
+
+## Content and media
+
+- The catalog contains 178 lessons: 168 `transcript_based` and 10 explicitly marked `pending_review` coverage gaps.
+- The remaining review lessons are `3.2.11`, `3.2.15`, `4.1.4`, `4.1.8`, `4.3.3`, and `4.3.6`–`4.3.10`.
+- The transcript index contains 150 available Downey SRT transcripts. Full cleaned transcripts remain in the ignored `server/transcripts/` directory.
+- The catalog references 85 unique encoded local videos. The new `rTPoXiQHI6M` sample-proportion video was encoded and its remote SHA-256 hash was verified.
+- Semantic search is active with the `BAAI/bge-small-en-v1.5` model and the rebuilt 178-lesson index.
+
+## Verification
+
+- Eleven Flask/SQLite tests pass.
+- The production frontend build passes at version `1.6.46`.
+- Local and public browser smoke tests pass, including account creation, practice questions, progress persistence, Desmos, and local video playback preferences.
+- Local and public PWA tests pass for manifest/widgets, offline video, and offline progress synchronization. The public PWA test passed on rerun after an initial timing failure.
+- Local and public accessibility audits report zero violation types across all tested pages.
 
 ## Public tunnel handoff
 
-The site owner will create the Cloudflare tunnel and DNS record manually. Point `studymaths.intelligencesystems.org` to:
+If the tunnel connector is on another LAN device, point `studymaths.intelligencesystems.org` to:
 
 ```text
 http://192.168.20.3:8000
 ```
 
-If the tunnel connector runs on the Fedora host itself, use `http://127.0.0.1:8000` instead. No Cloudflare tunnel or DNS mutation was completed by the agent.
+If it runs on the Fedora host itself, use `http://127.0.0.1:8000` instead. No Cloudflare tunnel or DNS mutation was completed by the agent.
 
 The current LAN deployment uses `SESSION_COOKIE_SECURE=0` so login works over plain HTTP. After the public HTTPS tunnel is live, set `SESSION_COOKIE_SECURE=1` in `/opt/study-maths/.env` and run `sudo systemctl restart study-maths`.
-
-## Verification
-
-- Seven Flask/SQLite tests pass.
-- Production frontend build passes.
-- Browser smoke test passes against `http://192.168.20.3:8000`: account creation, lesson practice, 3/3 scoring, saved progress, PWA manifest, and 390px mobile layout.
-- YouTube embedding is active. No copyrighted videos were downloaded; the optional Downey/PreMute pipeline and local range-streaming player are ready for authorized MP4 files.
 
 ## Artwork
 
