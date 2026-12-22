@@ -6,6 +6,17 @@ import '@carbon/styles/css/styles.min.css';
 import './styles.css';
 import App from './App';
 import { AuthProvider } from './AuthContext';
+import { artworkSource } from './utils/browser';
+
+const svgFavicon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+if (svgFavicon) {
+  const currentSource = svgFavicon.getAttribute('href');
+  const source = artworkSource(currentSource, '/icons/icon-2000.png');
+  if (source !== currentSource) {
+    svgFavicon.setAttribute('href', source);
+    svgFavicon.setAttribute('type', 'image/png');
+  }
+}
 
 registerSW({ immediate: true });
 

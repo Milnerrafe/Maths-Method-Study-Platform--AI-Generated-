@@ -52,18 +52,35 @@ try {
     assert.ok(item.thumbnail?.startsWith('/images/thumbnails/'));
   }
 
-  const sourceToggle = page.getByRole('switch', { name: 'Playback source' });
-  assert.equal(await sourceToggle.getAttribute('aria-checked'), 'false');
-  await page.locator('.playback-source-toggle label').click();
+  const sourceSwitcher = page.locator('.playback-source-toggle');
+  assert.equal(await sourceSwitcher.locator('[role="tab"]').count(), 2);
+  assert.equal(await page.getByRole('tab', { name: 'Server', exact: true }).getAttribute('aria-selected'), 'true');
+  await page.getByRole('tab', { name: 'YouTube', exact: true }).click();
   await page.locator('.video-frame iframe').waitFor();
   assert.ok((await page.locator('.video-frame iframe').getAttribute('src'))?.includes('youtube.com/embed/'));
-  await page.locator('.playback-source-toggle label').click();
-  await page.getByTestId('local-video').waitFor();
+  await page.locator('.video-heading-actions').getByText('Open on YouTube', { exact: true }).waitFor();
+  assert.equal(await page.getByText('Playback failed', { exact: true }).count(), 0);
+  await page.getByRole('tab', { name: 'Server', exact: true }).click();
+  const localVideo = page.getByTestId('local-video');
+  await localVideo.waitFor();
+  await page.waitForFunction(() => document.querySelector('[data-testid="local-video"]')?.readyState >= 1);
   assert.equal(await page.getByText('Local video', { exact: true }).count(), 0);
   assert.equal(await page.locator('.player-control-bar').getByRole('slider', { name: 'Playback speed' }).count(), 1);
+  await localVideo.click();
+  await page.waitForFunction(() => !document.querySelector('[data-testid="local-video"]').paused);
+  await localVideo.click();
+  await page.waitForFunction(() => document.querySelector('[data-testid="local-video"]').paused);
+  await page.locator('.local-player-shell').hover();
+  await page.getByRole('button', { name: 'Enter fullscreen' }).click();
+  await page.waitForFunction(() => Boolean(document.fullscreenElement));
+  await page.getByRole('button', { name: 'Exit fullscreen' }).click();
+  await page.waitForFunction(() => !document.fullscreenElement);
+  await page.locator('.video-heading-row').hover();
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.local-player-shell .player-control-bar')).opacity === '0');
 
   await page.goto(`${baseURL}/continue`, { waitUntil: 'domcontentloaded' });
   await page.getByTestId('continue-widget').waitFor();
+  assert.equal(await page.locator('.continue-widget .cds--progress-bar').count(), 0);
   assert.ok((await page.locator('.continue-widget-thumbnail').getAttribute('src'))?.startsWith('/images/thumbnails/'));
   const continueCode = page.locator('.continue-widget .thumbnail-syllabus-code');
   const continueUnit = (await continueCode.textContent()).trim()[0];
@@ -72,16 +89,30 @@ try {
   const manifest = await page.evaluate(() => fetch('/manifest.webmanifest').then((response) => response.json()));
   assert.ok(manifest.icons.some((icon) => icon.sizes === '192x192'));
   assert.ok(manifest.icons.some((icon) => icon.sizes === '512x512'));
+  assert.ok(manifest.icons.some((icon) => icon.sizes === '2000x2000'));
   const index = await page.evaluate(() => fetch('/').then((response) => response.text()));
   assert.ok(index.includes('/icons/icon-180.png'));
   assert.ok(index.includes('/icons/icon-32.png'));
+
+  const safariContext = await browser.newContext({
+    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15',
+  });
+  const safariPage = await safariContext.newPage();
+  await safariPage.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
+  await safariPage.locator('.unit-card').first().waitFor();
+  assert.equal(await safariPage.locator('.hero-art img').getAttribute('src'), '/images/hero-study.png');
+  assert.deepEqual(await safariPage.locator('.unit-card-icon').evaluateAll((images) => images.map((image) => image.getAttribute('src'))), [
+    '/images/units/unit-1.png', '/images/units/unit-2.png', '/images/units/unit-3.png', '/images/units/unit-4.png',
+  ]);
+  assert.equal(await safariPage.locator('link[rel="icon"]').first().getAttribute('href'), '/icons/icon-2000.png');
+  await safariContext.close();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/curriculum`, { waitUntil: 'domcontentloaded' });
   await page.locator('.lesson-card').first().waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth <= 1));
   assert.deepEqual(pageErrors, []);
-  console.log('Asset browser test passed: 150 local thumbnails, thumbnail unit/code badges, Carbon view/source controls, hero, PWA icons, and mobile layout.');
+  console.log('Asset browser test passed: local thumbnails, thumbnail badges, Carbon view/source controls, player behavior, Safari PNG fallbacks, PWA icons, and mobile layout.');
 } finally {
   await browser.close();
 }

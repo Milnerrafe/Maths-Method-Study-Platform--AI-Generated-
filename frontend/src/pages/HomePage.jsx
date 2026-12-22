@@ -7,6 +7,7 @@ import { useAuth } from '../AuthContext';
 import ViewToggle from '../components/ViewToggle';
 import MathText from '../components/MathText';
 import { SyllabusCode, UnitIcon } from '../components/UnitIcon';
+import { artworkSource } from '../utils/browser';
 
 const UNIT_DETAILS = [
   { id: 1, year: 11, title: 'Foundations', description: 'Counting, functions and trigonometry.', color: 'blue' },
@@ -55,7 +56,7 @@ export default function HomePage() {
             <Link className="text-link" to="/curriculum">All lessons <ArrowRight size={16} /></Link>
           </div>
         </div>
-        <div className="hero-art"><img src="/images/hero-study.svg" alt="" /></div>
+        <div className="hero-art"><img src={artworkSource('/images/hero-study.svg', '/images/hero-study.png')} alt="" /></div>
       </section>
 
       {continueLesson && (

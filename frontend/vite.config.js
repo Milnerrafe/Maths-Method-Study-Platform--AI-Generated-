@@ -9,9 +9,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: [
         'icons/icon.svg', 'icons/icon-16.png', 'icons/icon-32.png', 'icons/icon-48.png',
-        'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-1024.png',
-        'images/hero-study.svg', 'images/units/unit-1.svg', 'images/units/unit-2.svg',
-        'images/units/unit-3.svg', 'images/units/unit-4.svg',
+        'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-1024.png', 'icons/icon-2000.png',
+        'images/hero-study.svg', 'images/hero-study.png', 'images/units/unit-1.svg', 'images/units/unit-1.png',
+        'images/units/unit-2.svg', 'images/units/unit-2.png', 'images/units/unit-3.svg', 'images/units/unit-3.png',
+        'images/units/unit-4.svg', 'images/units/unit-4.png',
         'widgets/progress-template.json', 'widgets/quick-actions-template.json', 'offline-queue.js',
       ],
       manifest: {
@@ -88,6 +89,7 @@ export default defineConfig({
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: '/icons/icon-2000.png', sizes: '2000x2000', type: 'image/png', purpose: 'any' },
           { src: '/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
       },

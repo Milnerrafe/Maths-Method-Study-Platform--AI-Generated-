@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, IconButton, InlineNotification, Slider, Tile, Toggle } from '@carbon/react';
-import { BareMetalServer, LogoYoutube, Maximize, Pause, Play, VolumeMute, VolumeUp } from '@carbon/icons-react';
+import { Button, ContentSwitcher, IconButton, IconSwitch, InlineNotification, Slider, Tile } from '@carbon/react';
+import { BareMetalServer, CloudDownload, LogoYoutube, Maximize, Minimize, Pause, Play, TrashCan, VolumeMute, VolumeUp } from '@carbon/icons-react';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
 
@@ -9,10 +9,6 @@ function formatTime(value) {
   const minutes = Math.floor(value / 60);
   const seconds = Math.floor(value % 60).toString().padStart(2, '0');
   return `${minutes}:${seconds}`;
-}
-
-function SourceLabel({ icon: Icon, children }) {
-  return <span className="toggle-icon-label"><Icon size={16} />{children}</span>;
 }
 
 function PlaybackSpeedControl({ lessonCode, playbackRate, updatePlaybackRate, schedulePlaybackRateSave, savePlaybackRate }) {
@@ -42,6 +38,20 @@ function PlaybackSpeedControl({ lessonCode, playbackRate, updatePlaybackRate, sc
   );
 }
 
+function PlaybackSourceSwitcher({ youtube, disabled, onChange }) {
+  return (
+    <ContentSwitcher
+      className="playback-source-toggle"
+      selectedIndex={youtube ? 1 : 0}
+      onChange={({ index }) => onChange(index === 1)}
+      aria-label="Playback source"
+    >
+      <IconSwitch text="Server" name="server" disabled={disabled}><BareMetalServer size={16} /></IconSwitch>
+      <IconSwitch text="YouTube" name="youtube" disabled={disabled}><LogoYoutube size={16} /></IconSwitch>
+    </ContentSwitcher>
+  );
+}
+
 export default function VideoPlayer({ lesson, onProgress, onComplete }) {
   const { playbackRate, playbackRateError, updatePlaybackRate, savePlaybackRate, schedulePlaybackRateSave } = useAuth();
   const [source, setSource] = useState(null);
@@ -55,6 +65,7 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [muted, setMuted] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
   const videoRef = useRef(null);
   const youtubeRef = useRef(null);
   const playerShellRef = useRef(null);
@@ -73,6 +84,7 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
     setCurrentTime(0);
     setDuration(0);
     setMuted(false);
+    setFullscreen(false);
     api(`/api/lessons/${lesson.code}/video`)
       .then(setSource)
       .catch(async (err) => {
@@ -111,6 +123,23 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
   useEffect(() => () => {
     if (offlineUrlRef.current) URL.revokeObjectURL(offlineUrlRef.current);
   }, [lesson.code]);
+
+  useEffect(() => {
+    const updateFullscreen = () => setFullscreen(Boolean(document.fullscreenElement || document.webkitFullscreenElement));
+    const video = videoRef.current;
+    const onNativeFullscreen = () => setFullscreen(true);
+    const onNativeFullscreenEnd = () => setFullscreen(false);
+    document.addEventListener('fullscreenchange', updateFullscreen);
+    document.addEventListener('webkitfullscreenchange', updateFullscreen);
+    video?.addEventListener('webkitbeginfullscreen', onNativeFullscreen);
+    video?.addEventListener('webkitendfullscreen', onNativeFullscreenEnd);
+    return () => {
+      document.removeEventListener('fullscreenchange', updateFullscreen);
+      document.removeEventListener('webkitfullscreenchange', updateFullscreen);
+      video?.removeEventListener('webkitbeginfullscreen', onNativeFullscreen);
+      video?.removeEventListener('webkitendfullscreen', onNativeFullscreenEnd);
+    };
+  }, [source?.mode, offlineUrl, youtube]);
 
   const sendYouTubeMessage = (message) => {
     const frame = youtubeRef.current;
@@ -155,8 +184,40 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
     setMuted(element.muted);
   };
 
-  const toggleFullscreen = () => {
-    playerShellRef.current?.requestFullscreen?.();
+  const toggleFullscreen = async () => {
+    const element = playerShellRef.current;
+    const video = videoRef.current;
+    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        return;
+      }
+      if (isIOS && video?.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+        return;
+      }
+      if (element?.requestFullscreen) {
+        await element.requestFullscreen();
+        return;
+      }
+      if (element?.webkitRequestFullscreen) {
+        element.webkitRequestFullscreen();
+        return;
+      }
+      if (element?.webkitRequestFullScreen) {
+        element.webkitRequestFullScreen();
+        return;
+      }
+      if (video?.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+        return;
+      }
+      setOfflineMessage('Fullscreen is not supported in this browser.');
+    } catch {
+      setOfflineMessage('Fullscreen could not be opened.');
+    }
   };
 
   const saveOffline = async () => {
@@ -202,17 +263,27 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
     <section className="video-section" aria-labelledby="video-heading">
       <div className="section-heading-row video-heading-row">
         <h2 id="video-heading">Video</h2>
-        <Toggle
-          id={`playback-source-${lesson.code}`}
-          className="playback-source-toggle"
-          size="sm"
-          labelText="Playback source"
-          labelA={<SourceLabel icon={BareMetalServer}>Server</SourceLabel>}
-          labelB={<SourceLabel icon={LogoYoutube}>YouTube</SourceLabel>}
-          toggled={youtube}
-          disabled={source.mode === 'youtube'}
-          onToggle={(checked) => setUseYouTube(checked)}
-        />
+        <div className="video-heading-actions">
+          <PlaybackSourceSwitcher youtube={youtube} disabled={source.mode === 'youtube'} onChange={setUseYouTube} />
+          {youtube ? (
+            <Button kind="ghost" size="sm" renderIcon={LogoYoutube} href={watchUrl} target="_blank" rel="noreferrer">Open on YouTube</Button>
+          ) : !cached ? (
+            <IconButton
+              kind="ghost"
+              size="sm"
+              className="offline-header-button"
+              label={saving ? 'Saving…' : 'Save for offline'}
+              onClick={saveOffline}
+              disabled={saving || !navigator.onLine || !window.StudyMathsOffline}
+            >
+              <CloudDownload size={18} />
+            </IconButton>
+          ) : (
+            <IconButton kind="ghost" size="sm" className="offline-header-button" label="Remove offline copy" onClick={removeOffline}>
+              <TrashCan size={18} />
+            </IconButton>
+          )}
+        </div>
       </div>
       <p className="video-title">{source.title || lesson.video.title}</p>
       {youtube ? (
@@ -232,89 +303,83 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
                   }}
                 />
               </div>
-              <div className="player-control-bar youtube-player-bar">
-                <a className="text-link player-watch-link" href={watchUrl} target="_blank" rel="noreferrer">Open on YouTube</a>
-                {speedControl}
-              </div>
+              <div className="player-control-bar youtube-player-bar">{speedControl}</div>
             </div>
           </Tile>
-          {source.mode === 'local' && <InlineNotification kind="info" title="Playback failed" subtitle="Trying YouTube." lowContrast />}
           {!navigator.onLine && <InlineNotification kind="info" title="Offline" subtitle="YouTube requires an internet connection." lowContrast />}
         </>
       ) : (
-        <>
-          <Tile className="video-tile">
-            <div className="video-player-shell" ref={playerShellRef}>
-              <div className="video-frame">
-                <video
-                  ref={videoRef}
-                  key={streamUrl}
-                  preload="metadata"
-                  playsInline
-                  data-testid="local-video"
-                  aria-label="Local lesson video"
-                  onLoadedMetadata={(event) => {
-                    event.currentTarget.playbackRate = playbackRate;
-                    setDuration(event.currentTarget.duration);
-                    setCurrentTime(event.currentTarget.currentTime);
-                  }}
-                  onDurationChange={(event) => setDuration(event.currentTarget.duration)}
-                  onTimeUpdate={(event) => {
-                    setCurrentTime(event.currentTarget.currentTime);
-                    saveTime(event.currentTarget.currentTime);
-                  }}
-                  onPlay={() => setPlaying(true)}
-                  onPause={(event) => {
-                    setPlaying(false);
-                    saveTime(event.currentTarget.currentTime);
-                  }}
-                  onEnded={() => {
-                    setPlaying(false);
-                    onComplete?.();
-                  }}
-                  onError={() => {
-                    if (!offlineUrl && navigator.onLine) setUseYouTube(true);
-                    else setOfflineMessage('This video could not be played offline.');
-                  }}
-                >
-                  <source src={streamUrl} type="video/mp4" />
-                  Your browser does not support video.
-                </video>
-              </div>
-              <div className="player-control-bar">
-                <IconButton kind="ghost" size="sm" className="player-icon-button" label={playing ? 'Pause' : 'Play'} onClick={togglePlay}>
-                  {playing ? <Pause size={20} /> : <Play size={20} />}
-                </IconButton>
-                <input
-                  className="player-seek"
-                  type="range"
-                  aria-label="Seek video"
-                  min={0}
-                  max={duration || 0}
-                  step={0.1}
-                  value={Math.min(currentTime, duration || 0)}
-                  onChange={seek}
-                />
-                <span className="player-time">{formatTime(currentTime)} / {formatTime(duration)}</span>
-                <IconButton kind="ghost" size="sm" className="player-icon-button" label={muted ? 'Unmute' : 'Mute'} onClick={toggleMute}>
-                  {muted ? <VolumeMute size={20} /> : <VolumeUp size={20} />}
-                </IconButton>
-                <IconButton kind="ghost" size="sm" className="player-icon-button" label="Enter fullscreen" onClick={toggleFullscreen}>
-                  <Maximize size={20} />
-                </IconButton>
-                {speedControl}
-              </div>
+        <Tile className="video-tile">
+          <div className="video-player-shell local-player-shell" ref={playerShellRef}>
+            <div className="video-frame">
+              <video
+                ref={videoRef}
+                key={streamUrl}
+                preload="metadata"
+                playsInline
+                data-testid="local-video"
+                aria-label="Local lesson video. Click to play or pause"
+                tabIndex={0}
+                onClick={togglePlay}
+                onKeyDown={(event) => {
+                  if (event.key === ' ' || event.key === 'Enter') {
+                    event.preventDefault();
+                    togglePlay();
+                  }
+                }}
+                onLoadedMetadata={(event) => {
+                  event.currentTarget.playbackRate = playbackRate;
+                  setDuration(event.currentTarget.duration);
+                  setCurrentTime(event.currentTarget.currentTime);
+                }}
+                onDurationChange={(event) => setDuration(event.currentTarget.duration)}
+                onTimeUpdate={(event) => {
+                  setCurrentTime(event.currentTarget.currentTime);
+                  saveTime(event.currentTarget.currentTime);
+                }}
+                onPlay={() => setPlaying(true)}
+                onPause={(event) => {
+                  setPlaying(false);
+                  saveTime(event.currentTarget.currentTime);
+                }}
+                onEnded={() => {
+                  setPlaying(false);
+                  onComplete?.();
+                }}
+                onError={() => {
+                  if (!offlineUrl && navigator.onLine) setUseYouTube(true);
+                  else setOfflineMessage('This video could not be played offline.');
+                }}
+              >
+                <source src={streamUrl} type="video/mp4" />
+                Your browser does not support video.
+              </video>
             </div>
-          </Tile>
-          <div className="offline-actions">
-            {!cached && (
-              <Button kind="ghost" size="sm" onClick={saveOffline} disabled={saving || !navigator.onLine || !window.StudyMathsOffline}>
-                {saving ? 'Saving…' : 'Save for offline'}
-              </Button>
-            )}
-            {cached && <Button kind="ghost" size="sm" onClick={removeOffline}>Remove offline copy</Button>}
+            <div className="player-control-bar">
+              <IconButton kind="ghost" size="sm" className="player-icon-button" label={playing ? 'Pause' : 'Play'} onClick={togglePlay}>
+                {playing ? <Pause size={20} /> : <Play size={20} />}
+              </IconButton>
+              <input
+                className="player-seek"
+                type="range"
+                aria-label="Seek video"
+                min={0}
+                max={duration || 0}
+                step={0.1}
+                value={Math.min(currentTime, duration || 0)}
+                onChange={seek}
+              />
+              <span className="player-time">{formatTime(currentTime)} / {formatTime(duration)}</span>
+              <IconButton kind="ghost" size="sm" className="player-icon-button" label={muted ? 'Unmute' : 'Mute'} onClick={toggleMute}>
+                {muted ? <VolumeMute size={20} /> : <VolumeUp size={20} />}
+              </IconButton>
+              <IconButton kind="ghost" size="sm" className="player-icon-button" label={fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'} onClick={toggleFullscreen}>
+                {fullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
+              </IconButton>
+              {speedControl}
+            </div>
           </div>
-        </>
+        </Tile>
       )}
       {playbackRateError && <InlineNotification kind="info" title="Playback speed" subtitle={playbackRateError} lowContrast />}
       {offlineMessage && <InlineNotification kind="info" title="Offline playback" subtitle={offlineMessage} lowContrast />}

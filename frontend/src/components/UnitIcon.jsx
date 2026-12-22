@@ -1,13 +1,16 @@
+import { artworkSource } from '../utils/browser';
+
 const UNIT_ICON_SOURCES = {
-  1: '/images/units/unit-1.svg',
-  2: '/images/units/unit-2.svg',
-  3: '/images/units/unit-3.svg',
-  4: '/images/units/unit-4.svg',
+  1: { svg: '/images/units/unit-1.svg', png: '/images/units/unit-1.png' },
+  2: { svg: '/images/units/unit-2.svg', png: '/images/units/unit-2.png' },
+  3: { svg: '/images/units/unit-3.svg', png: '/images/units/unit-3.png' },
+  4: { svg: '/images/units/unit-4.svg', png: '/images/units/unit-4.png' },
 };
 
 export function UnitIcon({ unit, className = '' }) {
-  const source = UNIT_ICON_SOURCES[Number(unit)];
-  if (!source) return null;
+  const sources = UNIT_ICON_SOURCES[Number(unit)];
+  if (!sources) return null;
+  const source = artworkSource(sources.svg, sources.png);
   return <img src={source} alt="" aria-hidden="true" className={`unit-icon ${className}`.trim()} />;
 }
 

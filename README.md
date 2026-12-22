@@ -124,4 +124,4 @@ See `deploy/README.md` for the systemd service, reverse-proxy example, and Cloud
 
 ## Artwork
 
-The homepage uses the supplied hero artwork, the four supplied unit SVGs appear beside syllabus codes and on unit cards, and the supplied app-icon sheet is available as SVG plus 16, 32, 48, 180, 192, 512, and 1024 px PNGs. Lesson thumbnails are local copies of the official YouTube images; see `scripts/download_thumbnails.py` to refresh them.
+The homepage uses the supplied hero artwork, the four supplied unit SVGs appear in thumbnail frames and on unit cards, and the supplied app-icon sheet is available as SVG plus 16, 32, 48, 180, 192, 512, 1024, and 2000 px PNGs. Native-resolution PNG fallbacks are used for Safari’s SVG/3D-transform rendering issues. Lesson thumbnails are local copies of the official YouTube images; see `scripts/download_thumbnails.py` to refresh them.
