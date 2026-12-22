@@ -47,6 +47,8 @@ try {
   await expectDesmos(page, 2);
 
   await page.goto(`${baseURL}/lesson/1.1.5`);
+  assert.ok(await page.locator('.katex').count() > 0, 'Expected KaTeX-rendered maths');
+  assert.equal(await page.getByTestId('app-version').textContent(), 'v1.1.0');
   const localVideo = page.getByTestId('local-video');
   await localVideo.waitFor();
   await page.waitForFunction(() => document.querySelector('[data-testid="local-video"]')?.readyState >= 1);
@@ -87,6 +89,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/lesson/2.3.6`);
   await page.getByRole('heading', { name: 'Practice questions' }).waitFor();
+  assert.ok(await page.locator('.mobile-tab-bar').isVisible(), 'Expected the mobile bottom tab bar');
   const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   assert.ok(horizontalOverflow <= 1, `Mobile layout overflows by ${horizontalOverflow}px`);
   await page.setViewportSize({ width: 1280, height: 900 });
