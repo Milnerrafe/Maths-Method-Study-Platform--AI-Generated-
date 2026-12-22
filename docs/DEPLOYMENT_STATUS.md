@@ -5,7 +5,7 @@
 - **Public URL:** https://studymaths.intelligencesystems.org/
 - **LAN URL:** http://192.168.20.3:8000/
 - **Health:** `/api/health` returns `{"status":"ok","lessons":178,"database":"sqlite"}`.
-- **Release:** user release `1.8.50`, deployed commit `cdc2cb9`; commit tag `v1.7.50` and user-release tag `v1.8.50` are local tags.
+- **Release:** user release `1.9.52`, deployed commit `05e56ff`; commit tag `v1.8.52` and user-release tag `v1.9.52` are local tags.
 - **Install location:** `/opt/study-maths`
 - **Service:** `study-maths.service` is enabled and active under systemd.
 - **Listener:** Gunicorn on `0.0.0.0:8000`.
@@ -20,16 +20,17 @@
 - The transcript index contains 150 available Downey SRT transcripts. Full cleaned transcripts remain in the ignored `server/transcripts/` directory.
 - All 178 lessons reference local encoded MP4s, covering 150 unique videos. Every encoded duration matches its full source duration, and all 150 remote files match the local size manifest.
 - Lesson video playback does not use YouTube iframes. All 150 unique official YouTube thumbnails are stored locally and served from `/images/thumbnails/`; the public browser audit observed zero YouTube network requests.
-- The supplied hero artwork and four unit SVGs are deployed. Unit icons appear beside syllabus codes and on unit cards. The supplied app-icon sheet is deployed as SVG and 16, 32, 48, 180, 192, 512, and 1024 px PNGs, with PWA and Apple touch-icon references.
+- The supplied hero artwork and four unit SVGs are deployed. Rounded unit icons and syllabus numbers sit inside thumbnail frames with corner offsets; unit cards use plain Carbon-style metadata rather than pills. The supplied app-icon sheet is deployed as SVG and 16, 32, 48, 180, 192, 512, and 1024 px PNGs, with PWA and Apple touch-icon references.
+- Grid/list and Server/YouTube controls use Carbon toggles. The custom player includes play, seek, mute, fullscreen, and integrated playback-speed controls; the local-video tag has been removed.
 - Semantic search is active with the `BAAI/bge-small-en-v1.5` model and the rebuilt 178-lesson index.
 
 ## Verification
 
 - Eleven Flask/SQLite tests pass.
-- The production frontend build passes at version `1.8.50`.
+- The production frontend build passes at version `1.9.52`.
 - Local and public browser smoke tests pass, including account creation, practice questions, progress persistence, Desmos, and local video playback preferences.
-- Local and public asset browser tests pass for all 150 local thumbnails, unit icons beside syllabus codes, hero artwork, PWA icons, and mobile layout.
-- Local and public PWA tests pass for manifest/widgets, offline video, and offline progress synchronization.
+- Local and public asset browser tests pass for all 150 local thumbnails, thumbnail unit/code badges, Carbon view/source toggles, hero artwork, PWA icons, and mobile layout.
+- Local and public PWA tests pass for manifest/widgets, offline video, and offline progress synchronization. The public PWA test passed on rerun after an initial timing failure.
 - Local and public accessibility audits report zero violation types across all tested pages.
 - All 178 public lesson video-source endpoints return local mode, and the public browser audit confirmed playable local video in every lesson with no YouTube iframe or YouTube network requests.
 - All 150 public thumbnail URLs and all 14 branding/static asset checks returned valid image or manifest responses.
@@ -48,4 +49,4 @@ The current LAN deployment uses `SESSION_COOKIE_SECURE=0` so login works over pl
 
 ## Artwork
 
-The supplied unit SVGs, full hero artwork sheet, and full app-icon sheet are deployed unchanged. Official YouTube thumbnails are downloaded by `scripts/download_thumbnails.py` and stored in `frontend/public/images/thumbnails/`; see `README.md` for the refresh command.
+The supplied unit SVGs, full hero artwork sheet, and full app-icon sheet are deployed unchanged. Rounded unit icons and syllabus numbers are overlaid on thumbnail frames; the header keeps light text and login-icon contrast on hover. Official YouTube thumbnails are downloaded by `scripts/download_thumbnails.py` and stored in `frontend/public/images/thumbnails/`; see `README.md` for the refresh command.
