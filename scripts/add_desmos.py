@@ -161,6 +161,55 @@ INTEGRAL_QUESTION = config('Area under y = 2x from 0 to 1', [
     {'id': 'shaded-area', 'latex': '0 <= y <= 2*x', 'color': '#78a9ff'},
 ], {'left': -1, 'right': 2, 'bottom': -1, 'top': 3})
 
+UNIT_CIRCLE = config('Explore the unit circle with an angle slider', [
+    slider('t', 't=0', 0, 6.283, 0.1),
+    {'id': 'circle', 'latex': 'x^2+y^2=1', 'color': '#0f62fe'},
+    {'id': 'x-coordinate', 'latex': 'x=cos(t)', 'color': '#da1e28'},
+    {'id': 'y-coordinate', 'latex': 'y=sin(t)', 'color': '#6f42c1'},
+], {'left': -2, 'right': 2, 'bottom': -2, 'top': 2})
+
+FIRST_PRINCIPLES = config('Approach the derivative as h approaches zero', [
+    slider('h', 'h=1', 0.1, 3, 0.1),
+    {'id': 'curve', 'latex': 'y=x^2', 'color': '#0f62fe'},
+    {'id': 'difference-quotient', 'latex': 'y=((x+h)^2-x^2)/h', 'color': '#da1e28'},
+    {'id': 'derivative', 'latex': 'y=2*x', 'color': '#6f42c1'},
+], {'left': -5, 'right': 5, 'bottom': -5, 'top': 10})
+
+CHAIN_RULE = config('Compare a composite function with its chain-rule derivative', [
+    {'id': 'composite', 'latex': 'y=(x^2+1)^3', 'color': '#0f62fe'},
+    {'id': 'derivative', 'latex': 'y=3*(x^2+1)^2*(2*x)', 'color': '#da1e28'},
+], {'left': -3, 'right': 3, 'bottom': -5, 'top': 30})
+
+EXPONENTIAL_EQUATION = config('Solve an exponential equation graphically', [
+    slider('a', 'a=2', 1.1, 4, 0.1),
+    {'id': 'exponential', 'latex': 'y=a^x', 'color': '#0f62fe'},
+    {'id': 'target', 'latex': 'y=8', 'color': '#da1e28'},
+], {'left': -2, 'right': 5, 'bottom': -2, 'top': 12})
+
+FRACTIONAL_INDICES = config('Compare roots with fractional exponents', [
+    slider('n', 'n=2', 2, 5, 1),
+    {'id': 'root', 'latex': 'y=x^(1/n)', 'color': '#0f62fe'},
+    {'id': 'power', 'latex': 'y=x^n', 'color': '#da1e28'},
+], {'left': -3, 'right': 3, 'bottom': -3, 'top': 10})
+
+REVERSE_DERIVATIVE = config('Connect anti-differentiation with a family of curves', [
+    slider('c', 'c=0', -3, 3, 0.5),
+    {'id': 'derivative', 'latex': 'y=2*x', 'color': '#da1e28'},
+    {'id': 'antiderivative', 'latex': 'y=x^2+c', 'color': '#0f62fe'},
+], {'left': -5, 'right': 5, 'bottom': -5, 'top': 15})
+
+LOG_EQUATION = config('Solve a logarithmic equation graphically', [
+    {'id': 'logarithm', 'latex': 'y=ln(x)', 'color': '#0f62fe'},
+    {'id': 'target', 'latex': 'y=2', 'color': '#da1e28'},
+], {'left': 0.01, 'right': 10, 'bottom': -2, 'top': 5})
+
+STANDARD_NORMAL = config('Explore the standard normal density', [
+    slider('z', 'z=0', -4, 4, 0.1),
+    {'id': 'normal', 'latex': 'y=1/sqrt(2*pi)*exp(-x^2/2)', 'color': '#0f62fe'},
+    {'id': 'marker', 'latex': 'x=z', 'color': '#da1e28'},
+], {'left': -5, 'right': 5, 'bottom': -0.1, 'top': 0.5})
+
+
 LESSON_EXAMPLES = {
     '1.2.1': LINEAR,
     '1.2.4': QUADRATIC,
@@ -182,12 +231,46 @@ LESSON_EXAMPLES = {
     '4.1.6': LOGARITHM,
     '4.2.6': NORMAL,
     '4.3.5': SAMPLING,
+    '1.2.2': LINEAR,
+    '1.2.5': QUADRATIC,
+    '1.2.7': DISCRIMINANT_QUESTION,
+    '1.2.17': UNIT_CIRCLE,
+    '1.3.2': UNIT_CIRCLE,
+    '1.3.7': UNIT_CIRCLE,
+    '1.3.10': TRIG,
+    '1.3.11': TRIG,
+    '2.1.2': FRACTIONAL_INDICES,
+    '2.1.7': EXPONENTIAL_EQUATION,
+    '2.2.1': ARITHMETIC,
+    '2.2.5': GEOMETRIC,
+    '2.3.1': FIRST_PRINCIPLES,
+    '2.3.5': FIRST_PRINCIPLES,
+    '2.3.7': DERIVATIVE,
+    '2.3.8': DERIVATIVE,
+    '2.3.17': TANGENT,
+    '3.1.8': CHAIN_RULE,
+    '3.1.9': CHAIN_RULE,
+    '3.2.1': REVERSE_DERIVATIVE,
+    '3.2.2': REVERSE_DERIVATIVE,
+    '3.2.3': REVERSE_DERIVATIVE,
+    '4.1.7': LOG_EQUATION,
+    '4.1.9': LOGARITHM,
+    '4.2.2': STANDARD_NORMAL,
+    '4.2.7': STANDARD_NORMAL,
+    '4.3.4': SAMPLING,
+    '4.3.8': SAMPLING,
 }
 
 QUESTION_EXAMPLES = {
     ('1.2.4', 1): DISCRIMINANT_QUESTION,
     ('2.3.6', 1): TANGENT_QUESTION,
     ('3.2.10', 1): INTEGRAL_QUESTION,
+    ('1.2.7', 1): DISCRIMINANT_QUESTION,
+    ('2.3.1', 1): FIRST_PRINCIPLES,
+    ('2.3.5', 1): FIRST_PRINCIPLES,
+    ('3.1.8', 1): CHAIN_RULE,
+    ('3.2.1', 1): REVERSE_DERIVATIVE,
+    ('4.1.7', 1): LOG_EQUATION,
 }
 
 
