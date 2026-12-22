@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, InlineNotification, RadioButton, RadioButtonGroup, Tag, Tile } from '@carbon/react';
 import { ArrowRight, Checkmark } from '@carbon/icons-react';
+import DesmosCalculator from './DesmosCalculator';
 
 export function InteractiveExample({ example, lessonCode }) {
   const [selected, setSelected] = useState('');
@@ -14,6 +15,7 @@ export function InteractiveExample({ example, lessonCode }) {
       <h2 id={`interactive-${lessonCode}`}>Interactive example</h2>
       <Tile className="example-tile">
         <p className="question-prompt">{example.prompt}</p>
+        {example.desmos && <DesmosCalculator config={example.desmos} lessonCode={lessonCode} />}
         <RadioButtonGroup name={`interactive-${lessonCode}`} legendText="Choose an answer" valueSelected={selected} onChange={setSelected} orientation="vertical">
           {example.options.map((option, index) => (
             <RadioButton
@@ -31,12 +33,13 @@ export function InteractiveExample({ example, lessonCode }) {
   );
 }
 
-export function WorkedExample({ example }) {
+export function WorkedExample({ example, lessonCode }) {
   return (
     <section className="learning-block" aria-labelledby="worked-example-heading">
       <h2 id="worked-example-heading">Worked example</h2>
       <Tile className="example-tile worked-example">
         <h3>{example.title}</h3><p>{example.statement}</p>
+        {example.desmos && <DesmosCalculator config={example.desmos} lessonCode={lessonCode} />}
         <ol className="steps-list">{example.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
         <div className="answer-callout"><Tag type="green">Answer</Tag><strong>{example.answer}</strong></div>
       </Tile>
@@ -82,6 +85,7 @@ export function PracticeQuestions({ questions, lessonCode, onComplete }) {
                   ))}
                 </RadioButtonGroup>
               </fieldset>
+              {question.desmos && <DesmosCalculator config={question.desmos} lessonCode={`${lessonCode}-q${questionIndex}`} />}
               {submitted && <div className={`answer-feedback ${isCorrect ? 'correct' : 'incorrect'}`}><strong>{isCorrect ? <><Checkmark size={16} /> Correct</> : `Correct answer: ${question.options[question.answer]}`}</strong><p>{question.explanation}</p></div>}
             </Tile>
           );

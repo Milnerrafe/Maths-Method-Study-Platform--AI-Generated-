@@ -17,6 +17,7 @@ class StudyMathsApiTest(unittest.TestCase):
             'SECRET_KEY': 'test-secret',
             'DATABASE': str(root / 'test.sqlite3'),
             'VIDEO_DIR': str(self.video_dir),
+            'DESMOS_API_KEY': 'test-desmos-key',
         })
         self.client = self.app.test_client()
 
@@ -73,6 +74,15 @@ class StudyMathsApiTest(unittest.TestCase):
         self.assertEqual(self.client.get('/api/continue').get_json()['lesson']['code'], '2.3.7')
         self.client.put('/api/progress/2.3.7', json={'status': 'in_progress'})
         self.assertEqual(self.client.get('/api/continue').get_json()['lesson']['code'], '2.3.7')
+
+    def test_desmos_configuration_and_curated_examples(self):
+        response = self.client.get('/api/desmos/config')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json(), {'enabled': True, 'apiKey': 'test-desmos-key'})
+        lesson = self.client.get('/api/lessons/2.3.9').get_json()['lesson']
+        self.assertEqual(lesson['interactive']['desmos']['title'], 'Move the tangent point on y = x²')
+        question_lesson = self.client.get('/api/lessons/2.3.6').get_json()['lesson']
+        self.assertIn('desmos', question_lesson['questions'][1])
 
     def test_playback_rate_preference(self):
         unauthorized = self.client.put('/api/account/playback-rate', json={'playbackRate': 1.5})

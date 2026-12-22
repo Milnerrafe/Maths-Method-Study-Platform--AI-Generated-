@@ -13,6 +13,15 @@ const page = await browser.newPage();
 const pageErrors = [];
 page.on('pageerror', (error) => pageErrors.push(error.message));
 
+async function expectDesmos(target, count = 1) {
+  const calculators = target.locator('[data-testid="desmos-calculator"]');
+  await calculators.first().waitFor({ timeout: 60000 });
+  await target.waitForFunction((expected) => {
+    const elements = [...document.querySelectorAll('[data-testid="desmos-calculator"]')];
+    return elements.length === expected && elements.every((element) => element.children.length > 0);
+  }, count, { timeout: 60000 });
+}
+
 async function expectVideoRate(target, rate) {
   const video = target.getByTestId('local-video');
   await video.waitFor();
@@ -30,6 +39,12 @@ try {
   await page.locator('#password').fill('password123');
   await page.locator('form button[type="submit"]').click();
   await page.waitForURL(`${baseURL}/`);
+
+  await page.goto(`${baseURL}/lesson/2.3.9`);
+  await expectDesmos(page);
+  assert.equal(await page.locator('.desmos-heading h3').textContent(), 'Move the tangent point on y = x²');
+  await page.goto(`${baseURL}/lesson/3.2.10`);
+  await expectDesmos(page, 2);
 
   await page.goto(`${baseURL}/lesson/1.1.5`);
   const localVideo = page.getByTestId('local-video');
@@ -103,7 +118,7 @@ try {
   }
 
   assert.deepEqual(pageErrors, []);
-  console.log(`Browser smoke test passed: account ${email}, local 3x account preference and guest browser preference persisted.`);
+  console.log(`Browser smoke test passed: account ${email}, Desmos calculators, local 3x account preference and guest browser preference persisted.`);
 } finally {
   await browser.close();
 }

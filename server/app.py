@@ -69,6 +69,7 @@ def create_app(test_config: dict | None = None) -> Flask:
         DATABASE=os.environ.get("DATABASE_PATH", str(BASE_DIR / "data" / "study_maths.sqlite3")),
         VIDEO_DIR=os.environ.get("VIDEO_DIR", str(BASE_DIR / "videos")),
         YOUTUBE_CHANNEL_ID=os.environ.get("YOUTUBE_CHANNEL_ID", "UCq0EGvLTyy-LLT1oUSO_0FQ"),
+        DESMOS_API_KEY=os.environ.get("DESMOS_API_KEY", ""),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "0") == "1",
@@ -178,6 +179,15 @@ def create_app(test_config: dict | None = None) -> Flask:
         return get_db().execute(
             "SELECT * FROM progress WHERE user_id = ? AND lesson_code = ?", (user_id, code)
         ).fetchone()
+
+    @app.get("/api/desmos/config")
+    def desmos_config():
+        # Desmos calculator.js is a browser API; its key is intentionally
+        # delivered at runtime from the server environment, never committed.
+        return jsonify({
+            "enabled": bool(app.config["DESMOS_API_KEY"]),
+            "apiKey": app.config["DESMOS_API_KEY"],
+        })
 
     @app.get("/api/health")
     def health():

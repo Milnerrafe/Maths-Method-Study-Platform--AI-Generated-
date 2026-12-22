@@ -1306,7 +1306,41 @@
           "(1, 2)"
         ],
         "answer": 0,
-        "explanation": "The vertex form y = a(x − b)² + c has turning point (b, c)."
+        "explanation": "The vertex form y = a(x − b)² + c has turning point (b, c).",
+        "desmos": {
+          "title": "Explore slope and intercept",
+          "expressions": [
+            {
+              "id": "m",
+              "latex": "m=2",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "c",
+              "latex": "c=1",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "line",
+              "latex": "y=m*x+c",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": -10,
+            "right": 10,
+            "bottom": -10,
+            "top": 10
+          }
+        }
       },
       "workedExample": {
         "title": "Equation of a line",
@@ -1543,7 +1577,50 @@
           "(1, 2)"
         ],
         "answer": 0,
-        "explanation": "The vertex form y = a(x − b)² + c has turning point (b, c)."
+        "explanation": "The vertex form y = a(x − b)² + c has turning point (b, c).",
+        "desmos": {
+          "title": "Explore quadratic transformations",
+          "expressions": [
+            {
+              "id": "a",
+              "latex": "a=1",
+              "sliderBounds": {
+                "min": -3,
+                "max": 3,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "b",
+              "latex": "b=2",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "c",
+              "latex": "c=1",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "parabola",
+              "latex": "y=a*(x-b)^2+c",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": -10,
+            "right": 10,
+            "bottom": -10,
+            "top": 10
+          }
+        }
       },
       "workedExample": {
         "title": "Equation of a line",
@@ -1576,7 +1653,33 @@
             "8"
           ],
           "answer": 0,
-          "explanation": "b² − 4ac = (−4)² − 4(1)(4) = 0."
+          "explanation": "b² − 4ac = (−4)² − 4(1)(4) = 0.",
+          "desmos": {
+            "title": "Discriminant: x² − 4x + 4",
+            "expressions": [
+              {
+                "id": "curve",
+                "latex": "y=x^2-4*x+4",
+                "color": "#0f62fe"
+              },
+              {
+                "id": "x-axis",
+                "latex": "y=0",
+                "color": "#da1e28"
+              },
+              {
+                "id": "derivative",
+                "latex": "y=2*x-4",
+                "color": "#6f42c1"
+              }
+            ],
+            "bounds": {
+              "left": -2,
+              "right": 6,
+              "bottom": -2,
+              "top": 6
+            }
+          }
         },
         {
           "prompt": "Which graph passes the vertical line test?",
@@ -2965,7 +3068,45 @@
           "(1, 2)"
         ],
         "answer": 0,
-        "explanation": "The vertex form y = a(x − b)² + c has turning point (b, c)."
+        "explanation": "The vertex form y = a(x − b)² + c has turning point (b, c).",
+        "desmos": {
+          "title": "Translate a function graph",
+          "expressions": [
+            {
+              "id": "a",
+              "latex": "a=1",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "b",
+              "latex": "b=1",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "f",
+              "latex": "f(x)=x^2"
+            },
+            {
+              "id": "translated",
+              "latex": "y=f(x-a)+b",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": -10,
+            "right": 10,
+            "bottom": -10,
+            "top": 10
+          }
+        }
       },
       "workedExample": {
         "title": "Equation of a line",
@@ -3834,7 +3975,53 @@
           "180π"
         ],
         "answer": 0,
-        "explanation": "180° is exactly half a full turn, so it equals π radians."
+        "explanation": "180° is exactly half a full turn, so it equals π radians.",
+        "desmos": {
+          "title": "Explore trigonometric graph transformations",
+          "expressions": [
+            {
+              "id": "a",
+              "latex": "a=1",
+              "sliderBounds": {
+                "min": -3,
+                "max": 3,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "b",
+              "latex": "b=1",
+              "sliderBounds": {
+                "min": 0.1,
+                "max": 3,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "c",
+              "latex": "c=0",
+              "sliderBounds": {
+                "min": -6,
+                "max": 6,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "trig",
+              "latex": "y=a*sin(b*(x-c))",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": -12,
+            "right": 12,
+            "bottom": -4,
+            "top": 4
+          },
+          "settings": {
+            "degreeMode": false
+          }
+        }
       },
       "workedExample": {
         "title": "Arc length",
@@ -4782,7 +4969,41 @@
           "−1/4"
         ],
         "answer": 0,
-        "explanation": "A negative index means reciprocal: 2⁻² = 1/2² = 1/4."
+        "explanation": "A negative index means reciprocal: 2⁻² = 1/2² = 1/4.",
+        "desmos": {
+          "title": "Explore exponential growth and translation",
+          "expressions": [
+            {
+              "id": "a",
+              "latex": "a=2",
+              "sliderBounds": {
+                "min": 0.1,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "b",
+              "latex": "b=0",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "exponential",
+              "latex": "y=a^x+b",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": -5,
+            "right": 5,
+            "bottom": -5,
+            "top": 10
+          }
+        }
       },
       "workedExample": {
         "title": "Compound growth",
@@ -5098,7 +5319,36 @@
           "48"
         ],
         "answer": 0,
-        "explanation": "t₄ = 3 × 2³ = 24."
+        "explanation": "t₄ = 3 × 2³ = 24.",
+        "desmos": {
+          "title": "Connect an arithmetic sequence to a linear model",
+          "expressions": [
+            {
+              "id": "n",
+              "latex": "n=1",
+              "sliderBounds": {
+                "min": 1,
+                "max": 10,
+                "step": 1
+              }
+            },
+            {
+              "id": "term",
+              "latex": "t_n=3+2*(n-1)"
+            },
+            {
+              "id": "model",
+              "latex": "y=3+2*(x-1)",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": 0,
+            "right": 10,
+            "bottom": 0,
+            "top": 25
+          }
+        }
       },
       "workedExample": {
         "title": "Sum of a geometric series",
@@ -5414,7 +5664,45 @@
           "48"
         ],
         "answer": 0,
-        "explanation": "t₄ = 3 × 2³ = 24."
+        "explanation": "t₄ = 3 × 2³ = 24.",
+        "desmos": {
+          "title": "Connect a geometric sequence to an exponential model",
+          "expressions": [
+            {
+              "id": "r",
+              "latex": "r=2",
+              "sliderBounds": {
+                "min": 0.1,
+                "max": 3,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "n",
+              "latex": "n=1",
+              "sliderBounds": {
+                "min": 1,
+                "max": 10,
+                "step": 1
+              }
+            },
+            {
+              "id": "term",
+              "latex": "t_n=3*r^(n-1)"
+            },
+            {
+              "id": "model",
+              "latex": "y=3*r^(x-1)",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": 0,
+            "right": 10,
+            "bottom": 0,
+            "top": 100
+          }
+        }
       },
       "workedExample": {
         "title": "Sum of a geometric series",
@@ -5967,7 +6255,37 @@
           "x⁴/4"
         ],
         "answer": 0,
-        "explanation": "Use the power rule: d/dx(x³) = 3x²."
+        "explanation": "Use the power rule: d/dx(x³) = 3x².",
+        "desmos": {
+          "title": "See how the secant slope changes",
+          "expressions": [
+            {
+              "id": "h",
+              "latex": "h=1",
+              "sliderBounds": {
+                "min": 0.1,
+                "max": 4,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "curve",
+              "latex": "y=x^2",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "secant",
+              "latex": "y=((1+h)^2-1)/h*(x-1)+1",
+              "color": "#da1e28"
+            }
+          ],
+          "bounds": {
+            "left": -5,
+            "right": 5,
+            "bottom": -5,
+            "top": 10
+          }
+        }
       },
       "workedExample": {
         "title": "Tangent to a curve",
@@ -6125,7 +6443,28 @@
           "x⁴/4"
         ],
         "answer": 0,
-        "explanation": "Use the power rule: d/dx(x³) = 3x²."
+        "explanation": "Use the power rule: d/dx(x³) = 3x².",
+        "desmos": {
+          "title": "Compare a function with its derivative",
+          "expressions": [
+            {
+              "id": "curve",
+              "latex": "y=x^2",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "derivative",
+              "latex": "y=2*x",
+              "color": "#da1e28"
+            }
+          ],
+          "bounds": {
+            "left": -5,
+            "right": 5,
+            "bottom": -5,
+            "top": 10
+          }
+        }
       },
       "workedExample": {
         "title": "Tangent to a curve",
@@ -6158,7 +6497,37 @@
             "A y-intercept"
           ],
           "answer": 0,
-          "explanation": "The derivative is the instantaneous rate of change and tangent gradient."
+          "explanation": "The derivative is the instantaneous rate of change and tangent gradient.",
+          "desmos": {
+            "title": "Derivative as tangent gradient",
+            "expressions": [
+              {
+                "id": "a",
+                "latex": "a=3",
+                "sliderBounds": {
+                  "min": -5,
+                  "max": 5,
+                  "step": 0.1
+                }
+              },
+              {
+                "id": "curve",
+                "latex": "y=x^2",
+                "color": "#0f62fe"
+              },
+              {
+                "id": "tangent",
+                "latex": "y=2*a*(x-a)+a^2",
+                "color": "#da1e28"
+              }
+            ],
+            "bounds": {
+              "left": -6,
+              "right": 6,
+              "bottom": -6,
+              "top": 15
+            }
+          }
         },
         {
           "prompt": "If displacement is s = t³, what is velocity?",
@@ -6362,7 +6731,37 @@
           "x⁴/4"
         ],
         "answer": 0,
-        "explanation": "Use the power rule: d/dx(x³) = 3x²."
+        "explanation": "Use the power rule: d/dx(x³) = 3x².",
+        "desmos": {
+          "title": "Move the tangent point on y = x²",
+          "expressions": [
+            {
+              "id": "a",
+              "latex": "a=3",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "curve",
+              "latex": "y=x^2",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "tangent",
+              "latex": "y=2*a*(x-a)+a^2",
+              "color": "#da1e28"
+            }
+          ],
+          "bounds": {
+            "left": -6,
+            "right": 6,
+            "bottom": -6,
+            "top": 15
+          }
+        }
       },
       "workedExample": {
         "title": "Tangent to a curve",
@@ -6599,7 +6998,37 @@
           "x⁴/4"
         ],
         "answer": 0,
-        "explanation": "Use the power rule: d/dx(x³) = 3x²."
+        "explanation": "Use the power rule: d/dx(x³) = 3x².",
+        "desmos": {
+          "title": "Visual check of the power rule",
+          "expressions": [
+            {
+              "id": "n",
+              "latex": "n=3",
+              "sliderBounds": {
+                "min": 1,
+                "max": 5,
+                "step": 1
+              }
+            },
+            {
+              "id": "power",
+              "latex": "y=x^n",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "derivative",
+              "latex": "y=n*x^(n-1)",
+              "color": "#da1e28"
+            }
+          ],
+          "bounds": {
+            "left": -5,
+            "right": 5,
+            "bottom": -5,
+            "top": 10
+          }
+        }
       },
       "workedExample": {
         "title": "Tangent to a curve",
@@ -7231,7 +7660,28 @@
           "x⁴/4"
         ],
         "answer": 0,
-        "explanation": "Use the power rule: d/dx(x³) = 3x²."
+        "explanation": "Use the power rule: d/dx(x³) = 3x².",
+        "desmos": {
+          "title": "Stationary points and the first derivative",
+          "expressions": [
+            {
+              "id": "curve",
+              "latex": "y=x^3-3*x",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "derivative",
+              "latex": "y=3*x^2-3",
+              "color": "#da1e28"
+            }
+          ],
+          "bounds": {
+            "left": -6,
+            "right": 6,
+            "bottom": -10,
+            "top": 10
+          }
+        }
       },
       "workedExample": {
         "title": "Tangent to a curve",
@@ -8416,7 +8866,28 @@
           "e"
         ],
         "answer": 0,
-        "explanation": "e is the unique base for which the derivative of aˣ at zero is 1."
+        "explanation": "e is the unique base for which the derivative of aˣ at zero is 1.",
+        "desmos": {
+          "title": "Second derivative and concavity",
+          "expressions": [
+            {
+              "id": "curve",
+              "latex": "y=x^3",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "second-derivative",
+              "latex": "y=6*x",
+              "color": "#da1e28"
+            }
+          ],
+          "bounds": {
+            "left": -5,
+            "right": 5,
+            "bottom": -15,
+            "top": 15
+          }
+        }
       },
       "workedExample": {
         "title": "Chain rule",
@@ -8495,7 +8966,33 @@
           "e"
         ],
         "answer": 0,
-        "explanation": "e is the unique base for which the derivative of aˣ at zero is 1."
+        "explanation": "e is the unique base for which the derivative of aˣ at zero is 1.",
+        "desmos": {
+          "title": "Second derivative test explorer",
+          "expressions": [
+            {
+              "id": "curve",
+              "latex": "y=x^3-3*x",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "first-derivative",
+              "latex": "y=3*x^2-3",
+              "color": "#da1e28"
+            },
+            {
+              "id": "second-derivative",
+              "latex": "y=6*x",
+              "color": "#6f42c1"
+            }
+          ],
+          "bounds": {
+            "left": -6,
+            "right": 6,
+            "bottom": -10,
+            "top": 10
+          }
+        }
       },
       "workedExample": {
         "title": "Chain rule",
@@ -9443,7 +9940,32 @@
           "x²/2 + C"
         ],
         "answer": 0,
-        "explanation": "Increase the power and divide by the new power: x³/3 + C."
+        "explanation": "Increase the power and divide by the new power: x³/3 + C.",
+        "desmos": {
+          "title": "Area under y = x² from 0 to 2",
+          "expressions": [
+            {
+              "id": "curve",
+              "latex": "y=x^2",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "bounds",
+              "latex": "0 <= x <= 2"
+            },
+            {
+              "id": "shaded-area",
+              "latex": "0 <= y <= x^2",
+              "color": "#78a9ff"
+            }
+          ],
+          "bounds": {
+            "left": -1,
+            "right": 3,
+            "bottom": -1,
+            "top": 5
+          }
+        }
       },
       "workedExample": {
         "title": "Definite integral",
@@ -9476,7 +9998,32 @@
             "0"
           ],
           "answer": 0,
-          "explanation": "[x²]₀¹ = 1 − 0 = 1."
+          "explanation": "[x²]₀¹ = 1 − 0 = 1.",
+          "desmos": {
+            "title": "Area under y = 2x from 0 to 1",
+            "expressions": [
+              {
+                "id": "curve",
+                "latex": "y=2*x",
+                "color": "#0f62fe"
+              },
+              {
+                "id": "bounds",
+                "latex": "0 <= x <= 1"
+              },
+              {
+                "id": "shaded-area",
+                "latex": "0 <= y <= 2*x",
+                "color": "#78a9ff"
+              }
+            ],
+            "bounds": {
+              "left": -1,
+              "right": 2,
+              "bottom": -1,
+              "top": 3
+            }
+          }
         },
         {
           "prompt": "What does the fundamental theorem connect?",
@@ -10233,7 +10780,37 @@
           "x²/2 + C"
         ],
         "answer": 0,
-        "explanation": "Increase the power and divide by the new power: x³/3 + C."
+        "explanation": "Increase the power and divide by the new power: x³/3 + C.",
+        "desmos": {
+          "title": "Area between two curves",
+          "expressions": [
+            {
+              "id": "parabola",
+              "latex": "y=x^2",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "line",
+              "latex": "y=x",
+              "color": "#da1e28"
+            },
+            {
+              "id": "bounds",
+              "latex": "0 <= x <= 1"
+            },
+            {
+              "id": "shaded-area",
+              "latex": "x^2 <= y <= x",
+              "color": "#78a9ff"
+            }
+          ],
+          "bounds": {
+            "left": -1,
+            "right": 2,
+            "bottom": -1,
+            "top": 2
+          }
+        }
       },
       "workedExample": {
         "title": "Definite integral",
@@ -10312,7 +10889,28 @@
           "x²/2 + C"
         ],
         "answer": 0,
-        "explanation": "Increase the power and divide by the new power: x³/3 + C."
+        "explanation": "Increase the power and divide by the new power: x³/3 + C.",
+        "desmos": {
+          "title": "Position and velocity graphs",
+          "expressions": [
+            {
+              "id": "position",
+              "latex": "y=x^2",
+              "color": "#0f62fe"
+            },
+            {
+              "id": "velocity",
+              "latex": "y=2*x",
+              "color": "#da1e28"
+            }
+          ],
+          "bounds": {
+            "left": -5,
+            "right": 5,
+            "bottom": -5,
+            "top": 15
+          }
+        }
       },
       "workedExample": {
         "title": "Definite integral",
@@ -12124,7 +12722,41 @@
           "1/3"
         ],
         "answer": 0,
-        "explanation": "The logarithm asks for the index: 2³ = 8, so the answer is 3."
+        "explanation": "The logarithm asks for the index: 2³ = 8, so the answer is 3.",
+        "desmos": {
+          "title": "Logarithm graph and translation",
+          "expressions": [
+            {
+              "id": "a",
+              "latex": "a=2",
+              "sliderBounds": {
+                "min": 1.1,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "b",
+              "latex": "b=0",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "logarithm",
+              "latex": "y=ln(x)/ln(a)+b",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": 0.01,
+            "right": 10,
+            "bottom": -5,
+            "top": 5
+          }
+        }
       },
       "workedExample": {
         "title": "Derivative of a natural logarithm",
@@ -13221,7 +13853,41 @@
           "1"
         ],
         "answer": 0,
-        "explanation": "Integrate: ∫₀^(1/2) 2x dx = [x²]₀^(1/2) = 1/4."
+        "explanation": "Integrate: ∫₀^(1/2) 2x dx = [x²]₀^(1/2) = 1/4.",
+        "desmos": {
+          "title": "Normal distribution explorer",
+          "expressions": [
+            {
+              "id": "mu",
+              "latex": "mu=0",
+              "sliderBounds": {
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "sigma",
+              "latex": "sigma=1",
+              "sliderBounds": {
+                "min": 0.1,
+                "max": 3,
+                "step": 0.1
+              }
+            },
+            {
+              "id": "normal",
+              "latex": "y=1/(sigma*sqrt(2*pi))*exp(-(x-mu)^2/(2*sigma^2))",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": -10,
+            "right": 10,
+            "bottom": -0.1,
+            "top": 1
+          }
+        }
       },
       "workedExample": {
         "title": "Expected value of a continuous variable",
@@ -13695,7 +14361,49 @@
           "0.04"
         ],
         "answer": 0,
-        "explanation": "The sample proportion is successes divided by sample size: 40/100 = 0.4."
+        "explanation": "The sample proportion is successes divided by sample size: 40/100 = 0.4.",
+        "desmos": {
+          "title": "Approximate sampling distribution of a proportion",
+          "expressions": [
+            {
+              "id": "p",
+              "latex": "p=0.5",
+              "sliderBounds": {
+                "min": 0.05,
+                "max": 0.95,
+                "step": 0.05
+              }
+            },
+            {
+              "id": "n",
+              "latex": "n=100",
+              "sliderBounds": {
+                "min": 10,
+                "max": 500,
+                "step": 10
+              }
+            },
+            {
+              "id": "mean",
+              "latex": "mu=p"
+            },
+            {
+              "id": "standard-deviation",
+              "latex": "sigma=sqrt(p*(1-p)/n)"
+            },
+            {
+              "id": "normal",
+              "latex": "y=1/(sigma*sqrt(2*pi))*exp(-(x-mu)^2/(2*sigma^2))",
+              "color": "#0f62fe"
+            }
+          ],
+          "bounds": {
+            "left": -0.2,
+            "right": 1.2,
+            "bottom": 0,
+            "top": 15
+          }
+        }
       },
       "workedExample": {
         "title": "Approximate confidence interval",

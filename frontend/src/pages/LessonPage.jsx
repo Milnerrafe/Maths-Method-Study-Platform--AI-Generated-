@@ -78,7 +78,7 @@ export default function LessonPage() {
             onComplete={() => saveProgress('in_progress')}
           />
           <InteractiveExample example={lesson.interactive} lessonCode={lesson.code} />
-          <WorkedExample example={lesson.workedExample} />
+          <WorkedExample example={lesson.workedExample} lessonCode={lesson.code} />
           <PracticeQuestions
             questions={lesson.questions}
             lessonCode={lesson.code}
