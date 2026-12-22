@@ -7,9 +7,9 @@ A guided SCSA Mathematics Methods ATAR study platform covering **178 numbered do
 - Flask + SQLite API with email/password accounts, secure password hashes, sessions, search, progress, statistics, and continue-where-you-left-off.
 - React + Vite front end using IBM Carbon components and icons.
 - Every dot point has a lesson page with its exact syllabus wording, an Eddie Woo video, an interactive check, a worked example, three practice questions, answers, and a Next up rail.
-- YouTube embedding by default. If an authorized local MP4 is supplied, Flask streams it with HTTP range support and the native player offers 0.5×–3× speed. A local playback error switches to YouTube.
+- Authorized local MP4s are streamed by Flask with HTTP range support when available; YouTube embedding is the fallback. The Carbon native-player slider offers 0.1×–3× speed, defaults to 1×, and preserves the choice across lessons, browser sessions, and logged-in accounts.
 - Responsive mobile layout, installable PWA manifest, service worker, offline indicator, and install prompt.
-- Curated video matching for 139 lessons; the other lessons retain a relevant topic-level Eddie Woo video. The example/question bank is currently topic-level seed content and can be expanded into unique dot-point assessments.
+- Every dot point has an explicit curated Eddie Woo video match (149 unique uploads across the 178 lessons). Reuse is intentional where one lesson covers related dot points. The example/question bank is currently topic-level seed content and can be expanded into unique dot-point assessments.
 
 ## Local development
 
@@ -39,7 +39,7 @@ cd frontend && npm run build
 cd frontend && npm run test:smoke
 ```
 
-The browser smoke test creates a temporary account, answers a lesson, verifies saved progress, checks the PWA manifest, and checks a 390px mobile viewport for horizontal overflow. Set `CHROME_PATH` if Chrome is not at the default macOS path; set `BASE_URL` for another server.
+The browser smoke test creates a temporary account, answers a lesson, verifies saved progress, checks local video playback and playback-rate persistence for both an account and a guest, checks the PWA manifest, and checks a 390px mobile viewport for horizontal overflow. Set `CHROME_PATH` if Chrome is not at the default macOS path; set `BASE_URL` for another server.
 
 ## Curriculum maintenance
 
@@ -49,28 +49,29 @@ The checked-in `server/curriculum.json` is the runtime source of truth. To regen
 python3 scripts/generate_curriculum.py
 ```
 
-To reapply concept-specific video matches, export Eddie Woo's YouTube uploads metadata as a JSON list with `id` and `title`, then run:
+To reapply the explicit video matches, run the dry-run report or apply it:
 
 ```bash
-python3 scripts/match_videos.py --metadata /path/to/uploads.json
+python3 scripts/expand_videos.py
+python3 scripts/expand_videos.py --apply
 ```
+
+The selected upload titles live in `server/video-catalog.json`. An optional full YouTube uploads export can be supplied with `--metadata /path/to/uploads.json` for validation. `scripts/match_videos.py` remains as a compatibility entry point for the same curated matcher.
 
 The PDFs and `Plan of action..pdf` are intentionally ignored by git because they are source documents and the plan contains credentials.
 
 ## Optional local video pipeline
 
-Only download and redistribute videos you are authorized to use. YouTube embedding is the default and does not require a downloader.
+Only download and redistribute videos you are authorized to use. YouTube remains the fallback and does not require a downloader.
 
-Set these environment variables (or place them in the git-ignored `.env`):
+Set `DOWNIE_MCP_URL` and `DOWNIE_MCP_TOKEN` in the environment or the git-ignored `.env`. Queue a download without PreMute post-processing, then run the FFmpeg worker:
 
 ```bash
-DOWNIE_MCP_URL=http://127.0.0.1:43872/mcp
-DOWNIE_MCP_TOKEN=...
-PREMUTE_MCP_URL=http://127.0.0.1:43871/mcp
-PREMUTE_MCP_TOKEN=...
+python3 scripts/video_pipeline.py download https://www.youtube.com/watch?v=VIDEO_ID --destination /absolute/server/videos/downloads --postprocessing none
+python3 scripts/encode_downloads.py --watch
 ```
 
-Then use `scripts/video_pipeline.py` to probe, queue, or convert media. Put finalized MP4 files in `server/videos/` and set the corresponding lesson's `video.localPath` to a relative filename in `server/curriculum.json`. Restart Flask after changing the catalog. The API will use the local file only when it exists; otherwise it returns the YouTube embed.
+FFmpeg must be on `PATH`. The worker encodes curated uploads into `server/videos/encoded/`, atomically updates their `video.localPath` values in `server/curriculum.json`, and leaves unfinished lessons on YouTube fallback. PreMute remains available through `scripts/video_pipeline.py --postprocessing permute` when its own FFmpeg dependency is configured.
 
 ## Deployment
 

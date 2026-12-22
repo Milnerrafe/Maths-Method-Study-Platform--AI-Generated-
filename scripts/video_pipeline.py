@@ -58,6 +58,7 @@ def main() -> None:
     download = subparsers.add_parser('download', help='Add a URL to Downey’s download queue')
     download.add_argument('url')
     download.add_argument('--destination', required=True, help='Absolute existing destination folder')
+    download.add_argument('--postprocessing', choices=['none', 'permute'], default='none', help='Downey post-processing step (default: none)')
     download.add_argument('--wait-seconds', type=int, default=30)
     subparsers.add_parser('presets', help='List PreMute video presets')
     convert = subparsers.add_parser('convert', help='Convert a local video with PreMute')
@@ -75,7 +76,7 @@ def main() -> None:
             raise SystemExit('Destination must be an existing absolute folder.')
         result = call('downie', 'add_download', {
             'urls': [args.url], 'destination_folder': str(destination),
-            'postprocessing': 'permute', 'wait_seconds': args.wait_seconds,
+            'postprocessing': args.postprocessing, 'wait_seconds': args.wait_seconds,
         })
     elif args.command == 'presets':
         result = call('premute', 'list_presets', {'media_type': 'video'})
