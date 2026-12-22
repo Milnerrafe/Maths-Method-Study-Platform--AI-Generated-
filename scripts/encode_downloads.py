@@ -124,9 +124,19 @@ def main() -> None:
     parser.add_argument('--watch', action='store_true', help='Poll Downey and encode newly completed downloads')
     parser.add_argument('--interval', type=int, default=30)
     args = parser.parse_args()
-    if os.path.exists(LOCK):
-        raise SystemExit('Another encode worker is already running.')
-    LOCK.touch()
+    pid = str(os.getpid())
+    if LOCK.exists():
+        try:
+            running_pid = int(LOCK.read_text(encoding='utf-8').strip())
+            os.kill(running_pid, 0)
+        except (ValueError, ProcessLookupError):
+            # Empty locks and dead PIDs are left by interrupted workers.
+            LOCK.unlink(missing_ok=True)
+        except PermissionError:
+            raise SystemExit('Another encode worker is already running.')
+        else:
+            raise SystemExit('Another encode worker is already running.')
+    LOCK.write_text(pid, encoding='utf-8')
     try:
         while True:
             try:
@@ -137,7 +147,8 @@ def main() -> None:
                 break
             time.sleep(args.interval)
     finally:
-        LOCK.unlink(missing_ok=True)
+        if LOCK.exists() and LOCK.read_text(encoding='utf-8').strip() == pid:
+            LOCK.unlink(missing_ok=True)
 
 
 if __name__ == '__main__':
