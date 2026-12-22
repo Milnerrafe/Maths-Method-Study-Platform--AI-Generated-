@@ -1,0 +1,8 @@
+# Example only: replace <TUNNEL_ID> after creating the study-maths tunnel.
+# Do not add ingress rules for Cockpit or any other hostname.
+tunnel: <TUNNEL_ID>
+credentials-file: /etc/cloudflared/<TUNNEL_ID>.json
+ingress:
+  - hostname: studymaths.intelligencesystems.org
+    service: http://192.168.20.3:8000
+  - service: http_status:404

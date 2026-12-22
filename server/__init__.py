@@ -1,0 +1,1 @@
+"""Study Maths Flask application."""

@@ -1,0 +1,18 @@
+[Unit]
+Description=Study Maths Flask application
+After=network.target
+
+[Service]
+Type=simple
+User=milnerrafe
+Group=milnerrafe
+WorkingDirectory=/opt/study-maths
+EnvironmentFile=/opt/study-maths/.env
+ExecStart=/opt/study-maths/.venv/bin/gunicorn --bind 0.0.0.0:8000 --workers 1 --threads 4 --timeout 120 --access-logfile - --error-logfile - server.app:app
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

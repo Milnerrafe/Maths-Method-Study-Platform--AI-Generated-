@@ -1,0 +1,92 @@
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Button, InlineNotification, Loading, Select, SelectItem, Tag, Tile } from '@carbon/react';
+import { ArrowRight } from '@carbon/icons-react';
+import { api } from '../api';
+import ViewToggle from '../components/ViewToggle';
+
+function cardImage(lesson) {
+  if (lesson.unit === 1) return '/images/card-functions.svg';
+  if (lesson.unit === 2 || lesson.unit === 3) return '/images/card-calculus.svg';
+  return '/images/card-statistics.svg';
+}
+
+export default function CurriculumPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [lessons, setLessons] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [query, setQuery] = useState(searchParams.get('q') || '');
+  const [view, setView] = useState('card');
+  const year = searchParams.get('year') || '';
+  const unit = searchParams.get('unit') || '';
+  const urlQuery = searchParams.get('q') || '';
+
+  useEffect(() => setQuery(urlQuery), [urlQuery]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(true);
+      const params = new URLSearchParams();
+      if (query) params.set('q', query);
+      if (year) params.set('year', year);
+      if (unit) params.set('unit', unit);
+      api(`/api/lessons?${params.toString()}`)
+        .then((data) => { setLessons(data.lessons); setError(''); })
+        .catch((err) => setError(err.message))
+        .finally(() => setLoading(false));
+    }, query ? 250 : 0);
+    return () => clearTimeout(timer);
+  }, [query, year, unit]);
+
+  const updateFilter = (key, value) => {
+    const next = new URLSearchParams(searchParams);
+    if (value) next.set(key, value); else next.delete(key);
+    setSearchParams(next);
+  };
+
+  const clearFilters = () => {
+    setQuery('');
+    setSearchParams({});
+  };
+
+  return (
+    <div className="page curriculum-page" aria-busy={loading}>
+      <div className="page-heading">
+        <div><h1>Lessons</h1></div>
+        <div className="page-heading-actions"><Tag type="blue">{lessons.length} lessons</Tag><ViewToggle view={view} onChange={setView} label="Lesson view" /></div>
+      </div>
+      <Tile className="filter-panel">
+        <Select id="year-filter" labelText="Year" value={year} onChange={(event) => updateFilter('year', event.target.value)}>
+          <SelectItem value="" text="All years" />
+          <SelectItem value="11" text="Year 11" />
+          <SelectItem value="12" text="Year 12" />
+        </Select>
+        <Select id="unit-filter" labelText="Unit" value={unit} onChange={(event) => updateFilter('unit', event.target.value)}>
+          <SelectItem value="" text="All units" />
+          {[1, 2, 3, 4].map((value) => <SelectItem key={value} value={String(value)} text={`Unit ${value}`} />)}
+        </Select>
+        <Button kind="ghost" size="md" onClick={clearFilters}>Clear</Button>
+      </Tile>
+      {error && <InlineNotification kind="error" title="Could not load lessons" subtitle={error} lowContrast />}
+      {loading ? <Loading description="Loading lessons" /> : (
+        <div className={`lesson-grid ${view === 'list' ? 'list-view' : ''}`}>
+          {lessons.map((lesson) => (
+            <Tile className="lesson-card" key={lesson.code}>
+              <Link to={`/lesson/${lesson.code}`} className="lesson-card-link">
+                <div className="lesson-card-image"><img src={cardImage(lesson)} alt="" loading="lazy" /><span className="lesson-code">{lesson.code}</span></div>
+                <div className="lesson-card-body">
+                  <div className="lesson-card-tags"><Tag size="sm" type="gray">Year {lesson.year}</Tag><Tag size="sm" type="blue">Unit {lesson.unit}</Tag>{lesson.progress?.status === 'completed' && <Tag size="sm" type="green">Done</Tag>}</div>
+                  <h2>{lesson.topicTitle}</h2>
+                  <p>{lesson.title}</p>
+                  <span className="card-action">Open <ArrowRight size={16} /></span>
+                </div>
+              </Link>
+            </Tile>
+          ))}
+        </div>
+      )}
+      {!loading && lessons.length === 0 && <Tile className="empty-state"><h2>No lessons found</h2><Button kind="primary" size="md" onClick={clearFilters}>Clear filters</Button></Tile>}
+    </div>
+  );
+}
