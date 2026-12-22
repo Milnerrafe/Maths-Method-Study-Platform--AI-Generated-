@@ -1,8 +1,8 @@
-import { Button, ProgressBar, Tag, Tile } from '@carbon/react';
+import { Button, ProgressBar, Tile } from '@carbon/react';
 import { ArrowRight, Play } from '@carbon/icons-react';
 import { Link, useNavigate } from 'react-router-dom';
 import MathText from './MathText';
-import { SyllabusCode } from './UnitIcon';
+import { ThumbnailBadges } from './UnitIcon';
 
 export default function ContinueWidget({ lesson }) {
   const navigate = useNavigate();
@@ -17,10 +17,12 @@ export default function ContinueWidget({ lesson }) {
 
   return (
     <Tile className="continue-widget" data-testid="continue-widget">
-      <div className="continue-widget-art"><img src={lesson.video.thumbnailUrl} alt="" /></div>
+      <div className="continue-widget-art">
+        <img className="continue-widget-thumbnail" src={lesson.video.thumbnailUrl} alt="" />
+        <ThumbnailBadges code={lesson.code} unit={lesson.unit} />
+      </div>
       <div className="continue-widget-body">
-        <div className="lesson-card-tags"><Tag type={status === 'completed' ? 'green' : status === 'in_progress' ? 'blue' : 'gray'}>{statusLabel}</Tag><Tag type="purple">Year {lesson.year} · Unit {lesson.unit}</Tag></div>
-        <SyllabusCode code={lesson.code} unit={lesson.unit} className="eyebrow" />
+        <p className="lesson-meta">{statusLabel} · Year {lesson.year} · Unit {lesson.unit}</p>
         <h2><MathText text={lesson.topicTitle} /></h2>
         <p className="continue-widget-description"><MathText text={lesson.description} /></p>
         <ProgressBar value={percent} max={100} label="Lesson progress" />

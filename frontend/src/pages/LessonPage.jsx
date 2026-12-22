@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Button, InlineNotification, Tag, Tile } from '@carbon/react';
+import { Button, InlineNotification, Tile } from '@carbon/react';
 import { ArrowLeft, ArrowRight } from '@carbon/icons-react';
 import { api, jsonOptions } from '../api';
 import { useAuth } from '../AuthContext';
@@ -154,7 +154,7 @@ export default function LessonPage() {
       <div className="lesson-layout">
         <div className="lesson-main">
           <header className="lesson-header">
-            <div className="lesson-card-tags"><Tag type="blue">Year {lesson.year}</Tag><Tag type="gray">Unit {lesson.unit}</Tag><Tag type="purple">{lesson.topic}</Tag>{lesson.progress?.status === 'completed' && <Tag type="green">Completed</Tag>}</div>
+            <p className="lesson-meta">Year {lesson.year} · Unit {lesson.unit} · {lesson.topic}{lesson.progress?.status === 'completed' ? ' · Completed' : ''}</p>
             <h1><MathText text={lesson.topicTitle} /></h1>
             <p className="dot-point-label">Syllabus dot point <SyllabusCode code={lesson.code} unit={lesson.unit} /></p>
             <p className="dot-point-text"><MathText text={lesson.description} /></p>

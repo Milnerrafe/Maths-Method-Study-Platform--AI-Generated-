@@ -134,13 +134,13 @@ try {
   assert.equal(await bottomNav.locator('[aria-current="page"]').textContent(), 'Search');
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${baseURL}/`);
-  await page.locator('.view-toggle').click();
+  await page.locator('.view-toggle label').click();
   assert.equal(await page.locator('.unit-grid.list-view').count(), 1);
   await page.locator('.header-search input').fill('derivative');
   await page.waitForURL(/\/search\?q=derivative/);
   await page.locator('.lesson-card').first().waitFor();
   assert.ok(await page.locator('.lesson-card').count() > 0);
-  await page.locator('.view-toggle').click();
+  await page.locator('.view-toggle label').click();
   assert.equal(await page.locator('.lesson-grid.list-view').count(), 1);
 
   const guest = await browser.newPage();

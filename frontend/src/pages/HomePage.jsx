@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Button, ProgressBar, Tag, Tile } from '@carbon/react';
+import { Button, ProgressBar, Tile } from '@carbon/react';
 import { ArrowRight, Play } from '@carbon/icons-react';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
@@ -45,7 +45,7 @@ export default function HomePage() {
     <div className="page home-page">
       <section className="hero">
         <div className="hero-copy">
-          <Tag type="blue">SCSA · 2026</Tag>
+          <p className="eyebrow">SCSA · 2026</p>
           <h1>Maths Methods</h1>
           <p>Year 11 &amp; 12 · 178 dot points</p>
           <div className="hero-actions">
@@ -80,7 +80,7 @@ export default function HomePage() {
         <div className={`unit-grid ${unitView === 'list' ? 'list-view' : ''}`}>
           {UNIT_DETAILS.map((unit) => (
             <Link to={`/curriculum?unit=${unit.id}`} className="unit-card" key={unit.id}>
-              <div className="unit-card-label"><UnitIcon unit={unit.id} className="unit-card-icon" /><Tag type={unit.color}>Year {unit.year} · Unit {unit.id}</Tag></div>
+              <div className="unit-card-label"><UnitIcon unit={unit.id} className="unit-card-icon" /><p className="unit-card-meta">Year {unit.year} · Unit {unit.id}</p></div>
               <h3>{unit.title}</h3>
               <p>{unit.description}</p>
               <span>{unitLessons(unit.id) || '—'} dot points <ArrowRight size={15} /></span>

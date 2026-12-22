@@ -7,7 +7,6 @@ import {
   SkipToContent,
   Button,
   Search,
-  Tag,
 } from '@carbon/react';
 import { Download, Home, List, Login, Logout, Play, Search as SearchIcon, User, WifiOff } from '@carbon/icons-react';
 import { useAuth } from '../AuthContext';
@@ -88,7 +87,7 @@ export default function Layout({ children }) {
           onChange={updateSearch}
         />
         <div className="header-actions">
-          {!online && <Tag type="red" size="sm"><WifiOff size={14} /> Offline</Tag>}
+          {!online && <span className="offline-indicator"><WifiOff size={14} /> Offline</span>}
           {installPrompt && <Button kind="ghost" size="sm" onClick={install} renderIcon={Download}>Install</Button>}
           {user ? (
             <>

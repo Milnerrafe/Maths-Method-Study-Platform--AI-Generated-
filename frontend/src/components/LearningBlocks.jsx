@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button, InlineNotification, RadioButton, RadioButtonGroup, Tag, TextInput, TextArea, Tile } from '@carbon/react';
+import { Button, InlineNotification, RadioButton, RadioButtonGroup, TextInput, TextArea, Tile } from '@carbon/react';
 import { ArrowRight, Checkmark } from '@carbon/icons-react';
 import DesmosCalculator from './DesmosCalculator';
 import MathText from './MathText';
-import { SyllabusCode } from './UnitIcon';
+import { ThumbnailBadges } from './UnitIcon';
 
 export function InteractiveExample({ example, lessonCode }) {
   const [selected, setSelected] = useState('');
@@ -44,7 +44,7 @@ export function WorkedExample({ example, lessonCode }) {
         <h3><MathText text={example.title} /></h3><p><MathText text={example.statement} /></p>
         {example.desmos && <DesmosCalculator config={example.desmos} lessonCode={lessonCode} />}
         <ol className="steps-list">{example.steps.map((step, index) => <li key={index}><MathText text={step} /></li>)}</ol>
-        <div className="answer-callout"><Tag type="green">Answer</Tag><strong><MathText text={example.answer} /></strong></div>
+        <div className="answer-callout"><span className="answer-label">Answer</span><strong><MathText text={example.answer} /></strong></div>
       </Tile>
     </section>
   );
@@ -231,7 +231,7 @@ export function PracticeQuestions({ questions, lessonCode, onComplete }) {
       <div className="section-heading-row">
         <h2 id={`practice-${lessonCode}`}>Practice questions</h2>
         <div className="practice-score">
-          {submitted && <Tag type={scoreTotal > 0 && score === scoreTotal ? 'green' : 'blue'}>{score}/{scoreTotal} correct</Tag>}
+          {submitted && <span className="practice-score-value">{score}/{scoreTotal} correct</span>}
           {hasExtended && <span className="helper-text">Extended responses are self-assessed</span>}
         </div>
       </div>
@@ -247,8 +247,8 @@ export function PracticeQuestions({ questions, lessonCode, onComplete }) {
                 <legend>
                   <span className="question-number">Q{questionIndex + 1}</span>
                   <MathText text={question.prompt} />
-                  {question.marks !== undefined && <Tag type="gray" size="sm">{question.marks} mark{question.marks === 1 ? '' : 's'}</Tag>}
-                  {questionType !== 'multipleChoice' && <Tag type="blue" size="sm">{questionType === 'shortAnswer' ? 'Short answer' : 'Extended response'}</Tag>}
+                  {question.marks !== undefined && <span className="question-meta">{question.marks} mark{question.marks === 1 ? '' : 's'}</span>}
+                  {questionType !== 'multipleChoice' && <span className="question-meta">{questionType === 'shortAnswer' ? 'Short answer' : 'Extended response'}</span>}
                 </legend>
                 <QuestionInput
                   question={question}
@@ -297,8 +297,11 @@ export function NextUp({ currentLesson, lessons }) {
       <div className="next-up-list">
         {nextLessons.map((lesson) => (
           <Link to={`/lesson/${lesson.code}`} className="next-up-card" key={lesson.code}>
-            <img src={lesson.video.thumbnailUrl} alt="" loading="lazy" />
-            <span><SyllabusCode code={lesson.code} unit={lesson.unit} className="lesson-code" /><strong><MathText text={lesson.topicTitle} /></strong></span>
+            <span className="next-up-thumbnail">
+              <img className="next-up-thumbnail-image" src={lesson.video.thumbnailUrl} alt="" loading="lazy" />
+              <ThumbnailBadges code={lesson.code} unit={lesson.unit} />
+            </span>
+            <span><strong><MathText text={lesson.topicTitle} /></strong></span>
             <ArrowRight size={16} />
           </Link>
         ))}

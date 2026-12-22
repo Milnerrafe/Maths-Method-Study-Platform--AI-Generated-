@@ -15,16 +15,19 @@ try {
   await page.goto(`${baseURL}/curriculum`, { waitUntil: 'domcontentloaded' });
   await page.locator('.lesson-card').first().waitFor();
   assert.equal(await page.locator('.lesson-card').count(), 178);
-  const cardSources = await page.locator('.lesson-card-image img').evaluateAll((images) => images.map((image) => image.getAttribute('src')));
+  const cardSources = await page.locator('.lesson-card-thumbnail').evaluateAll((images) => images.map((image) => image.getAttribute('src')));
   assert.ok(cardSources.every((source) => source?.startsWith('/images/thumbnails/') && source.endsWith('.jpg')));
   assert.equal(new Set(cardSources).size, 150);
-  const firstCode = page.locator('.lesson-card .syllabus-code').first();
+  const firstCard = page.locator('.lesson-card').first();
+  const firstCode = firstCard.locator('.thumbnail-syllabus-code');
   assert.equal((await firstCode.textContent()).trim(), '1.1.1');
-  assert.equal(await firstCode.locator('img').getAttribute('src'), '/images/units/unit-1.svg');
-  assert.equal(await firstCode.evaluate((element) => getComputedStyle(element).position), 'static');
-  const lastCode = page.locator('.lesson-card .syllabus-code').last();
+  assert.equal(await firstCard.locator('.thumbnail-unit-icon').getAttribute('src'), '/images/units/unit-1.svg');
+  assert.equal(await firstCode.evaluate((element) => getComputedStyle(element).position), 'absolute');
+  assert.equal(await firstCode.evaluate((element) => getComputedStyle(element).bottom), '10px');
+  const lastCard = page.locator('.lesson-card').last();
+  const lastCode = lastCard.locator('.thumbnail-syllabus-code');
   assert.equal((await lastCode.textContent()).trim(), '4.3.10');
-  assert.equal(await lastCode.locator('img').getAttribute('src'), '/images/units/unit-4.svg');
+  assert.equal(await lastCard.locator('.thumbnail-unit-icon').getAttribute('src'), '/images/units/unit-4.svg');
 
   await page.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
   await page.locator('.hero-art img').waitFor();
@@ -40,7 +43,7 @@ try {
   assert.equal(await page.locator('.dot-point-label .syllabus-code img').getAttribute('src'), '/images/units/unit-1.svg');
   const nextUp = await page.locator('.next-up-card').evaluateAll((cards) => cards.map((card) => ({
     code: card.querySelector('.syllabus-code')?.textContent?.trim(),
-    icon: card.querySelector('.syllabus-code img')?.getAttribute('src'),
+    icon: card.querySelector('.thumbnail-unit-icon')?.getAttribute('src'),
     thumbnail: card.querySelector('img:not(.unit-icon)')?.getAttribute('src'),
   })));
   assert.ok(nextUp.length > 0);
@@ -49,12 +52,22 @@ try {
     assert.ok(item.thumbnail?.startsWith('/images/thumbnails/'));
   }
 
+  const sourceToggle = page.getByRole('switch', { name: 'Playback source' });
+  assert.equal(await sourceToggle.getAttribute('aria-checked'), 'false');
+  await page.locator('.playback-source-toggle label').click();
+  await page.locator('.video-frame iframe').waitFor();
+  assert.ok((await page.locator('.video-frame iframe').getAttribute('src'))?.includes('youtube.com/embed/'));
+  await page.locator('.playback-source-toggle label').click();
+  await page.getByTestId('local-video').waitFor();
+  assert.equal(await page.getByText('Local video', { exact: true }).count(), 0);
+  assert.equal(await page.locator('.player-control-bar').getByRole('slider', { name: 'Playback speed' }).count(), 1);
+
   await page.goto(`${baseURL}/continue`, { waitUntil: 'domcontentloaded' });
   await page.getByTestId('continue-widget').waitFor();
-  assert.ok((await page.locator('.continue-widget-art img').getAttribute('src'))?.startsWith('/images/thumbnails/'));
-  const continueCode = page.locator('.continue-widget .syllabus-code');
+  assert.ok((await page.locator('.continue-widget-thumbnail').getAttribute('src'))?.startsWith('/images/thumbnails/'));
+  const continueCode = page.locator('.continue-widget .thumbnail-syllabus-code');
   const continueUnit = (await continueCode.textContent()).trim()[0];
-  assert.equal(await continueCode.locator('img').getAttribute('src'), `/images/units/unit-${continueUnit}.svg`);
+  assert.equal(await page.locator('.continue-widget .thumbnail-unit-icon').getAttribute('src'), `/images/units/unit-${continueUnit}.svg`);
 
   const manifest = await page.evaluate(() => fetch('/manifest.webmanifest').then((response) => response.json()));
   assert.ok(manifest.icons.some((icon) => icon.sizes === '192x192'));
@@ -68,7 +81,7 @@ try {
   await page.locator('.lesson-card').first().waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth <= 1));
   assert.deepEqual(pageErrors, []);
-  console.log('Asset browser test passed: 150 local thumbnails, unit icons beside syllabus codes, hero, PWA icons, and mobile layout.');
+  console.log('Asset browser test passed: 150 local thumbnails, thumbnail unit/code badges, Carbon view/source toggles, hero, PWA icons, and mobile layout.');
 } finally {
   await browser.close();
 }

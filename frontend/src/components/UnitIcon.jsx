@@ -11,12 +11,21 @@ export function UnitIcon({ unit, className = '' }) {
   return <img src={source} alt="" aria-hidden="true" className={`unit-icon ${className}`.trim()} />;
 }
 
-export function SyllabusCode({ code, unit, className = '' }) {
+export function SyllabusCode({ code, unit, className = '', showIcon = true }) {
   return (
     <span className={`syllabus-code ${className}`.trim()}>
-      <UnitIcon unit={unit} />
+      {showIcon && <UnitIcon unit={unit} />}
       <span>{code}</span>
     </span>
+  );
+}
+
+export function ThumbnailBadges({ code, unit }) {
+  return (
+    <>
+      <UnitIcon unit={unit} className="thumbnail-unit-icon" />
+      <SyllabusCode code={code} unit={unit} showIcon={false} className="thumbnail-syllabus-code" />
+    </>
   );
 }
 

@@ -5,7 +5,7 @@ A guided SCSA Mathematics Methods ATAR study platform covering **178 numbered do
 ## What is included
 
 - Flask + SQLite API with email/password accounts, secure password hashes, sessions, semantic and lexical search, progress, statistics, and continue-where-you-left-off.
-- React + Vite front end using IBM Carbon components, icons, and React KaTeX maths rendering.
+- React + Vite front end using IBM Carbon components, icons, and React KaTeX maths rendering, with Carbon grid/list and Server/YouTube toggles and a custom Carbon-styled player with integrated playback-speed controls.
 - Every dot point has a lesson page with its exact syllabus wording, an Eddie Woo video, an interactive check, a worked example, three practice questions, answers, and a Next up rail.
 - Authorized local MP4s are streamed by Flask with HTTP range support when available; YouTube embedding is the fallback. The Carbon native-player slider offers 0.1×–3× speed, defaults to 1×, and preserves the choice across lessons, browser sessions, and logged-in accounts.
 - Responsive mobile layout with a Carbon bottom tab bar, dedicated Search and Continue pages, an adaptive lesson-resume widget, 16px mobile form controls to prevent Safari zoom, iOS-safe colors and safe-area spacing, a version footer, installable PWA manifest, service worker, offline indicator, install prompt, app shortcuts, and Windows Adaptive Card widgets.

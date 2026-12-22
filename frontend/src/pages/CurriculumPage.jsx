@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Button, InlineNotification, Loading, Search, Select, SelectItem, Tag, Tile } from '@carbon/react';
+import { Button, InlineNotification, Loading, Search, Select, SelectItem, Tile } from '@carbon/react';
 import { ArrowRight } from '@carbon/icons-react';
 import { api } from '../api';
 import ViewToggle from '../components/ViewToggle';
 import MathText from '../components/MathText';
-import { SyllabusCode } from '../components/UnitIcon';
+import { ThumbnailBadges } from '../components/UnitIcon';
 
 export default function CurriculumPage({ searchOnly = false }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -77,8 +77,8 @@ export default function CurriculumPage({ searchOnly = false }) {
       <div className="page-heading">
         <div><h1>{searchOnly ? 'Search' : 'Lessons'}</h1></div>
         <div className="page-heading-actions">
-          {searchMode === 'semantic' && <Tag type="purple">Semantic search</Tag>}
-          <Tag type="blue">{lessons.length} lessons</Tag>
+          {searchMode === 'semantic' && <span className="page-meta">Semantic search</span>}
+          <span className="page-meta">{lessons.length} lessons</span>
           <ViewToggle view={view} onChange={setView} label="Lesson view" />
         </div>
       </div>
@@ -114,10 +114,12 @@ export default function CurriculumPage({ searchOnly = false }) {
           {lessons.map((lesson) => (
             <Tile className="lesson-card" key={lesson.code}>
               <Link to={`/lesson/${lesson.code}`} className="lesson-card-link">
-                <div className="lesson-card-image"><img src={lesson.video.thumbnailUrl} alt="" loading="lazy" /></div>
+                <div className="lesson-card-image">
+                  <img className="lesson-card-thumbnail" src={lesson.video.thumbnailUrl} alt="" loading="lazy" />
+                  <ThumbnailBadges code={lesson.code} unit={lesson.unit} />
+                </div>
                 <div className="lesson-card-body">
-                  <SyllabusCode code={lesson.code} unit={lesson.unit} className="lesson-code" />
-                  <div className="lesson-card-tags"><Tag size="sm" type="gray">Year {lesson.year}</Tag><Tag size="sm" type="blue">Unit {lesson.unit}</Tag>{lesson.progress?.status === 'completed' && <Tag size="sm" type="green">Done</Tag>}</div>
+                  <p className="lesson-meta">Year {lesson.year} · Unit {lesson.unit}{lesson.progress?.status === 'completed' ? ' · Done' : ''}</p>
                   <h2><MathText text={lesson.topicTitle} /></h2>
                   <p><MathText text={lesson.title} /></p>
                   <span className="card-action">Open <ArrowRight size={16} /></span>

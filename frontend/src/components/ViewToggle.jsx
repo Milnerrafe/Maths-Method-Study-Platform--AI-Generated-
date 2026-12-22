@@ -1,16 +1,24 @@
-import { Button } from '@carbon/react';
+import { useId } from 'react';
+import { Toggle } from '@carbon/react';
+import { Grid, List } from '@carbon/icons-react';
+
+function ToggleLabel({ icon: Icon, children }) {
+  return <span className="toggle-icon-label"><Icon size={16} />{children}</span>;
+}
 
 export default function ViewToggle({ view, onChange, label = 'View' }) {
+  const id = useId().replace(/:/g, '');
   const isList = view === 'list';
   return (
-    <Button
-      kind="ghost"
-      size="sm"
+    <Toggle
+      id={id}
       className="view-toggle"
-      aria-label={`${label}: ${isList ? 'card' : 'list'} view`}
-      onClick={() => onChange(isList ? 'card' : 'list')}
-    >
-      {isList ? 'Card view' : 'List view'}
-    </Button>
+      size="sm"
+      labelText={label}
+      labelA={<ToggleLabel icon={Grid}>Grid</ToggleLabel>}
+      labelB={<ToggleLabel icon={List}>List</ToggleLabel>}
+      toggled={isList}
+      onToggle={(checked) => onChange(checked ? 'list' : 'card')}
+    />
   );
 }
