@@ -25,7 +25,11 @@ load_dotenv(ROOT / '.env')
 DOWNLOADS = ROOT / 'server' / 'videos' / 'downloads'
 ENCODED = ROOT / 'server' / 'videos' / 'encoded'
 CATALOG = ROOT / 'server' / 'curriculum.json'
+VIDEO_CATALOG = ROOT / 'server' / 'video-catalog.json'
 LOCK = ROOT / 'server' / 'videos' / '.encode.lock'
+SELECTED = {
+    video['id'] for video in json.loads(VIDEO_CATALOG.read_text(encoding='utf-8'))
+}
 
 
 def downey(tool: str, arguments: dict) -> dict:
@@ -64,6 +68,10 @@ def link_video(identifier: str) -> None:
 
 
 def encode(identifier: str, source: Path) -> Path | None:
+    # The catalog may contain obsolete fallback matches from an earlier run.
+    # Only encode uploads that are still referenced by the curated mapping.
+    if identifier not in SELECTED:
+        return None
     ENCODED.mkdir(parents=True, exist_ok=True)
     destination = ENCODED / f'{identifier}.mp4'
     if destination.exists():
@@ -97,6 +105,9 @@ def process_finished() -> int:
     completed = 0
     for item in result.get('downloads', []):
         if item.get('state') != 'finished':
+            continue
+        identifier = video_id(item.get('url', ''))
+        if identifier not in SELECTED:
             continue
         detail = downey('get_download', {'download_id': item['download_id']}).get('download', {})
         identifier = video_id(detail.get('url', item.get('url', '')))
