@@ -1,34 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, InlineNotification, Select, SelectItem, Tag, Tile } from '@carbon/react';
+import { Button, InlineNotification, Slider, Tag, Tile } from '@carbon/react';
 import { Play } from '@carbon/icons-react';
 import { api } from '../api';
-
-const SPEEDS = [0.5, 1, 1.25, 1.5, 2, 3];
+import { useAuth } from '../AuthContext';
 
 export default function VideoPlayer({ lesson, onProgress, onComplete }) {
+  const { playbackRate, playbackRateError, updatePlaybackRate, savePlaybackRate, schedulePlaybackRateSave } = useAuth();
   const [source, setSource] = useState(null);
   const [error, setError] = useState('');
   const [useYouTube, setUseYouTube] = useState(false);
-  const [speed, setSpeed] = useState(1);
   const videoRef = useRef(null);
   const lastSaved = useRef(0);
 
   useEffect(() => {
-    setSource(null); setError(''); setUseYouTube(false); setSpeed(1);
+    setSource(null); setError(''); setUseYouTube(false);
     api(`/api/lessons/${lesson.code}/video`).then(setSource).catch((err) => setError(err.message));
   }, [lesson.code]);
+
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.playbackRate = playbackRate;
+  }, [playbackRate, source]);
 
   const saveTime = (event) => {
     const element = event.currentTarget;
     if (Math.abs(element.currentTime - lastSaved.current) < 5) return;
     lastSaved.current = element.currentTime;
     onProgress?.(element.currentTime);
-  };
-
-  const changeSpeed = (event) => {
-    const value = Number(event.target.value);
-    setSpeed(value);
-    if (videoRef.current) videoRef.current.playbackRate = value;
   };
 
   if (error) return <InlineNotification kind="error" title="Video unavailable" subtitle={error} lowContrast />;
@@ -64,7 +61,7 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
                 preload="metadata"
                 data-testid="local-video"
                 aria-label="Local lesson video"
-                onLoadedMetadata={(event) => { event.currentTarget.playbackRate = speed; }}
+                onLoadedMetadata={(event) => { event.currentTarget.playbackRate = playbackRate; }}
                 onTimeUpdate={saveTime}
                 onPause={saveTime}
                 onEnded={onComplete}
@@ -76,10 +73,25 @@ export default function VideoPlayer({ lesson, onProgress, onComplete }) {
             </div>
           </Tile>
           <div className="player-controls">
-            <Select id={`speed-${lesson.code}`} labelText="Speed" value={speed} onChange={changeSpeed}>
-              {SPEEDS.map((value) => <SelectItem key={value} value={value} text={`${value}×`} />)}
-            </Select>
+            <Slider
+              id={`speed-${lesson.code}`}
+              labelText="Playback speed"
+              ariaLabelInput="Playback speed"
+              min={0.1}
+              max={3}
+              step={0.1}
+              value={playbackRate}
+              minLabel="0.1×"
+              maxLabel="3×"
+              formatLabel={(value) => `${value}×`}
+              onChange={({ value }) => {
+                updatePlaybackRate(value);
+                schedulePlaybackRateSave(value);
+              }}
+              onRelease={({ value }) => savePlaybackRate(value)}
+            />
           </div>
+          {playbackRateError && <InlineNotification kind="info" title="Playback speed" subtitle={playbackRateError} lowContrast />}
           <Button kind="ghost" size="sm" onClick={() => setUseYouTube(true)}>YouTube fallback</Button>
         </>
       )}

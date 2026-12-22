@@ -192,7 +192,7 @@ h3 { font-size: 1.125rem; }
 .view-toggle { flex-shrink: 0; }
 .video-tile { padding: 0; overflow: hidden; }
 .video-tile .video-frame { border-radius: 0; }
-.player-controls { max-width: 220px; }
+.player-controls { max-width: 360px; }
 
 .unit-grid.list-view { grid-template-columns: 1fr; }
 .unit-grid.list-view .unit-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; min-height: 0; }

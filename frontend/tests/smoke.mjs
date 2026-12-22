@@ -13,6 +13,15 @@ const page = await browser.newPage();
 const pageErrors = [];
 page.on('pageerror', (error) => pageErrors.push(error.message));
 
+async function expectVideoRate(target, rate) {
+  const video = target.getByTestId('local-video');
+  await video.waitFor();
+  await target.waitForFunction((expected) => {
+    const element = document.querySelector('[data-testid="local-video"]');
+    return element?.readyState >= 1 && element.playbackRate === expected;
+  }, rate);
+}
+
 try {
   await page.goto(`${baseURL}/login`);
   await page.getByRole('tab', { name: 'Create account' }).click();
@@ -26,9 +35,24 @@ try {
   const localVideo = page.getByTestId('local-video');
   await localVideo.waitFor();
   await page.waitForFunction(() => document.querySelector('[data-testid="local-video"]')?.readyState >= 1);
-  await page.getByLabel('Speed').selectOption('3');
+  const rateSlider = page.getByRole('slider', { name: 'Playback speed' });
+  assert.equal(await rateSlider.getAttribute('aria-valuemin'), '0.1');
+  assert.equal(await rateSlider.getAttribute('aria-valuemax'), '3');
+  assert.equal(await rateSlider.getAttribute('aria-valuenow'), '1');
+  const rateInput = page.locator('input[type="number"][min="0.1"][max="3"]');
+  const rateSaved = page.waitForResponse((response) => response.url().includes('/api/account/playback-rate') && response.request().method() === 'PUT');
+  await rateInput.fill('3');
+  await rateInput.press('Enter');
+  await page.waitForFunction(() => document.querySelector('[data-testid="local-video"]')?.playbackRate === 3);
   assert.equal(await localVideo.evaluate((video) => video.playbackRate), 3);
   assert.ok((await localVideo.evaluate((video) => video.currentSrc)).includes('/api/videos/1.1.5/stream'));
+  assert.equal(await page.evaluate(() => localStorage.getItem('study-maths.playbackRate')), '3');
+  assert.equal((await rateSaved).status(), 200);
+  await page.reload();
+  await localVideo.waitFor();
+  await page.waitForFunction(() => document.querySelector('[data-testid="local-video"]')?.readyState >= 1);
+  await page.waitForFunction(() => document.querySelector('[data-testid="local-video"]')?.playbackRate === 3);
+  assert.equal(await page.getByRole('slider', { name: 'Playback speed' }).getAttribute('aria-valuenow'), '3');
 
   await page.goto(`${baseURL}/lesson/2.3.6`);
   await page.getByRole('heading', { name: 'Practice questions' }).waitFor();
@@ -60,8 +84,26 @@ try {
   assert.ok(await page.locator('.lesson-card').count() > 0);
   await page.locator('.view-toggle').click();
   assert.equal(await page.locator('.lesson-grid.list-view').count(), 1);
+
+  const guest = await browser.newPage();
+  guest.on('pageerror', (error) => pageErrors.push(error.message));
+  try {
+    await guest.goto(`${baseURL}/lesson/1.1.5`);
+    const guestRateInput = guest.locator('input[type="number"][min="0.1"][max="3"]');
+    await guestRateInput.fill('1.4');
+    await guestRateInput.press('Enter');
+    await expectVideoRate(guest, 1.4);
+    assert.equal(await guest.evaluate(() => localStorage.getItem('study-maths.playbackRate')), '1.4');
+    await guest.goto(`${baseURL}/lesson/1.1.11`);
+    await expectVideoRate(guest, 1.4);
+    await guest.reload();
+    await expectVideoRate(guest, 1.4);
+  } finally {
+    await guest.close();
+  }
+
   assert.deepEqual(pageErrors, []);
-  console.log(`Browser smoke test passed: account ${email}, lesson 2.3.6 score 3/3, progress saved.`);
+  console.log(`Browser smoke test passed: account ${email}, local 3x account preference and guest browser preference persisted.`);
 } finally {
   await browser.close();
 }

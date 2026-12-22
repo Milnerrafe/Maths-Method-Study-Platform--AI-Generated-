@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     email TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    playback_rate REAL NOT NULL DEFAULT 1.0
 );
 CREATE TABLE IF NOT EXISTS lessons (
     code TEXT PRIMARY KEY,
@@ -95,6 +96,9 @@ def create_app(test_config: dict | None = None) -> Flask:
     def init_db() -> None:
         db = get_db()
         db.executescript(SCHEMA)
+        user_columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
+        if "playback_rate" not in user_columns:
+            db.execute("ALTER TABLE users ADD COLUMN playback_rate REAL NOT NULL DEFAULT 1.0")
         catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
         for lesson in catalog["lessons"]:
             db.execute(
@@ -127,7 +131,13 @@ def create_app(test_config: dict | None = None) -> Flask:
         user_id = session.get("user_id")
         if not user_id:
             return None
-        return get_db().execute("SELECT id, email, created_at FROM users WHERE id = ?", (user_id,)).fetchone()
+        return get_db().execute("SELECT id, email, created_at, playback_rate FROM users WHERE id = ?", (user_id,)).fetchone()
+
+    def user_payload(user):
+        return {
+            "id": user["id"], "email": user["email"], "createdAt": user["created_at"],
+            "playbackRate": user["playback_rate"],
+        }
 
     def login_required(view):
         @wraps(view)
@@ -195,7 +205,7 @@ def create_app(test_config: dict | None = None) -> Flask:
         session.clear()
         session["user_id"] = cursor.lastrowid
         session.permanent = True
-        return jsonify({"user": {"id": cursor.lastrowid, "email": email, "createdAt": now}}), 201
+        return jsonify({"user": {"id": cursor.lastrowid, "email": email, "createdAt": now, "playbackRate": 1.0}}), 201
 
     @app.post("/api/auth/login")
     def login():
@@ -208,7 +218,7 @@ def create_app(test_config: dict | None = None) -> Flask:
         session.clear()
         session["user_id"] = user["id"]
         session.permanent = True
-        return jsonify({"user": {"id": user["id"], "email": user["email"], "createdAt": user["created_at"]}})
+        return jsonify({"user": user_payload(user)})
 
     @app.post("/api/auth/logout")
     def logout():
@@ -220,7 +230,24 @@ def create_app(test_config: dict | None = None) -> Flask:
         user = current_user()
         if user is None:
             return jsonify({"user": None})
-        return jsonify({"user": {"id": user["id"], "email": user["email"], "createdAt": user["created_at"]}})
+        return jsonify({"user": user_payload(user)})
+
+    @app.put("/api/account/playback-rate")
+    @login_required
+    def update_playback_rate():
+        payload = request.get_json(silent=True) or {}
+        try:
+            rate = float(payload.get("playbackRate"))
+        except (TypeError, ValueError):
+            return jsonify({"error": "Playback rate must be a number from 0.1 to 3"}), 400
+        if not 0.1 <= rate <= 3:
+            return jsonify({"error": "Playback rate must be from 0.1 to 3"}), 400
+        rate = round(rate, 1)
+        db = get_db()
+        user = current_user()
+        db.execute("UPDATE users SET playback_rate = ? WHERE id = ?", (rate, user["id"]))
+        db.commit()
+        return jsonify({"playbackRate": rate})
 
     @app.get("/api/lessons")
     def lessons():

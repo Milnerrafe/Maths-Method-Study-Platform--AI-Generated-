@@ -74,6 +74,23 @@ class StudyMathsApiTest(unittest.TestCase):
         self.client.put('/api/progress/2.3.7', json={'status': 'in_progress'})
         self.assertEqual(self.client.get('/api/continue').get_json()['lesson']['code'], '2.3.7')
 
+    def test_playback_rate_preference(self):
+        unauthorized = self.client.put('/api/account/playback-rate', json={'playbackRate': 1.5})
+        self.assertEqual(unauthorized.status_code, 401)
+        self.register()
+        saved = self.client.put('/api/account/playback-rate', json={'playbackRate': 1.7})
+        self.assertEqual(saved.status_code, 200)
+        self.assertEqual(saved.get_json()['playbackRate'], 1.7)
+        self.assertEqual(self.client.get('/api/auth/me').get_json()['user']['playbackRate'], 1.7)
+        for invalid in (0, 3.1, 'not-a-number', None):
+            response = self.client.put('/api/account/playback-rate', json={'playbackRate': invalid})
+            self.assertEqual(response.status_code, 400)
+        self.client.post('/api/auth/logout')
+        login = self.client.post('/api/auth/login', json={
+            'email': 'student@example.com', 'password': 'password123',
+        })
+        self.assertEqual(login.get_json()['user']['playbackRate'], 1.7)
+
     def test_progress_requires_authentication(self):
         response = self.client.put('/api/progress/1.1.1', json={'status': 'in_progress'})
         self.assertEqual(response.status_code, 401)
