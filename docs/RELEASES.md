@@ -48,6 +48,10 @@
 | `v0.0.35` | `4565d05` | Register logarithmic derivative encode |
 | `v0.0.36` | `69138da` | Document commit and deployment release versioning |
 | `v0.0.37` | `15f95ca` | Add dedicated Search and Continue navigation |
+| `v0.0.38` | `cf4e014` | Record verified 0.2.0 navigation deployment |
+| `v0.0.39` | `9513556` | Register the next batch of local lesson videos |
+| `v0.0.40` | `8b1bee2` | Read the expected version from package metadata |
+| `v0.0.41` | `32b0ffb` | Wait for progress saves in browser smoke tests |
 
 ## Deployment releases
 
@@ -55,6 +59,7 @@
 | --- | --- | --- |
 | `v0.1.0` | `4565d05` | Baseline current user deployment at scheme adoption |
 | `v0.2.0` | `15f95ca` | Dedicated Search and Continue navigation, verified on the public hostname |
+| `v0.3.0` | `9513556` | Thirteen additional local-video lesson links and 74 synced encoded videos, verified on the public hostname |
 
 ## Release process
 
