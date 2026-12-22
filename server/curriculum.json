@@ -584,7 +584,7 @@
         "embedUrl": "https://www.youtube.com/embed/CRM-714YSdc",
         "watchUrl": "https://www.youtube.com/watch?v=CRM-714YSdc",
         "thumbnailUrl": "https://i.ytimg.com/vi/CRM-714YSdc/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/CRM-714YSdc.mp4"
       },
       "interactive": {
         "prompt": "How many different teams of 2 players can be chosen from a squad of 5 players?",
@@ -3496,7 +3496,7 @@
         "embedUrl": "https://www.youtube.com/embed/DEapEOdZJbQ",
         "watchUrl": "https://www.youtube.com/watch?v=DEapEOdZJbQ",
         "thumbnailUrl": "https://i.ytimg.com/vi/DEapEOdZJbQ/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/DEapEOdZJbQ.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
@@ -4005,7 +4005,7 @@
         "embedUrl": "https://www.youtube.com/embed/FRQNRr4BfnI",
         "watchUrl": "https://www.youtube.com/watch?v=FRQNRr4BfnI",
         "thumbnailUrl": "https://i.ytimg.com/vi/FRQNRr4BfnI/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/FRQNRr4BfnI.mp4"
       },
       "interactive": {
         "prompt": "Convert 180° to radians.",
@@ -5723,7 +5723,7 @@
         "embedUrl": "https://www.youtube.com/embed/ELVIeTjlW-A",
         "watchUrl": "https://www.youtube.com/watch?v=ELVIeTjlW-A",
         "thumbnailUrl": "https://i.ytimg.com/vi/ELVIeTjlW-A/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/ELVIeTjlW-A.mp4"
       },
       "interactive": {
         "prompt": "A geometric sequence has t₁ = 3 and r = 2. What is t₄?",
@@ -9346,7 +9346,7 @@
         "embedUrl": "https://www.youtube.com/embed/Gp5EDpCrUAM",
         "watchUrl": "https://www.youtube.com/watch?v=Gp5EDpCrUAM",
         "thumbnailUrl": "https://i.ytimg.com/vi/Gp5EDpCrUAM/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/Gp5EDpCrUAM.mp4"
       },
       "interactive": {
         "prompt": "What is d/dx(eˣ)?",
@@ -12300,7 +12300,7 @@
         "embedUrl": "https://www.youtube.com/embed/Eat4P1mFxfs",
         "watchUrl": "https://www.youtube.com/watch?v=Eat4P1mFxfs",
         "thumbnailUrl": "https://i.ytimg.com/vi/Eat4P1mFxfs/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/Eat4P1mFxfs.mp4"
       },
       "interactive": {
         "prompt": "For 3 independent tosses of a fair coin, what is P(exactly 2 heads)?",
@@ -12379,7 +12379,7 @@
         "embedUrl": "https://www.youtube.com/embed/DUt0v_BZpFc",
         "watchUrl": "https://www.youtube.com/watch?v=DUt0v_BZpFc",
         "thumbnailUrl": "https://i.ytimg.com/vi/DUt0v_BZpFc/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/DUt0v_BZpFc.mp4"
       },
       "interactive": {
         "prompt": "For 3 independent tosses of a fair coin, what is P(exactly 2 heads)?",
@@ -14638,7 +14638,7 @@
         "embedUrl": "https://www.youtube.com/embed/DUt0v_BZpFc",
         "watchUrl": "https://www.youtube.com/watch?v=DUt0v_BZpFc",
         "thumbnailUrl": "https://i.ytimg.com/vi/DUt0v_BZpFc/hqdefault.jpg",
-        "localPath": null
+        "localPath": "encoded/DUt0v_BZpFc.mp4"
       },
       "interactive": {
         "prompt": "For f(x) = 2x on 0 ≤ x ≤ 1, what is P(0 ≤ X ≤ 1/2)?",
